@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.RegularExpressions;
 using Deque.AxeCore.Commons;
 using Deque.AxeCore.Playwright;
 using Microsoft.Playwright;
@@ -15,6 +16,9 @@ public sealed class AccessibilityTests(ShowcaseFixture app) : PageTest(app)
         "/", "/alert", "/badge", "/button", "/card", "/checkbox", "/collapsible", "/input", "/label",
         "/separator", "/skeleton", "/switch", "/tabs", "/textarea",
     ];
+
+    // ToHaveClassAsync with a string compares the whole class attribute; this matches the token only.
+    private static readonly Regex DarkClass = new(@"(^|\s)dark(\s|$)");
 
     public static TheoryData<string, string, string> Cases()
     {
@@ -46,7 +50,7 @@ public sealed class AccessibilityTests(ShowcaseFixture app) : PageTest(app)
         if (theme == "dark")
         {
             await Page.ClickAsync("[data-testid=theme-toggle]");
-            await Assertions.Expect(root).ToHaveClassAsync("dark");
+            await Assertions.Expect(root).ToHaveClassAsync(DarkClass);
         }
 
         if (dir == "rtl")

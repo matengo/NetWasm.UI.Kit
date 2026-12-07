@@ -72,6 +72,7 @@ The download uses MSBuild's `DownloadFile`, which honours the usual proxy settin
 | NWTW004 | No SHA-256 is known for this version and platform; set `TailwindSha256`. |
 | NWTW005 | The downloaded CLI's SHA-256 did not match. The file is deleted. |
 | NWTW006 | Tailwind ran but did not write the output file. |
+| NWTW007 | Warning: the verified CLI could not be copied into the cache (for example, a parallel build has it open). The build uses the verified download from `obj/` and the next build tries the cache again. |
 
 ## With nwui-dev
 

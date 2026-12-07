@@ -144,17 +144,41 @@
            Code="NWTW005"
            Text="The Tailwind CLI downloaded from $(_TailwindDownloadUrl) has SHA-256 $(_TailwindActualSha256.ToLowerInvariant()), but $(TailwindSha256.ToLowerInvariant()) was expected. The file was deleted." />
 
-    <MakeDir Condition="'$(_TailwindNeedsDownload)' == 'true'" Directories="$(_TailwindCacheVersionDir)" />
+    <!-- The copy may fail, for example when a parallel build is running the cached CLI on Windows.
+         The cached file is hashed again either way: the marker is written only if it holds the verified
+         CLI (from this build or a parallel one). Otherwise this build runs the verified download from
+         its temp folder and the next build tries the cache again. -->
+    <MakeDir Condition="'$(_TailwindNeedsDownload)' == 'true'" Directories="$(_TailwindCacheVersionDir)" ContinueOnError="true" />
     <Copy Condition="'$(_TailwindNeedsDownload)' == 'true'"
           SourceFiles="$(_TailwindDownloadTemp)tailwindcss-$(TailwindPlatform)"
           DestinationFiles="$(_TailwindDownloadedExe)"
           Retries="5"
           RetryDelayMilliseconds="500"
           ContinueOnError="true" />
-    <Exec Condition="'$(_TailwindNeedsDownload)' == 'true' AND !$([MSBuild]::IsOSPlatform('Windows'))"
+    <GetFileHash Condition="'$(_TailwindNeedsDownload)' == 'true' AND Exists('$(_TailwindDownloadedExe)')"
+                 Files="$(_TailwindDownloadedExe)"
+                 Algorithm="SHA256"
+                 ContinueOnError="true">
+      <Output TaskParameter="Hash" PropertyName="_TailwindCachedSha256" />
+    </GetFileHash>
+    <PropertyGroup Condition="'$(_TailwindNeedsDownload)' == 'true'">
+      <_TailwindCacheVerified>false</_TailwindCacheVerified>
+      <_TailwindCacheVerified Condition="'$(_TailwindCachedSha256.ToLowerInvariant())' == '$(TailwindSha256.ToLowerInvariant())'">true</_TailwindCacheVerified>
+    </PropertyGroup>
+
+    <Exec Condition="'$(_TailwindCacheVerified)' == 'true' AND !$([MSBuild]::IsOSPlatform('Windows'))"
           Command="chmod +x &quot;$(_TailwindDownloadedExe)&quot;" />
-    <Touch Condition="'$(_TailwindNeedsDownload)' == 'true'" Files="$(_TailwindVerifiedMarker)" AlwaysCreate="true" />
-    <RemoveDir Condition="'$(_TailwindNeedsDownload)' == 'true'" Directories="$(_TailwindDownloadTemp)" ContinueOnError="true" />
+    <Touch Condition="'$(_TailwindCacheVerified)' == 'true'" Files="$(_TailwindVerifiedMarker)" AlwaysCreate="true" />
+    <RemoveDir Condition="'$(_TailwindCacheVerified)' == 'true'" Directories="$(_TailwindDownloadTemp)" ContinueOnError="true" />
+
+    <Warning Condition="'$(_TailwindNeedsDownload)' == 'true' AND '$(_TailwindCacheVerified)' != 'true'"
+             Code="NWTW007"
+             Text="NwUi.Tailwind could not cache the Tailwind CLI at '$(_TailwindDownloadedExe)'. This build uses the verified download in '$(_TailwindDownloadTemp)'; the next build tries the cache again." />
+    <Exec Condition="'$(_TailwindNeedsDownload)' == 'true' AND '$(_TailwindCacheVerified)' != 'true' AND !$([MSBuild]::IsOSPlatform('Windows'))"
+          Command="chmod +x &quot;$(_TailwindDownloadTemp)tailwindcss-$(TailwindPlatform)&quot;" />
+    <PropertyGroup Condition="'$(_TailwindNeedsDownload)' == 'true' AND '$(_TailwindCacheVerified)' != 'true'">
+      <_TailwindExe>$(_TailwindDownloadTemp)tailwindcss-$(TailwindPlatform)</_TailwindExe>
+    </PropertyGroup>
   </Target>
 
   <Target Name="_TailwindCollectInputs" DependsOnTargets="_TailwindResolve" Condition="'$(TailwindEnabled)' == 'true'">
