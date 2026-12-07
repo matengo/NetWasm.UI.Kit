@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "alert",
+  "title": "Alert",
+  "description": "A callout with title and description, default or destructive.",
+  "files": [
+    "Alert.nwui",
+    "AlertDescription.nwui",
+    "AlertTitle.nwui"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi"
+    ]
+  },
+  "registryDependencies": []
+}

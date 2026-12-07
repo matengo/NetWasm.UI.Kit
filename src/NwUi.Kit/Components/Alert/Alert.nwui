@@ -1,0 +1,19 @@
+@namespace NwUi.Kit
+@* A callout for important messages. Variant: default, destructive. Put an optional icon (<svg>) first, then
+   AlertTitle and AlertDescription. role="alert" by default; pass role="status" for messages that are not urgent. *@
+<div data-slot="alert" role="alert" class="@(Classes(Variant.Value))" @attributes="Attributes">@render(ChildContent)</div>
+
+@prop string Variant = "default";
+
+@code {
+    public Slot? ChildContent { get; set; }
+
+    public static string Classes(string? variant = "default") =>
+        "relative grid w-full grid-cols-[0_1fr] items-start gap-y-0.5 rounded-lg border px-4 py-3 text-sm has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>svg]:gap-x-3 " +
+        "[&>svg]:size-4 [&>svg]:translate-y-0.5 [&>svg]:text-current " +
+        variant switch
+        {
+            "destructive" => "bg-card text-destructive *:data-[slot=alert-description]:text-destructive",
+            _ => "bg-card text-card-foreground",
+        };
+}

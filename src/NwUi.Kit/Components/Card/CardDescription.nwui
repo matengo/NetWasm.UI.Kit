@@ -1,0 +1,7 @@
+@namespace NwUi.Kit
+@* A line of supporting text under the CardTitle. *@
+<div data-slot="card-description" class="text-sm text-muted-foreground" @attributes="Attributes">@render(ChildContent)</div>
+
+@code {
+    public Slot? ChildContent { get; set; }
+}

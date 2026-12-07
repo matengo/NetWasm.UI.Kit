@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "switch",
+  "title": "Switch",
+  "description": "An on/off switch built on a native checkbox with role=\"switch\".",
+  "files": [
+    "Switch.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi"
+    ]
+  },
+  "registryDependencies": []
+}

@@ -1,0 +1,37 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Button" Description="Displays a button or a component that looks like a button.">
+    <Example Title="Variants">
+        <Button>Default</Button>
+        <Button Variant="secondary">Secondary</Button>
+        <Button Variant="destructive">Destructive</Button>
+        <Button Variant="outline">Outline</Button>
+        <Button Variant="ghost">Ghost</Button>
+        <Button Variant="link">Link</Button>
+    </Example>
+    <Example Title="Sizes">
+        <Button Size="sm">Small</Button>
+        <Button>Default</Button>
+        <Button Size="lg">Large</Button>
+        <Button Variant="outline" Size="icon" aria-label="Add">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+        </Button>
+    </Example>
+    <Example Title="With an icon">
+        <Button Variant="outline" Size="sm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+            Download
+        </Button>
+    </Example>
+    <Example Title="Disabled">
+        <Button disabled="@(true)">Disabled</Button>
+        <Button Variant="outline" disabled="@(true)">Disabled</Button>
+    </Example>
+    <Example Title="Events and attributes">
+        <Button Variant="secondary" data-testid="counter" @onclick="() => count.Value++">Clicked @count times</Button>
+        <Button Variant="ghost" disabled="@(count.Value == 0)" @onclick="() => count.Value = 0">Reset</Button>
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<int> count = new(0);
+}

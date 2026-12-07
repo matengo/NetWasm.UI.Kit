@@ -1,0 +1,22 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Switch" Description="A control that allows the user to toggle between on and off.">
+    <Example Title="Switch">
+        <div class="flex items-center gap-2">
+            <Switch id="airplane" @bind-Checked="airplane" />
+            <Label for="airplane">Airplane mode</Label>
+        </div>
+        <Badge Variant="@(BadgeVariant())">@(airplane.Value ? "On" : "Off")</Badge>
+    </Example>
+    <Example Title="Disabled">
+        <div class="flex items-center gap-2">
+            <Switch id="switch-disabled" disabled="@(true)" DefaultChecked="@(true)" />
+            <Label for="switch-disabled" class="opacity-50">Locked</Label>
+        </div>
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<bool> airplane = new(false);
+
+    private string BadgeVariant() => airplane.Value ? "default" : "outline";
+}

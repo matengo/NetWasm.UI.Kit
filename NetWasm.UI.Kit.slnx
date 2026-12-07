@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NwUi.Kit/NwUi.Kit.csproj" />
+    <Project Path="src/NwUi.Tailwind/NwUi.Tailwind.csproj" />
+  </Folder>
+  <Folder Name="/showcase/">
+    <Project Path="showcase/NwUi.Kit.Showcase/NwUi.Kit.Showcase.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NwUi.Kit.E2E/NwUi.Kit.E2E.csproj" />
+    <Project Path="tests/NwUi.Kit.Tests/NwUi.Kit.Tests.csproj" />
+    <Project Path="tests/NwUi.Tailwind.Tests/NwUi.Tailwind.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "label",
+  "title": "Label",
+  "description": "A form label.",
+  "files": [
+    "Label.nwui"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi"
+    ]
+  },
+  "registryDependencies": []
+}

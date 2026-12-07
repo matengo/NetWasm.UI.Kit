@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "separator",
+  "title": "Separator",
+  "description": "A horizontal or vertical dividing line.",
+  "files": [
+    "Separator.nwui"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi"
+    ]
+  },
+  "registryDependencies": []
+}

@@ -1,0 +1,7 @@
+@namespace NwUi.Kit
+@* The bottom of a Card, for actions. *@
+<div data-slot="card-footer" class="flex items-center px-6 [.border-t]:pt-6" @attributes="Attributes">@render(ChildContent)</div>
+
+@code {
+    public Slot? ChildContent { get; set; }
+}

@@ -1,0 +1,16 @@
+@namespace NwUi.Kit
+@* A dividing line. Orientation: horizontal or vertical. Decorative (the default) hides it from assistive
+   technology; set Decorative="false" when it separates sections that matter for navigation. *@
+<div data-slot="separator" role="@(Role())" aria-orientation="@(AriaOrientation())" data-orientation="@(OrientationValue())" class="shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px" @attributes="Attributes"></div>
+
+@prop string Orientation = "horizontal";
+@prop bool Decorative = true;
+
+@code {
+    private string OrientationValue() => Orientation.Value == "vertical" ? "vertical" : "horizontal";
+
+    private string Role() => Decorative.Value ? "none" : "separator";
+
+    // A separator is horizontal unless it says otherwise.
+    private string? AriaOrientation() => !Decorative.Value && OrientationValue() == "vertical" ? "vertical" : null;
+}

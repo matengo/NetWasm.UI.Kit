@@ -1,0 +1,7 @@
+@namespace NwUi.Kit
+@* A card: a bordered surface for related content. Compose it from CardHeader, CardTitle, CardDescription, CardAction, CardContent and CardFooter. *@
+<div data-slot="card" class="flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm" @attributes="Attributes">@render(ChildContent)</div>
+
+@code {
+    public Slot? ChildContent { get; set; }
+}

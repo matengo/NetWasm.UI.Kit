@@ -1,0 +1,28 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Input" Description="Displays a form input field.">
+    <Example Title="Input">
+        <Input type="email" placeholder="Email" class="max-w-sm" aria-label="Email" />
+    </Example>
+    <Example Title="With a label and a bound value" class="flex-col">
+        <div class="grid w-full max-w-sm gap-2">
+            <Label for="input-name">Name</Label>
+            <Input id="input-name" @bind-Value="name" placeholder="Your name" />
+        </div>
+        <p class="text-sm text-muted-foreground" data-testid="greeting">@Greeting()</p>
+    </Example>
+    <Example Title="Invalid">
+        <Input aria-invalid="true" value="not an email" class="max-w-sm" aria-label="Email" />
+    </Example>
+    <Example Title="Disabled">
+        <Input disabled="@(true)" placeholder="Disabled" class="max-w-sm" aria-label="Disabled" />
+    </Example>
+    <Example Title="File">
+        <Input type="file" class="max-w-sm" aria-label="Picture" />
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<string> name = new("");
+
+    private string Greeting() => name.Value.Length == 0 ? "Type your name." : "Hello, " + name.Value + "!";
+}

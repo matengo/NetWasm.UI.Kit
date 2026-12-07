@@ -1,0 +1,22 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Alert" Description="Displays a callout for user attention.">
+    <Example Title="Default" class="flex-col items-stretch">
+        <Alert role="status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
+            <AlertTitle>Success! Your changes have been saved</AlertTitle>
+            <AlertDescription>This is an alert with icon, title and description.</AlertDescription>
+        </Alert>
+        <Alert role="status">
+            <AlertTitle>This alert has a title and no icon.</AlertTitle>
+        </Alert>
+    </Example>
+    <Example Title="Destructive" class="flex-col items-stretch">
+        <Alert Variant="destructive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 8v4" /><path d="M12 16h.01" /></svg>
+            <AlertTitle>Unable to process your payment.</AlertTitle>
+            <AlertDescription>
+                <p>Please verify your billing information and try again.</p>
+            </AlertDescription>
+        </Alert>
+    </Example>
+</DocPage>

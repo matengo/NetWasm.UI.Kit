@@ -1,0 +1,205 @@
+<Project>
+  <!--
+    NwUi.Tailwind: runs the Tailwind CSS standalone CLI on build and publishes the result with the app.
+
+    Properties (all optional; see docs/tailwind.md):
+      TailwindEnabled          false skips the build step.
+      TailwindVersion          the Tailwind CLI version; the package pins the SHA-256 of the versions it knows.
+      TailwindSha256           the expected SHA-256 of the CLI for TailwindVersion/TailwindPlatform, for a
+                               version the package does not know.
+      TailwindPlatform         the release asset suffix (linux-x64, linux-arm64-musl, macos-arm64,
+                               windows-x64.exe, ...). Detected from the build machine.
+      TailwindExecutablePath   a Tailwind CLI already on disk (offline builds, proxies, Nix). Not downloaded
+                               or verified.
+      TailwindDownloadBaseUrl  where the release assets are downloaded from (a mirror).
+      TailwindCacheDir         where downloaded CLIs are kept, one folder per version.
+      TailwindInputFile        the stylesheet to compile, relative to the project (styles\app.css).
+      TailwindOutputFile       where the compiled CSS is written (obj\...\tailwind\app.css).
+      TailwindSitePath         where the compiled CSS is served, relative to the site root (app.css).
+      TailwindMinify           minify the output; true in Release.
+    Items:
+      TailwindSource           extra folders to scan for class names, such as a component library's source.
+  -->
+
+  <PropertyGroup>
+    <TailwindEnabled Condition="'$(TailwindEnabled)' == ''">true</TailwindEnabled>
+    <TailwindVersion Condition="'$(TailwindVersion)' == ''">4.3.5</TailwindVersion>
+    <TailwindDownloadBaseUrl Condition="'$(TailwindDownloadBaseUrl)' == ''">https://github.com/tailwindlabs/tailwindcss/releases/download</TailwindDownloadBaseUrl>
+    <TailwindInputFile Condition="'$(TailwindInputFile)' == ''">styles\app.css</TailwindInputFile>
+    <TailwindSitePath Condition="'$(TailwindSitePath)' == ''">app.css</TailwindSitePath>
+    <TailwindMinify Condition="'$(TailwindMinify)' == '' AND '$(Configuration)' == 'Release'">true</TailwindMinify>
+    <TailwindMinify Condition="'$(TailwindMinify)' == ''">false</TailwindMinify>
+  </PropertyGroup>
+
+  <!-- SHA-256 of the release assets, from the release's sha256sums.txt. -->
+  <ItemGroup>
+    <_TailwindKnownHash Include="4.3.5|linux-arm64" Sha256="ffcd0d21dbd7c605dc12743ff0c0b47debc963c86b399674084c1c8f2c96ecad" />
+    <_TailwindKnownHash Include="4.3.5|linux-arm64-musl" Sha256="564dad3028c029b0c69042c66a7a79873ed7289b73fcb7b37973fbf79cb9a32f" />
+    <_TailwindKnownHash Include="4.3.5|linux-x64" Sha256="e47695cee3f0d90623a91f3939b08bdee610eb5ad99340adff9d4145b284d6cc" />
+    <_TailwindKnownHash Include="4.3.5|linux-x64-musl" Sha256="bb050edd13f15006d872a9bb1772b908618a8df6806d30bf095cba26a09e640b" />
+    <_TailwindKnownHash Include="4.3.5|macos-arm64" Sha256="f3f4f5d1727e2b693b8f1c9a1492b5dd87008c86ea286bee1589cb458e6235fc" />
+    <_TailwindKnownHash Include="4.3.5|macos-x64" Sha256="a63702686a3ed048b3135d84a73be49ea9d47f880c9b20e54b3ef60934ad8cdf" />
+    <_TailwindKnownHash Include="4.3.5|windows-x64.exe" Sha256="2803583268c53f4713e89943e211081fddb186c0a4a7d07b5c342c6ae853ec95" />
+  </ItemGroup>
+
+  <!-- A NetWasm browser app serves the CSS as a site file; any other project gets it as content. -->
+  <PropertyGroup>
+    <NetWasmCollectSiteFilesDependsOn>$(NetWasmCollectSiteFilesDependsOn);TailwindAddSiteFile</NetWasmCollectSiteFilesDependsOn>
+  </PropertyGroup>
+
+  <Target Name="_TailwindResolve" Condition="'$(TailwindEnabled)' == 'true'">
+    <PropertyGroup>
+      <!-- Windows on ARM64 has no native asset; the x64 build runs under emulation. -->
+      <_TailwindArch>x64</_TailwindArch>
+      <_TailwindArch Condition="'$([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture)' == 'Arm64'">arm64</_TailwindArch>
+      <TailwindPlatform Condition="'$(TailwindPlatform)' == '' AND $([MSBuild]::IsOSPlatform('Windows'))">windows-x64.exe</TailwindPlatform>
+      <TailwindPlatform Condition="'$(TailwindPlatform)' == '' AND $([MSBuild]::IsOSPlatform('OSX'))">macos-$(_TailwindArch)</TailwindPlatform>
+      <_TailwindMusl Condition="Exists('/lib/ld-musl-x86_64.so.1') OR Exists('/lib/ld-musl-aarch64.so.1')">-musl</_TailwindMusl>
+      <TailwindPlatform Condition="'$(TailwindPlatform)' == '' AND $([MSBuild]::IsOSPlatform('Linux'))">linux-$(_TailwindArch)$(_TailwindMusl)</TailwindPlatform>
+
+      <TailwindSha256 Condition="'$(TailwindSha256)' == ''">@(_TailwindKnownHash->WithMetadataValue('Identity', '$(TailwindVersion)|$(TailwindPlatform)')->'%(Sha256)')</TailwindSha256>
+
+      <_TailwindLocalAppData>$([System.Environment]::GetFolderPath(SpecialFolder.LocalApplicationData))</_TailwindLocalAppData>
+      <TailwindCacheDir Condition="'$(TailwindCacheDir)' == '' AND '$(_TailwindLocalAppData)' != ''">$([System.IO.Path]::Combine('$(_TailwindLocalAppData)', 'NwUi.Tailwind'))</TailwindCacheDir>
+      <TailwindCacheDir Condition="'$(TailwindCacheDir)' == ''">$([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)', 'tailwind-cli'))</TailwindCacheDir>
+      <_TailwindCacheVersionDir>$([MSBuild]::EnsureTrailingSlash('$(TailwindCacheDir)'))$(TailwindVersion)\</_TailwindCacheVersionDir>
+      <_TailwindDownloadedExe>$(_TailwindCacheVersionDir)tailwindcss-$(TailwindPlatform)</_TailwindDownloadedExe>
+      <!-- Written once the download is verified, so later builds do not hash the CLI again. -->
+      <_TailwindVerifiedMarker>$(_TailwindDownloadedExe).$(TailwindSha256.ToLowerInvariant()).verified</_TailwindVerifiedMarker>
+      <_TailwindExe>$(TailwindExecutablePath)</_TailwindExe>
+      <_TailwindExe Condition="'$(_TailwindExe)' == ''">$(_TailwindDownloadedExe)</_TailwindExe>
+
+      <_TailwindIntermediateDir>$([MSBuild]::EnsureTrailingSlash($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'tailwind'))))</_TailwindIntermediateDir>
+      <TailwindOutputFile Condition="'$(TailwindOutputFile)' == ''">$(_TailwindIntermediateDir)app.css</TailwindOutputFile>
+      <_TailwindOutputFullPath>$([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(TailwindOutputFile)'))))</_TailwindOutputFullPath>
+      <_TailwindInputFullPath>$([System.IO.Path]::GetFullPath($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', '$(TailwindInputFile)'))))</_TailwindInputFullPath>
+      <_TailwindWrapperFile>$(_TailwindIntermediateDir)input.css</_TailwindWrapperFile>
+      <_TailwindMinifyArg Condition="'$(TailwindMinify)' == 'true'">--minify</_TailwindMinifyArg>
+    </PropertyGroup>
+
+    <Error Condition="!Exists('$(_TailwindInputFullPath)')"
+           Code="NWTW001"
+           Text="The Tailwind input stylesheet '$(_TailwindInputFullPath)' does not exist. Create it (it usually starts with @import &quot;tailwindcss&quot;;), set TailwindInputFile, or set TailwindEnabled to false." />
+    <Error Condition="'$(TailwindExecutablePath)' != '' AND !Exists('$(TailwindExecutablePath)')"
+           Code="NWTW002"
+           Text="TailwindExecutablePath is set to '$(TailwindExecutablePath)', which does not exist." />
+    <Error Condition="'$(TailwindExecutablePath)' == '' AND '$(TailwindPlatform)' == ''"
+           Code="NWTW003"
+           Text="NwUi.Tailwind could not tell which Tailwind CLI runs on this machine. Set TailwindPlatform (for example linux-x64) or TailwindExecutablePath." />
+    <Error Condition="'$(TailwindExecutablePath)' == '' AND '$(TailwindSha256)' == ''"
+           Code="NWTW004"
+           Text="NwUi.Tailwind has no SHA-256 for Tailwind $(TailwindVersion) ($(TailwindPlatform)). Set TailwindSha256 to the value from the release's sha256sums.txt, or set TailwindExecutablePath." />
+
+    <ItemGroup>
+      <_TailwindSourceDir Include="@(TailwindSource->'%(FullPath)')" />
+      <_TailwindSourceFile Include="%(_TailwindSourceDir.Identity)\**\*.nwui;%(_TailwindSourceDir.Identity)\**\*.cs;%(_TailwindSourceDir.Identity)\**\*.css;%(_TailwindSourceDir.Identity)\**\*.html"
+                           Exclude="%(_TailwindSourceDir.Identity)\**\bin\**;%(_TailwindSourceDir.Identity)\**\obj\**"
+                           Condition="'@(_TailwindSourceDir)' != ''" />
+      <_TailwindProjectFile Include="$(MSBuildProjectDirectory)\**\*.nwui;$(MSBuildProjectDirectory)\**\*.css;$(MSBuildProjectDirectory)\**\*.html"
+                            Exclude="$(MSBuildProjectDirectory)\bin\**;$(MSBuildProjectDirectory)\obj\**;$(BaseIntermediateOutputPath)**;$(BaseOutputPath)**" />
+
+      <!-- The wrapper imports the app's stylesheet and adds the extra scan roots. Paths are relative to
+           the wrapper, with forward slashes, as CSS expects. -->
+      <_TailwindWrapperLine Include="/* Generated by NwUi.Tailwind. Do not edit. */" />
+      <_TailwindWrapperLine Include="@import &quot;$([MSBuild]::MakeRelative('$(_TailwindIntermediateDir)', '$(_TailwindInputFullPath)').Replace('\', '/'))&quot;%3B" />
+      <_TailwindWrapperLine Include="@source &quot;$([MSBuild]::MakeRelative('$(_TailwindIntermediateDir)', '%(_TailwindSourceDir.Identity)').Replace('\', '/'))&quot;%3B" Condition="'@(_TailwindSourceDir)' != ''" />
+      <_TailwindWrapperLine Include="@source not &quot;$([MSBuild]::MakeRelative('$(_TailwindIntermediateDir)', '%(_TailwindSourceDir.Identity)\bin').Replace('\', '/'))&quot;%3B" Condition="'@(_TailwindSourceDir)' != ''" />
+      <_TailwindWrapperLine Include="@source not &quot;$([MSBuild]::MakeRelative('$(_TailwindIntermediateDir)', '%(_TailwindSourceDir.Identity)\obj').Replace('\', '/'))&quot;%3B" Condition="'@(_TailwindSourceDir)' != ''" />
+      <_TailwindWrapperLine Include="@source not &quot;$([MSBuild]::MakeRelative('$(_TailwindIntermediateDir)', '$(MSBuildProjectDirectory)\bin').Replace('\', '/'))&quot;%3B" />
+      <_TailwindWrapperLine Include="@source not &quot;$([MSBuild]::MakeRelative('$(_TailwindIntermediateDir)', '$(MSBuildProjectDirectory)\obj').Replace('\', '/'))&quot;%3B" />
+    </ItemGroup>
+
+    <MakeDir Directories="$(_TailwindIntermediateDir)" />
+    <WriteLinesToFile File="$(_TailwindWrapperFile)" Lines="@(_TailwindWrapperLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+
+  <!-- Downloads the pinned Tailwind CLI once per machine and verifies its SHA-256. -->
+  <Target Name="TailwindDownload"
+          DependsOnTargets="_TailwindResolve"
+          Condition="'$(TailwindEnabled)' == 'true' AND '$(TailwindExecutablePath)' == '' AND '$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <_TailwindNeedsDownload>false</_TailwindNeedsDownload>
+      <_TailwindNeedsDownload Condition="!Exists('$(_TailwindDownloadedExe)') OR !Exists('$(_TailwindVerifiedMarker)')">true</_TailwindNeedsDownload>
+      <_TailwindDownloadUrl>$(TailwindDownloadBaseUrl.TrimEnd('/'))/v$(TailwindVersion)/tailwindcss-$(TailwindPlatform)</_TailwindDownloadUrl>
+      <!-- A name of its own, so parallel builds do not write the same file. -->
+      <_TailwindDownloadTemp>$(_TailwindIntermediateDir)download-$([System.Guid]::NewGuid().ToString('N'))\</_TailwindDownloadTemp>
+    </PropertyGroup>
+
+    <Message Condition="'$(_TailwindNeedsDownload)' == 'true'" Importance="high" Text="NwUi.Tailwind: downloading Tailwind CSS $(TailwindVersion) ($(TailwindPlatform)) from $(_TailwindDownloadUrl)" />
+    <DownloadFile Condition="'$(_TailwindNeedsDownload)' == 'true'"
+                  SourceUrl="$(_TailwindDownloadUrl)"
+                  DestinationFolder="$(_TailwindDownloadTemp)"
+                  DestinationFileName="tailwindcss-$(TailwindPlatform)"
+                  Retries="3"
+                  RetryDelayMilliseconds="2000" />
+    <GetFileHash Condition="'$(_TailwindNeedsDownload)' == 'true'" Files="$(_TailwindDownloadTemp)tailwindcss-$(TailwindPlatform)" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="_TailwindActualSha256" />
+    </GetFileHash>
+    <PropertyGroup Condition="'$(_TailwindNeedsDownload)' == 'true'">
+      <_TailwindHashMatches>false</_TailwindHashMatches>
+      <_TailwindHashMatches Condition="'$(_TailwindActualSha256.ToLowerInvariant())' == '$(TailwindSha256.ToLowerInvariant())'">true</_TailwindHashMatches>
+    </PropertyGroup>
+    <RemoveDir Condition="'$(_TailwindNeedsDownload)' == 'true' AND '$(_TailwindHashMatches)' != 'true'" Directories="$(_TailwindDownloadTemp)" />
+    <Error Condition="'$(_TailwindNeedsDownload)' == 'true' AND '$(_TailwindHashMatches)' != 'true'"
+           Code="NWTW005"
+           Text="The Tailwind CLI downloaded from $(_TailwindDownloadUrl) has SHA-256 $(_TailwindActualSha256.ToLowerInvariant()), but $(TailwindSha256.ToLowerInvariant()) was expected. The file was deleted." />
+
+    <MakeDir Condition="'$(_TailwindNeedsDownload)' == 'true'" Directories="$(_TailwindCacheVersionDir)" />
+    <Copy Condition="'$(_TailwindNeedsDownload)' == 'true'"
+          SourceFiles="$(_TailwindDownloadTemp)tailwindcss-$(TailwindPlatform)"
+          DestinationFiles="$(_TailwindDownloadedExe)"
+          Retries="5"
+          RetryDelayMilliseconds="500"
+          ContinueOnError="true" />
+    <Exec Condition="'$(_TailwindNeedsDownload)' == 'true' AND !$([MSBuild]::IsOSPlatform('Windows'))"
+          Command="chmod +x &quot;$(_TailwindDownloadedExe)&quot;" />
+    <Touch Condition="'$(_TailwindNeedsDownload)' == 'true'" Files="$(_TailwindVerifiedMarker)" AlwaysCreate="true" />
+    <RemoveDir Condition="'$(_TailwindNeedsDownload)' == 'true'" Directories="$(_TailwindDownloadTemp)" ContinueOnError="true" />
+  </Target>
+
+  <Target Name="_TailwindCollectInputs" DependsOnTargets="_TailwindResolve" Condition="'$(TailwindEnabled)' == 'true'">
+    <ItemGroup>
+      <_TailwindInput Include="$(_TailwindWrapperFile);$(_TailwindInputFullPath);$(MSBuildProjectFullPath)" />
+      <_TailwindInput Include="@(Compile);@(AdditionalFiles);@(_TailwindProjectFile);@(_TailwindSourceFile)" />
+      <_TailwindInput Include="$(_TailwindExe)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Compiles the stylesheet. Incremental: it runs again only when the stylesheet, a scanned file or the CLI changes. -->
+  <Target Name="TailwindBuild"
+          BeforeTargets="CoreCompile"
+          DependsOnTargets="_TailwindResolve;TailwindDownload;_TailwindCollectInputs"
+          Condition="'$(TailwindEnabled)' == 'true' AND '$(DesignTimeBuild)' != 'true'"
+          Inputs="@(_TailwindInput)"
+          Outputs="$(_TailwindOutputFullPath)">
+    <Exec Command="&quot;$(_TailwindExe)&quot; --input &quot;$(_TailwindWrapperFile)&quot; --output &quot;$(_TailwindOutputFullPath)&quot; --cwd &quot;$(MSBuildProjectDirectory)&quot; $(_TailwindMinifyArg)"
+          WorkingDirectory="$(MSBuildProjectDirectory)"
+          StandardOutputImportance="low"
+          StandardErrorImportance="low"
+          CustomErrorRegularExpression="^Error:" />
+    <Error Condition="!Exists('$(_TailwindOutputFullPath)')" Code="NWTW006" Text="Tailwind did not write '$(_TailwindOutputFullPath)'." />
+    <Touch Files="$(_TailwindOutputFullPath)" />
+    <ItemGroup>
+      <FileWrites Include="$(_TailwindOutputFullPath);$(_TailwindWrapperFile)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Serves the CSS at TailwindSitePath in a NetWasm app: dotnet run, dotnet publish and nwui-dev all pick it up. -->
+  <Target Name="TailwindAddSiteFile"
+          DependsOnTargets="_TailwindResolve"
+          Condition="'$(TailwindEnabled)' == 'true' AND '$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <NetWasmSiteFile Include="$(_TailwindOutputFullPath)" SitePath="$(TailwindSitePath.Replace('\', '/'))" />
+    </ItemGroup>
+  </Target>
+
+  <!-- In a project that is not a NetWasm app, the CSS is content copied to the output and publish folders. -->
+  <Target Name="_TailwindAddContent"
+          BeforeTargets="AssignTargetPaths"
+          DependsOnTargets="_TailwindResolve"
+          Condition="'$(TailwindEnabled)' == 'true' AND '$(NetWasmGuestFramework)' != 'true' AND '$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <Content Include="$(_TailwindOutputFullPath)" Link="$(TailwindSitePath)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+</Project>

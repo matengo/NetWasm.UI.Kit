@@ -1,0 +1,3 @@
+/* Tailwind and the Kit's design tokens. NwUi.Tailwind compiles this to app.css on build. */
+@import "tailwindcss";
+@import "../../../src/NwUi.Kit/styles/kit.css";

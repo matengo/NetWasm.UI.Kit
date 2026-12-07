@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "collapsible",
+  "title": "Collapsible",
+  "description": "A section that shows and hides its content, on the NetWasm.UI.Primitives Disclosure.",
+  "files": [
+    "Collapsible.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Primitives"
+    ]
+  },
+  "registryDependencies": []
+}

@@ -1,0 +1,7 @@
+@namespace NwUi.Kit
+@* The body of a Card. *@
+<div data-slot="card-content" class="px-6" @attributes="Attributes">@render(ChildContent)</div>
+
+@code {
+    public Slot? ChildContent { get; set; }
+}

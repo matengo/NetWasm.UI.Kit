@@ -424,3 +424,6 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# The VisualStudio template ignores *.e2e (case-insensitive on Windows), which matches the E2E project.
+!/tests/NwUi.Kit.E2E/

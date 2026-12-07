@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "A styled native checkbox.",
+  "files": [
+    "Checkbox.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi"
+    ]
+  },
+  "registryDependencies": []
+}

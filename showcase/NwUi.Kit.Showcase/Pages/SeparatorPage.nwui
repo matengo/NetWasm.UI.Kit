@@ -1,0 +1,19 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Separator" Description="Visually or semantically separates content.">
+    <Example Title="Separator">
+        <div class="w-full max-w-sm">
+            <div class="flex flex-col gap-1">
+                <h3 class="text-sm font-medium leading-none">NetWasm.UI Kit</h3>
+                <p class="text-sm text-muted-foreground">Styled components for NetWasm.UI.</p>
+            </div>
+            <Separator class="my-4" />
+            <div class="flex h-5 items-center gap-4 text-sm">
+                <div>Docs</div>
+                <Separator Orientation="vertical" />
+                <div>Source</div>
+                <Separator Orientation="vertical" />
+                <div>Showcase</div>
+            </div>
+        </div>
+    </Example>
+</DocPage>

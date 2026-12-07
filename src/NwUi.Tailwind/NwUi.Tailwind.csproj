@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- An MSBuild-only package: build\NwUi.Tailwind.props and .targets, no assembly. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <PackageId>NwUi.Tailwind</PackageId>
+    <Version>0.1.0-alpha.1</Version>
+    <Description>Tailwind CSS v4 for .NET projects without Node: downloads the pinned standalone Tailwind CLI, verifies its SHA-256 and compiles your stylesheet on build. Made for NetWasm.UI apps and the NwUi.Kit components.</Description>
+    <PackageTags>tailwind;tailwindcss;css;msbuild;netwasm;nwui</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <DevelopmentDependency>true</DevelopmentDependency>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- No lib/ folder is intended. -->
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="build\**" Pack="true" PackagePath="build\" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>
