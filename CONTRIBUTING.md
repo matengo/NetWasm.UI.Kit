@@ -9,8 +9,18 @@ CLI (about 100 MB) into a per-user cache.
 
 ```sh
 dotnet build NetWasm.UI.Kit.slnx -p:CI=true   # CI=true turns warnings into errors, as in CI
-dotnet test NetWasm.UI.Kit.slnx
+dotnet test NetWasm.UI.Kit.slnx --filter "FullyQualifiedName!~NwUi.Kit.E2E"   # unit tests
 ```
+
+The browser tests (axe on every showcase page in light/dark × LTR/RTL, plus keyboard checks) need
+Playwright's Chromium once:
+
+```sh
+pwsh tests/NwUi.Kit.E2E/bin/Debug/net10.0/playwright.ps1 install chromium
+dotnet test tests/NwUi.Kit.E2E
+```
+
+CI fails on any axe violation. See [tests/NwUi.Kit.E2E/README.md](tests/NwUi.Kit.E2E/README.md).
 
 Run the showcase with live reload:
 
@@ -37,7 +47,8 @@ Read [docs/components.md](docs/components.md) first. In short:
   `rtl:` counterpart. `LogicalPropertyTests` fails the build on physical utilities. See
   [docs/theming.md](docs/theming.md#right-to-left).
 - No component JavaScript. Interactive behaviour belongs in C#, ideally on `NwUi.Primitives`.
-- Add a page to the showcase and tests for anything with behaviour or variants.
+- Add a page to the showcase and tests for anything with behaviour or variants. New pages must pass
+  the axe scan; add the path to `AccessibilityTests.Pages`.
 
 ## WebAssembly size
 

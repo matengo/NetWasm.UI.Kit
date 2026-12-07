@@ -3,7 +3,7 @@
     <Example Title="Separator">
         <div class="w-full max-w-sm">
             <div class="flex flex-col gap-1">
-                <h4 class="text-sm font-medium leading-none">NetWasm.UI Kit</h4>
+                <h3 class="text-sm font-medium leading-none">NetWasm.UI Kit</h3>
                 <p class="text-sm text-muted-foreground">Styled components for NetWasm.UI.</p>
             </div>
             <Separator class="my-4" />

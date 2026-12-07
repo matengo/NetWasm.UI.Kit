@@ -66,11 +66,12 @@ public sealed class App : Component
                     {
                         Variant = "ghost",
                         Size = "sm",
-                        ChildContent = new Slot(() => Span(Text(() => rtl.Value ? "RTL" : "LTR"))),
+                        ChildContent = new Slot(() => Span("RTL")),
                         Attributes =
                         [
                             Attr("data-testid", "dir-toggle"),
-                            Attr("aria-label", () => rtl.Value ? "Switch to left-to-right" : "Switch to right-to-left"),
+                            Attr("aria-pressed", () => rtl.Value ? "true" : "false"),
+                            Attr("title", "Right-to-left"),
                             OnClick(() => rtl.Value = !rtl.Value),
                         ],
                     },

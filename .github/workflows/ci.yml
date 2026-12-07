@@ -15,8 +15,8 @@ env:
 
 jobs:
   build:
-    # Builds everything with warnings as errors, runs all tests, publishes the showcase in Release
-    # and packs NwUi.Tailwind.
+    # Builds everything with warnings as errors, runs the unit tests, publishes the showcase in
+    # Release and packs NwUi.Tailwind. The browser tests run in the e2e job.
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -38,7 +38,7 @@ jobs:
         run: dotnet build NetWasm.UI.Kit.slnx -p:CI=true
 
       - name: Test
-        run: dotnet test NetWasm.UI.Kit.slnx --no-build
+        run: dotnet test NetWasm.UI.Kit.slnx --no-build --filter "FullyQualifiedName!~NwUi.Kit.E2E"
 
       - name: Publish the showcase (Release)
         run: dotnet publish showcase/NwUi.Kit.Showcase -c Release -p:CI=true
@@ -73,3 +73,38 @@ jobs:
 
       - name: NwUi.Tailwind tests
         run: dotnet test tests/NwUi.Tailwind.Tests -p:CI=true
+
+  e2e:
+    # Serves the showcase with nwui-dev and runs axe on every page (light/dark x ltr/rtl) plus keyboard
+    # smoke tests in Chromium. Playwright and axe-core are test-only.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.nuget/packages
+            ~/.local/share/NwUi.Tailwind
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', '**/*.props', '**/*.targets', 'global.json') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Build the browser tests
+        run: dotnet build tests/NwUi.Kit.E2E -p:CI=true
+
+      - name: Install Chromium
+        run: pwsh tests/NwUi.Kit.E2E/bin/Debug/net10.0/playwright.ps1 install --with-deps chromium
+
+      - name: Browser tests
+        run: dotnet test tests/NwUi.Kit.E2E --no-build --logger "trx;LogFileName=e2e.trx"
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-results
+          path: tests/NwUi.Kit.E2E/TestResults/

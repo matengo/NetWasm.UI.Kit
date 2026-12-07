@@ -75,7 +75,7 @@ use. To try the NetWasm.UI preview feed, build with `-p:NwUiVersion="*-*"` (see 
 | `src/NwUi.Kit` | the components (`Components/<Name>/`) and the tokens (`styles/kit.css`); not packed |
 | `src/NwUi.Tailwind` | the Tailwind MSBuild package |
 | `showcase/NwUi.Kit.Showcase` | a NetWasm.UI app with every component, light/dark and LTR/RTL |
-| `tests/` | component tests (NwUi.Testing) and NwUi.Tailwind build tests |
+| `tests/` | component tests (NwUi.Testing), NwUi.Tailwind build tests and [browser tests](tests/NwUi.Kit.E2E/README.md) (Playwright + axe) |
 | `schemas/component.schema.json` | the schema for each component's `component.json` |
 | `docs/` | [Tailwind](docs/tailwind.md), [theming](docs/theming.md), [writing components](docs/components.md), [registry](docs/registry.md) |
 
