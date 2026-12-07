@@ -8,7 +8,7 @@
     </section>
     <section class="flex flex-col gap-3 text-sm leading-relaxed">
         <h2 class="text-lg font-semibold">Set up an app</h2>
-        <ol class="flex list-decimal flex-col gap-2 pl-5">
+        <ol class="flex list-decimal flex-col gap-2 ps-5">
             <li>Add the <code class="rounded bg-muted px-1 py-0.5">NwUi.Tailwind</code> package to your NetWasm.UI app.</li>
             <li>Copy <code class="rounded bg-muted px-1 py-0.5">styles/kit.css</code> next to your <code class="rounded bg-muted px-1 py-0.5">styles/app.css</code> and import both Tailwind and the tokens from <code class="rounded bg-muted px-1 py-0.5">app.css</code>.</li>
             <li>Link <code class="rounded bg-muted px-1 py-0.5">app.css</code> from <code class="rounded bg-muted px-1 py-0.5">index.html</code>.</li>

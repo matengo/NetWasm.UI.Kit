@@ -31,6 +31,11 @@ Read [docs/components.md](docs/components.md) first. In short:
 - Put `data-slot="<name>"` on the root element and pass attributes through with `@attributes`
   (in `.nwui`) or `Class(Classes), Splat(Attributes, Classes)` (in C#).
 - Use colours from the tokens (`bg-primary`, `text-muted-foreground`), not Tailwind's palette.
+- Use logical utilities so components work right-to-left: `ms-`/`me-`, `ps-`/`pe-`, `start-`/`end-`,
+  `text-start`/`text-end`, `rounded-s`/`rounded-e`, `border-s`/`border-e`, never `ml-`, `pr-`,
+  `left-`, `text-left` and so on. Horizontal `translate-x-*` has no logical form: pair it with an
+  `rtl:` counterpart. `LogicalPropertyTests` fails the build on physical utilities. See
+  [docs/theming.md](docs/theming.md#right-to-left).
 - No component JavaScript. Interactive behaviour belongs in C#, ideally on `NwUi.Primitives`.
 - Add a page to the showcase and tests for anything with behaviour or variants.
 

@@ -10,7 +10,7 @@ namespace NwUi.Kit.Showcase;
 // Inside namespace NwUi.Kit, the Kit's Button, Label and Input types hide Html.Button and friends,
 // so this file calls them as Html.Button etc.
 
-/// <summary>The showcase shell: a sidebar with every component, the routed page and a light/dark toggle.</summary>
+/// <summary>The showcase shell: a sidebar with every component, the routed page, and light/dark and LTR/RTL toggles.</summary>
 public sealed class App : Component
 {
     private static readonly (string Path, string Title, Func<Node> Page)[] Pages =
@@ -33,6 +33,7 @@ public sealed class App : Component
     private const string LinkClasses = "rounded-md px-3 py-1.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground ";
 
     private readonly Signal<bool> dark = new(false);
+    private readonly Signal<bool> rtl = new(false);
 
     protected override Node Build()
     {
@@ -52,6 +53,7 @@ public sealed class App : Component
 
         return Div(
             Attr("class", () => dark.Value ? "dark" : null),
+            Attr("dir", () => rtl.Value ? "rtl" : "ltr"),
             Div(
                 Class("min-h-screen bg-background text-foreground"),
                 Header(
@@ -60,6 +62,18 @@ public sealed class App : Component
                     Span(Class("text-xs text-muted-foreground"), "preview"),
                     Div(Class("flex-1")),
                     A(Href("https://github.com/matengo/NetWasm.UI.Kit"), Class("text-sm text-muted-foreground hover:text-foreground"), "GitHub"),
+                    new Button
+                    {
+                        Variant = "ghost",
+                        Size = "sm",
+                        ChildContent = new Slot(() => Span(Text(() => rtl.Value ? "RTL" : "LTR"))),
+                        Attributes =
+                        [
+                            Attr("data-testid", "dir-toggle"),
+                            Attr("aria-label", () => rtl.Value ? "Switch to left-to-right" : "Switch to right-to-left"),
+                            OnClick(() => rtl.Value = !rtl.Value),
+                        ],
+                    },
                     new Button
                     {
                         Variant = "ghost",

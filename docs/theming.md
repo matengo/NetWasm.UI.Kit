@@ -70,3 +70,27 @@ Div(Class(() => dark.Value ? "dark" : null), /* the app */)
 To follow the operating system instead, replace the `@custom-variant` line with
 `@custom-variant dark (@media (prefers-color-scheme: dark));` and move the `.dark { ... }`
 variables into a `@media (prefers-color-scheme: dark) { :root { ... } }` block.
+
+## Right-to-left
+
+Components follow the `dir` attribute. Put `dir="rtl"` on `<html>` or on any ancestor:
+
+```csharp
+var rtl = new Signal<bool>(false);
+// ...
+Div(Attr("dir", () => rtl.Value ? "rtl" : "ltr"), /* the app */)
+```
+
+This works because the components only use logical utilities (`ms-`, `pe-`, `start-`, `text-start`,
+`rounded-s`, `border-e`), which map to `margin-inline-start` and friends. The few things CSS cannot
+mirror by itself use Tailwind's `rtl:` variant; the Switch thumb, for example, has
+`peer-checked:translate-x-[calc(100%-1px)] rtl:peer-checked:-translate-x-[calc(100%-1px)]`.
+Do the same in your own components: a test (`LogicalPropertyTests`) fails on physical `ml-`, `pr-`,
+`left-`, `text-left`, `rounded-l`, `border-r`, ... utilities and on `translate-x-*` without an `rtl:`
+counterpart.
+
+Keyboard: arrow keys in horizontal Tabs come from `NwUi.Primitives`, which in 0.19 always treats
+ArrowRight as "next". Following `dir` there is tracked upstream in
+[matengo/NetWasm.UI#70](https://github.com/matengo/NetWasm.UI/issues/70).
+
+The showcase has an LTR/RTL toggle next to the theme toggle.

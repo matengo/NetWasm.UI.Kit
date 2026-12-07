@@ -1,6 +1,6 @@
 # NwUi.Kit showcase
 
-A NetWasm.UI app that shows every Kit component with live examples, in light and dark.
+A NetWasm.UI app that shows every Kit component with live examples, in light and dark and left-to-right and right-to-left.
 
 ```sh
 cd showcase/NwUi.Kit.Showcase

@@ -21,7 +21,9 @@ public sealed class Switch : Component
 
     public const string ThumbClasses =
         "pointer-events-none relative block size-4 translate-x-px rounded-full bg-background ring-0 transition-transform " +
-        "peer-checked:translate-x-[calc(100%-1px)] dark:bg-foreground dark:peer-checked:bg-primary-foreground";
+        "peer-checked:translate-x-[calc(100%-1px)] dark:bg-foreground dark:peer-checked:bg-primary-foreground " +
+        // translate has no logical form, so right-to-left mirrors it.
+        "rtl:-translate-x-px rtl:peer-checked:-translate-x-[calc(100%-1px)]";
 
     public Signal<bool>? Checked { get; set; }
 

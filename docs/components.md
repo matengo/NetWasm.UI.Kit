@@ -41,6 +41,10 @@ bindings (Input, Checkbox) and wrappers whose name clashes with the primitive th
   default.
 - **Use the tokens** (`bg-primary`, `border-input`, `text-muted-foreground`, `rounded-md`), not
   Tailwind's palette, so themes work. See [theming.md](theming.md).
+- **Logical, not physical.** Use `ms-`/`me-`, `ps-`/`pe-`, `start-`/`end-`, `text-start`/`text-end`,
+  `rounded-s`/`rounded-e` and `border-s`/`border-e` instead of their left/right forms, and give every
+  horizontal `translate-x-*` an `rtl:` counterpart, so components mirror under `dir="rtl"`.
+  `LogicalPropertyTests` checks the Kit and the showcase. See [theming.md](theming.md#right-to-left).
 - **Expose the class string** (`public const string Classes` or a static `Classes(...)` method) when
   it is useful on other elements, e.g. a link styled as a badge.
 - There is no class merging: the caller's `class` is appended after the component's. Prefer adding

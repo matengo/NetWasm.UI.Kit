@@ -19,7 +19,7 @@ public sealed class Collapsible : Component
 {
     public const string Classes =
         "group/collapsible flex w-full flex-col gap-1 " +
-        "[&>button]:flex [&>button]:w-full [&>button]:items-center [&>button]:gap-2 [&>button]:rounded-md [&>button]:px-3 [&>button]:py-2 [&>button]:text-left [&>button]:text-sm [&>button]:font-medium [&>button]:outline-none [&>button]:transition-[color,box-shadow] " +
+        "[&>button]:flex [&>button]:w-full [&>button]:items-center [&>button]:gap-2 [&>button]:rounded-md [&>button]:px-3 [&>button]:py-2 [&>button]:text-start [&>button]:text-sm [&>button]:font-medium [&>button]:outline-none [&>button]:transition-[color,box-shadow] " +
         "[&>button]:hover:bg-accent [&>button]:hover:text-accent-foreground [&>button]:focus-visible:ring-[3px] [&>button]:focus-visible:ring-ring/50 " +
         "[&>button]:disabled:pointer-events-none [&>button]:disabled:opacity-50 " +
         "[&>[role=region]]:px-3 [&>[role=region]]:pb-2 [&>[role=region]]:text-sm";

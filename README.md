@@ -57,7 +57,7 @@ Until `dotnet nwui add` exists (see [docs/registry.md](docs/registry.md)), copy 
    `component.json` lists the NuGet packages it needs (`NwUi`, sometimes `NwUi.Primitives`).
 4. Use it: `<Button Variant="outline" @onclick="Save">Save</Button>`.
 
-Dark mode: put the `dark` class on any ancestor. See [docs/theming.md](docs/theming.md).
+Dark mode: put the `dark` class on any ancestor. Right-to-left: put `dir="rtl"` on any ancestor; the components use logical utilities only. See [docs/theming.md](docs/theming.md).
 
 ## Compatibility
 
@@ -74,7 +74,7 @@ use. To try the NetWasm.UI preview feed, build with `-p:NwUiVersion="*-*"` (see 
 |---|---|
 | `src/NwUi.Kit` | the components (`Components/<Name>/`) and the tokens (`styles/kit.css`); not packed |
 | `src/NwUi.Tailwind` | the Tailwind MSBuild package |
-| `showcase/NwUi.Kit.Showcase` | a NetWasm.UI app with every component, light and dark |
+| `showcase/NwUi.Kit.Showcase` | a NetWasm.UI app with every component, light/dark and LTR/RTL |
 | `tests/` | component tests (NwUi.Testing) and NwUi.Tailwind build tests |
 | `schemas/component.schema.json` | the schema for each component's `component.json` |
 | `docs/` | [Tailwind](docs/tailwind.md), [theming](docs/theming.md), [writing components](docs/components.md), [registry](docs/registry.md) |
