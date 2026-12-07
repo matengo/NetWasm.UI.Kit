@@ -1,0 +1,7 @@
+@namespace NwUi.Kit
+@* The title of a Card. *@
+<div data-slot="card-title" class="font-semibold leading-none" @attributes="Attributes">@render(ChildContent)</div>
+
+@code {
+    public Slot? ChildContent { get; set; }
+}

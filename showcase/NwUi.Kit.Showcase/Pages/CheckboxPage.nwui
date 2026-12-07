@@ -1,0 +1,26 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Checkbox" Description="A control that allows the user to toggle between checked and not checked.">
+    <Example Title="Checkbox" class="flex-col items-start">
+        <div class="flex items-center gap-3">
+            <Checkbox id="terms" @bind-Checked="accepted" />
+            <Label for="terms">Accept terms and conditions</Label>
+        </div>
+        <p class="text-sm text-muted-foreground" data-testid="terms-state">@State()</p>
+    </Example>
+    <Example Title="Checked by default and disabled" class="flex-col items-start">
+        <div class="flex items-center gap-3">
+            <Checkbox id="news" DefaultChecked="@(true)" />
+            <Label for="news">Send me the newsletter</Label>
+        </div>
+        <div class="flex items-center gap-3">
+            <Checkbox id="locked" disabled="@(true)" />
+            <Label for="locked" class="opacity-50">Not available</Label>
+        </div>
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<bool> accepted = new(false);
+
+    private string State() => accepted.Value ? "Accepted." : "Not accepted yet.";
+}

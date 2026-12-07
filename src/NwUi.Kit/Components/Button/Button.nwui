@@ -1,0 +1,11 @@
+@namespace NwUi.Kit
+@* A button. Variant: default, destructive, outline, secondary, ghost, link. Size: default, sm, lg, icon.
+   Attributes on the tag (class, type, disabled, aria-*, @onclick, ...) land on the <button>. *@
+<button type="button" data-slot="button" class="@(ButtonStyles.Classes(Variant.Value, Size.Value))" @attributes="Attributes">@render(ChildContent)</button>
+
+@prop string Variant = "default";
+@prop string Size = "default";
+
+@code {
+    public Slot? ChildContent { get; set; }
+}

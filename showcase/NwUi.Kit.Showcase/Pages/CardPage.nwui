@@ -1,0 +1,26 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Card" Description="Displays a card with header, content and footer.">
+    <Example Title="Card">
+        <Card class="w-full max-w-sm">
+            <CardHeader>
+                <CardTitle>Login to your account</CardTitle>
+                <CardDescription>Enter your email below to login to your account.</CardDescription>
+                <CardAction><Button Variant="link">Sign up</Button></CardAction>
+            </CardHeader>
+            <CardContent class="flex flex-col gap-6">
+                <div class="grid gap-2">
+                    <Label for="card-email">Email</Label>
+                    <Input id="card-email" type="email" placeholder="Email" />
+                </div>
+                <div class="grid gap-2">
+                    <Label for="card-password">Password</Label>
+                    <Input id="card-password" type="password" />
+                </div>
+            </CardContent>
+            <CardFooter class="flex-col gap-2">
+                <Button class="w-full">Login</Button>
+                <Button Variant="outline" class="w-full">Login with GitHub</Button>
+            </CardFooter>
+        </Card>
+    </Example>
+</DocPage>

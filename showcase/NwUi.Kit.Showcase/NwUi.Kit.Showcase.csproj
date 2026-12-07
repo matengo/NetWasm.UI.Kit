@@ -1,0 +1,25 @@
+<Project Sdk="NetWasm.Sdk">
+  <!--
+    The Kit's showcase: every component with live examples. It imports NwUi.Tailwind from source, the way the
+    NwUi.Tailwind package would, and scans the Kit's components for classes.
+  -->
+  <Import Project="..\..\src\NwUi.Tailwind\build\NwUi.Tailwind.props" />
+  <PropertyGroup>
+    <TargetFramework>net10.0-netwasm</TargetFramework>
+    <OutputType>JsModule</OutputType>
+    <NetWasmJavaScriptHosts>page</NetWasmJavaScriptHosts>
+    <NetWasmGarbageCollector>NetWasm</NetWasmGarbageCollector>
+    <NetWasmTypeNames>false</NetWasmTypeNames>
+    <RootNamespace>NwUi.Kit.Showcase</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NwUi.Browser" Version="$(NwUiToolsVersion)" />
+    <ProjectReference Include="..\..\src\NwUi.Kit\NwUi.Kit.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="wwwroot\**" CopyToPublishDirectory="PreserveNewest" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <TailwindSource Include="..\..\src\NwUi.Kit" />
+  </ItemGroup>
+  <Import Project="..\..\src\NwUi.Tailwind\build\NwUi.Tailwind.targets" />
+</Project>

@@ -1,0 +1,35 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Getting started" Description="Styled, accessible components for NetWasm.UI, inspired by shadcn/ui. Copy the ones you need into your app and make them yours.">
+    <section class="flex flex-col gap-3 text-sm leading-relaxed">
+        <h2 class="text-lg font-semibold">How it works</h2>
+        <p>Each component is a folder of <code class="rounded bg-muted px-1 py-0.5">.nwui</code> or <code class="rounded bg-muted px-1 py-0.5">.cs</code> files with its Tailwind classes inside. You copy the folder into your app and own the code: change classes, add variants, remove what you do not need.</p>
+        <p>Colours, radius and dark mode come from CSS variables in <code class="rounded bg-muted px-1 py-0.5">kit.css</code>, so a theme is a set of variables, not a set of classes.</p>
+        <p>Tailwind CSS runs at build time through the <code class="rounded bg-muted px-1 py-0.5">NwUi.Tailwind</code> MSBuild package. There is no Node and no component JavaScript: behaviour is C# compiled to WebAssembly.</p>
+    </section>
+    <section class="flex flex-col gap-3 text-sm leading-relaxed">
+        <h2 class="text-lg font-semibold">Set up an app</h2>
+        <ol class="flex list-decimal flex-col gap-2 pl-5">
+            <li>Add the <code class="rounded bg-muted px-1 py-0.5">NwUi.Tailwind</code> package to your NetWasm.UI app.</li>
+            <li>Copy <code class="rounded bg-muted px-1 py-0.5">styles/kit.css</code> next to your <code class="rounded bg-muted px-1 py-0.5">styles/app.css</code> and import both Tailwind and the tokens from <code class="rounded bg-muted px-1 py-0.5">app.css</code>.</li>
+            <li>Link <code class="rounded bg-muted px-1 py-0.5">app.css</code> from <code class="rounded bg-muted px-1 py-0.5">index.html</code>.</li>
+            <li>Copy a component folder, such as <code class="rounded bg-muted px-1 py-0.5">Components/Button</code>, into your project and use it: <code class="rounded bg-muted px-1 py-0.5">&lt;Button Variant="outline"&gt;Save&lt;/Button&gt;</code>.</li>
+        </ol>
+    </section>
+    <section class="flex flex-col gap-3">
+        <h2 class="text-lg font-semibold">A taste</h2>
+        <Card class="max-w-sm">
+            <CardHeader>
+                <CardTitle>Create project</CardTitle>
+                <CardDescription>Deploy your new project in one click.</CardDescription>
+            </CardHeader>
+            <CardContent class="flex flex-col gap-2">
+                <Label for="home-name">Name</Label>
+                <Input id="home-name" placeholder="Name of your project" />
+            </CardContent>
+            <CardFooter class="flex justify-between">
+                <Button Variant="outline">Cancel</Button>
+                <Button>Deploy</Button>
+            </CardFooter>
+        </Card>
+    </section>
+</DocPage>

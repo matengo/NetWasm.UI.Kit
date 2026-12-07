@@ -1,0 +1,9 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Label" Description="Renders an accessible label associated with a control.">
+    <Example Title="Label">
+        <div class="flex items-center gap-2">
+            <Checkbox id="label-terms" />
+            <Label for="label-terms">Accept terms and conditions</Label>
+        </div>
+    </Example>
+</DocPage>

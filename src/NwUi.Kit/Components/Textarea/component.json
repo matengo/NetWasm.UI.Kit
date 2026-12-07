@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "A multi-line text input that grows with its content.",
+  "files": [
+    "Textarea.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi"
+    ]
+  },
+  "registryDependencies": []
+}

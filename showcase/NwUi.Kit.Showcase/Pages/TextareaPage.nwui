@@ -1,0 +1,17 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Textarea" Description="Displays a form textarea that grows with its content.">
+    <Example Title="Textarea" class="flex-col">
+        <div class="grid w-full max-w-md gap-2">
+            <Label for="message">Your message</Label>
+            <Textarea id="message" @bind-Value="message" placeholder="Type your message here." />
+            <p class="text-sm text-muted-foreground">@(message.Value.Length) characters</p>
+        </div>
+    </Example>
+    <Example Title="Disabled">
+        <Textarea disabled="@(true)" placeholder="Disabled" class="max-w-md" aria-label="Disabled" />
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<string> message = new("");
+}

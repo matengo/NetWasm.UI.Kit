@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "A pulsing placeholder shown while content loads.",
+  "files": [
+    "Skeleton.nwui"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi"
+    ]
+  },
+  "registryDependencies": []
+}

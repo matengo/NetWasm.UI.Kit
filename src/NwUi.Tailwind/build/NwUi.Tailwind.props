@@ -1,0 +1,10 @@
+<Project>
+  <!--
+    NwUi.Tailwind: compiles a Tailwind CSS v4 stylesheet on build with the standalone Tailwind CLI,
+    without Node. The defaults are set in NwUi.Tailwind.targets, after the project file, so any of
+    the documented properties can be set in the project file. See docs/tailwind.md.
+  -->
+  <PropertyGroup>
+    <NwUiTailwindImported>true</NwUiTailwindImported>
+  </PropertyGroup>
+</Project>

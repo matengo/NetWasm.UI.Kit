@@ -1,0 +1,12 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Badge" Description="Displays a badge or a component that looks like a badge.">
+    <Example Title="Variants">
+        <Badge>Badge</Badge>
+        <Badge Variant="secondary">Secondary</Badge>
+        <Badge Variant="destructive">Destructive</Badge>
+        <Badge Variant="outline">Outline</Badge>
+    </Example>
+    <Example Title="As a link">
+        <a href="https://github.com/matengo/NetWasm.UI" class="@(Badge.Classes("outline"))">NetWasm.UI</a>
+    </Example>
+</DocPage>

@@ -1,0 +1,7 @@
+@namespace NwUi.Kit
+@* The title of an Alert. *@
+<div data-slot="alert-title" class="col-start-2 line-clamp-1 min-h-4 font-medium tracking-tight" @attributes="Attributes">@render(ChildContent)</div>
+
+@code {
+    public Slot? ChildContent { get; set; }
+}

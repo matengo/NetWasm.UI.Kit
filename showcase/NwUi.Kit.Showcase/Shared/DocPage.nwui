@@ -1,0 +1,16 @@
+@namespace NwUi.Kit.Showcase.Shared
+@* The frame of a component page: a title, a short description and the examples. *@
+<article class="flex flex-col gap-10">
+    <header class="flex flex-col gap-2">
+        <h1 class="text-3xl font-semibold tracking-tight">@(Title.Value)</h1>
+        <p class="text-muted-foreground">@(Description.Value)</p>
+    </header>
+    @render(ChildContent)
+</article>
+
+@prop string Title = "";
+@prop string Description = "";
+
+@code {
+    public Slot? ChildContent { get; set; }
+}

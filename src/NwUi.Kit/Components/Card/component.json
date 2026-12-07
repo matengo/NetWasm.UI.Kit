@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "card",
+  "title": "Card",
+  "description": "A bordered surface with header, title, description, action, content and footer parts.",
+  "files": [
+    "Card.nwui",
+    "CardAction.nwui",
+    "CardContent.nwui",
+    "CardDescription.nwui",
+    "CardFooter.nwui",
+    "CardHeader.nwui",
+    "CardTitle.nwui"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi"
+    ]
+  },
+  "registryDependencies": []
+}

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The Kit's components, one folder per component under Components/. Not packed: apps copy the
+    components they use (later with `dotnet nwui add`, see docs/registry.md). This project exists so
+    the showcase and the tests compile against the same source.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <RootNamespace>NwUi.Kit</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NwUi" Version="$(NwUiVersion)" />
+    <PackageReference Include="NwUi.Primitives" Version="$(NwUiVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="styles\**;Components\**\component.json" />
+  </ItemGroup>
+</Project>

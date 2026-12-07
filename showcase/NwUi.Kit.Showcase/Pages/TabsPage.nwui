@@ -1,0 +1,47 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Tabs" Description="A set of layered sections of content, known as tab panels, that are displayed one at a time.">
+    <Example Title="Tabs">
+        <Tabs DefaultValue="account" class="w-full max-w-sm">
+            <TabsList>
+                <TabsTrigger Value="account">Account</TabsTrigger>
+                <TabsTrigger Value="password">Password</TabsTrigger>
+            </TabsList>
+            <TabsContent Value="account">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Account</CardTitle>
+                        <CardDescription>Make changes to your account here.</CardDescription>
+                    </CardHeader>
+                    <CardContent class="grid gap-2">
+                        <Label for="tabs-name">Name</Label>
+                        <Input id="tabs-name" DefaultValue="Ada Lovelace" />
+                    </CardContent>
+                    <CardFooter><Button>Save changes</Button></CardFooter>
+                </Card>
+            </TabsContent>
+            <TabsContent Value="password">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Password</CardTitle>
+                        <CardDescription>Change your password here.</CardDescription>
+                    </CardHeader>
+                    <CardContent class="grid gap-2">
+                        <Label for="tabs-current">Current password</Label>
+                        <Input id="tabs-current" type="password" />
+                    </CardContent>
+                    <CardFooter><Button>Save password</Button></CardFooter>
+                </Card>
+            </TabsContent>
+        </Tabs>
+    </Example>
+    <Example Title="Vertical">
+        <Tabs DefaultValue="general" Vertical="@(true)" class="w-full max-w-md">
+            <TabsList>
+                <TabsTrigger Value="general">General</TabsTrigger>
+                <TabsTrigger Value="security">Security</TabsTrigger>
+            </TabsList>
+            <TabsContent Value="general" class="text-sm">General settings.</TabsContent>
+            <TabsContent Value="security" class="text-sm">Security settings.</TabsContent>
+        </Tabs>
+    </Example>
+</DocPage>

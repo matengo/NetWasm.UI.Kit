@@ -1,0 +1,2 @@
+@* The bg class appears only in this template: Tailwind must find it in .nwui files. *@
+<section class="bg-[#123456] text-fixture">Fixture</section>

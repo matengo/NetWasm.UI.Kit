@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build:
+    # Builds everything with warnings as errors, runs all tests, publishes the showcase in Release
+    # and packs NwUi.Tailwind.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.nuget/packages
+            ~/.local/share/NwUi.Tailwind
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', '**/*.props', '**/*.targets', 'global.json') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Build
+        run: dotnet build NetWasm.UI.Kit.slnx -p:CI=true
+
+      - name: Test
+        run: dotnet test NetWasm.UI.Kit.slnx --no-build
+
+      - name: Publish the showcase (Release)
+        run: dotnet publish showcase/NwUi.Kit.Showcase -c Release -p:CI=true
+
+      - name: Pack NwUi.Tailwind
+        run: dotnet pack src/NwUi.Tailwind -c Release -o "$RUNNER_TEMP/feed"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: showcase
+          path: showcase/NwUi.Kit.Showcase/bin/Release/net10.0-netwasm/publish/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: ${{ runner.temp }}/feed/*.nupkg
+
+  tailwind:
+    # NwUi.Tailwind picks the Tailwind CLI for the build machine, so its tests run on every OS.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: NwUi.Tailwind tests
+        run: dotnet test tests/NwUi.Tailwind.Tests -p:CI=true

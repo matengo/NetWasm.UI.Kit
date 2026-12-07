@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "input",
+  "title": "Input",
+  "description": "A text input that binds to a Signal or a Field.",
+  "files": [
+    "Input.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi"
+    ]
+  },
+  "registryDependencies": []
+}

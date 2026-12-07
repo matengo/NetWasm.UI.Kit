@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/matengo/NetWasm.UI.Kit/schemas/component.schema.json",
+  "title": "NwUi.Kit component",
+  "description": "Describes one Kit component so a registry and `dotnet nwui add` can copy it into an app.",
+  "type": "object",
+  "required": ["name", "title", "description", "files", "dependencies", "registryDependencies"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "Registry name: the folder name in lower case." },
+    "title": { "type": "string", "description": "Display name; the folder name." },
+    "description": { "type": "string" },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "\\.(nwui|cs)$" },
+      "description": "Source files, relative to the component folder, copied into the app."
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nuget"],
+      "properties": {
+        "nuget": { "type": "array", "uniqueItems": true, "items": { "enum": ["NwUi", "NwUi.Primitives"] } }
+      }
+    },
+    "registryDependencies": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string" },
+      "description": "Other Kit components this one uses (by name)."
+    }
+  }
+}

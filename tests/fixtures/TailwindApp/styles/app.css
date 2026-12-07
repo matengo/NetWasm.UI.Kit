@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fixture: #0a0b0c;
+}

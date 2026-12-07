@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "badge",
+  "title": "Badge",
+  "description": "A small label with variants (default, secondary, destructive, outline).",
+  "files": [
+    "Badge.nwui"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi"
+    ]
+  },
+  "registryDependencies": []
+}

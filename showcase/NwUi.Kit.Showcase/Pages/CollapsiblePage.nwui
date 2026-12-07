@@ -1,0 +1,18 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Collapsible" Description="An interactive section that expands and collapses its content.">
+    <Example Title="Collapsible">
+        <Collapsible @bind-Open="open" class="w-full max-w-sm">
+            <template slot="Trigger">Three repositories starred</template>
+            <div class="flex flex-col gap-2">
+                <div class="rounded-md border px-4 py-2 font-mono text-sm">matengo/NetWasm.UI</div>
+                <div class="rounded-md border px-4 py-2 font-mono text-sm">matengo/NetWasm.UI.Kit</div>
+                <div class="rounded-md border px-4 py-2 font-mono text-sm">shadcn-ui/ui</div>
+            </div>
+        </Collapsible>
+        <p class="text-sm text-muted-foreground">@(open.Value ? "Open" : "Closed")</p>
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<bool> open = new(false);
+}
