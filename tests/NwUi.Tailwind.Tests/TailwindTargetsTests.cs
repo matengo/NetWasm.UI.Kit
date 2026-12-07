@@ -91,6 +91,31 @@ public sealed class TailwindTargetsTests : IDisposable
     }
 
     [Fact]
+    public void A_failed_copy_into_the_cache_is_not_marked_verified_and_the_download_is_used()
+    {
+        var (platform, script) = FakeCliScript();
+        var content = Encoding.UTF8.GetBytes(script);
+        using var server = new FileServer(content);
+        var cache = Path.Combine(temp, "cache");
+        var output = Path.Combine(temp, "app.css");
+        // A folder where the CLI should go makes the copy fail, like a cached CLI that another build has open.
+        Directory.CreateDirectory(Path.Combine(cache, "9.9.9", "tailwindcss-" + platform));
+
+        var result = MsBuild("TailwindBuild",
+            $"-p:TailwindDownloadBaseUrl={server.Url}",
+            $"-p:TailwindCacheDir={cache}",
+            "-p:TailwindVersion=9.9.9",
+            $"-p:TailwindPlatform={platform}",
+            $"-p:TailwindSha256={Convert.ToHexStringLower(SHA256.HashData(content))}",
+            $"-p:TailwindOutputFile={output}");
+
+        Assert.True(result.ExitCode == 0, result.Output);
+        Assert.Contains("NWTW007", result.Output);
+        Assert.Empty(Directory.GetFiles(Path.Combine(cache, "9.9.9"), "*.verified"));
+        Assert.Contains("fake tailwind", File.ReadAllText(output));
+    }
+
+    [Fact]
     public void An_unknown_version_without_a_hash_fails()
     {
         var result = MsBuild("TailwindDownload", "-p:TailwindVersion=9.9.9");
@@ -127,21 +152,23 @@ public sealed class TailwindTargetsTests : IDisposable
 
     private string WriteFakeCli()
     {
-        // The targets call: <cli> --input <wrapper> --output <file> --cwd <dir> [--minify]
-        if (OperatingSystem.IsWindows())
+        var (name, script) = FakeCliScript();
+        var path = Path.Combine(temp, "fake-tailwind-" + name);
+        File.WriteAllText(path, script);
+        if (!OperatingSystem.IsWindows())
         {
-            var path = Path.Combine(temp, "fake-tailwind.cmd");
-            File.WriteAllText(path, "@echo /* fake tailwind */> %4\r\n");
-            return path;
-        }
-        else
-        {
-            var path = Path.Combine(temp, "fake-tailwind");
-            File.WriteAllText(path, "#!/bin/sh\necho '/* fake tailwind */' > \"$4\"\n");
             File.SetUnixFileMode(path, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
-            return path;
         }
+
+        return path;
     }
+
+    /// <summary>A stand-in CLI that writes a comment to the output file, and a file name it runs under.</summary>
+    private static (string Name, string Script) FakeCliScript() =>
+        // The targets call: <cli> --input <wrapper> --output <file> --cwd <dir> [--minify]
+        OperatingSystem.IsWindows()
+            ? ("fake.cmd", "@echo /* fake tailwind */> %4\r\n")
+            : ("fake", "#!/bin/sh\necho '/* fake tailwind */' > \"$4\"\n");
 
     private static (int ExitCode, string Output) MsBuild(string target, params string[] properties)
     {
