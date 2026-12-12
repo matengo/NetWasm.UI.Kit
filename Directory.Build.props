@@ -7,9 +7,9 @@
     <!-- The NetWasm.UI packages the Kit is built and tested against. A capped range: a new minor
          version of NetWasm.UI may change the APIs the components use. Override with
          -p:NwUiVersion="*-*" to build against the preview feed (see nuget.config). -->
-    <NwUiVersion Condition="'$(NwUiVersion)' == ''">[0.19.0, 0.20.0)</NwUiVersion>
+    <NwUiVersion Condition="'$(NwUiVersion)' == ''">[0.21.0, 0.22.0)</NwUiVersion>
     <!-- The tools and test packages are not version-ranged. -->
-    <NwUiToolsVersion Condition="'$(NwUiToolsVersion)' == ''">0.19.0</NwUiToolsVersion>
+    <NwUiToolsVersion Condition="'$(NwUiToolsVersion)' == ''">0.21.0</NwUiToolsVersion>
 
     <Authors>Mattias Engman</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
