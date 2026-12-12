@@ -89,8 +89,9 @@ Do the same in your own components: a test (`LogicalPropertyTests`) fails on phy
 `left-`, `text-left`, `rounded-l`, `border-r`, ... utilities and on `translate-x-*` without an `rtl:`
 counterpart.
 
-Keyboard: arrow keys in horizontal Tabs come from `NwUi.Primitives`, which in 0.19 always treats
-ArrowRight as "next". Following `dir` there is tracked upstream in
-[matengo/NetWasm.UI#70](https://github.com/matengo/NetWasm.UI/issues/70).
+Keyboard: arrow keys in horizontal Tabs come from `NwUi.Primitives`. Its `Tabs.Dir` (since 0.20)
+swaps ArrowLeft and ArrowRight in a right-to-left group, but the Kit's `Tabs` doesn't pass it yet, so
+ArrowRight still means "next" (see
+[matengo/NetWasm.UI#70](https://github.com/matengo/NetWasm.UI/issues/70)).
 
 The showcase has an LTR/RTL toggle next to the theme toggle.
