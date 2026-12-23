@@ -113,7 +113,7 @@ jobs:
         run: pwsh tests/NwUi.Kit.E2E/bin/Debug/net10.0/playwright.ps1 install --with-deps ${{ matrix.browser }}
 
       - name: Browser tests
-        run: dotnet test tests/NwUi.Kit.E2E --no-build --logger "trx;LogFileName=e2e.trx"
+        run: dotnet test tests/NwUi.Kit.E2E --no-build --blame-hang-timeout 5m --blame-hang-dump-type none --logger "trx;LogFileName=e2e.trx"
 
       - uses: actions/upload-artifact@v4
         if: failure()

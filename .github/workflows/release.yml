@@ -53,7 +53,7 @@ jobs:
         run: pwsh tests/NwUi.Kit.E2E/bin/Debug/net10.0/playwright.ps1 install --with-deps chromium
 
       - name: Browser tests
-        run: dotnet test tests/NwUi.Kit.E2E --no-build
+        run: dotnet test tests/NwUi.Kit.E2E --no-build --blame-hang-timeout 5m --blame-hang-dump-type none
 
       - name: Smoke test the packages in a new app
         run: pwsh tests/smoke-test.ps1 -Feed "$RUNNER_TEMP/feed" -Version "$VERSION" -Browser
