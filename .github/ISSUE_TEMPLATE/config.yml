@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: NetWasm.UI
+    url: https://github.com/matengo/NetWasm.UI/issues
+    about: The framework, NwUi.Primitives, templates and the dev server

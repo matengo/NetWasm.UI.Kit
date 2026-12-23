@@ -12,6 +12,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  color-scheme: light;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -103,5 +104,9 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* The page behind a modal dialog or a sheet does not scroll. */
+  html:has(dialog:modal) {
+    overflow: hidden;
   }
 }

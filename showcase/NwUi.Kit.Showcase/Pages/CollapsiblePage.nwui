@@ -1,5 +1,5 @@
 @using NwUi.Kit.Showcase.Shared
-<DocPage Title="Collapsible" Description="An interactive section that expands and collapses its content.">
+<DocPage Name="collapsible" Title="Collapsible" Description="An interactive section that expands and collapses its content.">
     <Example Title="Collapsible">
         <Collapsible @bind-Open="open" class="w-full max-w-sm">
             <template slot="Trigger">Three repositories starred</template>

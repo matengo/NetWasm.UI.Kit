@@ -12,5 +12,7 @@
       "NwUi.Primitives"
     ]
   },
-  "registryDependencies": []
+  "registryDependencies": [
+    "direction"
+  ]
 }

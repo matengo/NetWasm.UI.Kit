@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The `nwui` tool: copies Kit components into an app. The components are embedded, so a tool version and
+    its components always belong together and `add` works offline.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>nwui</ToolCommandName>
+    <PackageId>NwUi.Cli</PackageId>
+    <RootNamespace>NwUi.Cli</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Description>Adds NetWasm.UI Kit components (styled, accessible, Tailwind CSS v4) to a NetWasm.UI app as source you own: nwui init, nwui add dialog.</Description>
+    <PackageTags>netwasm;nwui;components;tailwind;shadcn;cli</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\NwUi.Kit\Components\**\*.*" LogicalName="registry/components/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\NwUi.Kit\styles\kit.css" LogicalName="registry/kit.css" />
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="registry/LICENSE" />
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="registry/THIRD-PARTY-NOTICES.md" />
+    <AssemblyMetadata Include="NwUiVersion" Value="$(NwUiVersion)" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" />
+    <InternalsVisibleTo Include="NwUi.Cli.Tests" />
+    <InternalsVisibleTo Include="NwUi.Kit.SiteData" />
+  </ItemGroup>
+</Project>

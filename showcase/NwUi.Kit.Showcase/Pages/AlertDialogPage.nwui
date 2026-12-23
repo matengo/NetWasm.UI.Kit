@@ -1,0 +1,25 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="alertdialog" Title="Alert Dialog" Description="A modal dialog that interrupts the user with a decision and expects a response.">
+    <Example Title="Destructive action">
+        <AlertDialog>
+            <AlertDialogTrigger Variant="destructive">Delete account</AlertDialogTrigger>
+            <AlertDialogContent>
+                <AlertDialogHeader>
+                    <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                    <AlertDialogDescription>This permanently deletes your account. You cannot undo it.</AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction Variant="destructive" @onclick="Delete">Delete account</AlertDialogAction>
+                </AlertDialogFooter>
+            </AlertDialogContent>
+        </AlertDialog>
+        <p class="text-sm text-muted-foreground" data-testid="alert-dialog-state">@(status.Value)</p>
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<string> status = new("Nothing deleted.");
+
+    private void Delete() => status.Value = "Account deleted.";
+}

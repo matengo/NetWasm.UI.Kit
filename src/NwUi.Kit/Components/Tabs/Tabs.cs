@@ -25,6 +25,12 @@ public sealed class Tabs : Component
     /// <summary>Lays the tab list out vertically; arrow up/down move between tabs.</summary>
     public bool Vertical { get; set; }
 
+    /// <summary>
+    /// The reading direction, <c>"ltr"</c> or <c>"rtl"</c>: in a right-to-left tab list ArrowLeft moves to the next tab.
+    /// Null (the default) follows the nearest <see cref="DirectionProvider"/>.
+    /// </summary>
+    public Prop<string?> Dir { get; set; }
+
     public Slot? ChildContent { get; set; }
 
     protected override Node Build() => new P.Tabs
@@ -33,6 +39,7 @@ public sealed class Tabs : Component
         DefaultValue = DefaultValue,
         OnValueChange = OnValueChange,
         Vertical = Vertical,
+        Dir = Direction.Resolve(Dir),
         ChildContent = ChildContent,
         Attributes = [Attr("data-slot", "tabs"), Class("flex gap-2 data-[orientation=horizontal]:flex-col"), .. Attributes],
     }.Render();
@@ -60,11 +67,15 @@ public sealed class TabsTrigger : Component
 {
     public string Value { get; set; } = "";
 
+    /// <summary>Disables the tab: it cannot be selected and the arrow keys skip it.</summary>
+    public Prop<bool> Disabled { get; set; } = false;
+
     public Slot? ChildContent { get; set; }
 
     protected override Node Build() => new P.Tab
     {
         Value = Value,
+        Disabled = Disabled,
         ChildContent = ChildContent,
         Attributes =
         [

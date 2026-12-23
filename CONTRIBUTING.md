@@ -20,7 +20,16 @@ pwsh tests/NwUi.Kit.E2E/bin/Debug/net10.0/playwright.ps1 install chromium
 dotnet test tests/NwUi.Kit.E2E
 ```
 
-CI fails on any axe violation. See [tests/NwUi.Kit.E2E/README.md](tests/NwUi.Kit.E2E/README.md).
+CI runs them in Chromium, Firefox and WebKit and fails on any axe violation. See
+[tests/NwUi.Kit.E2E/README.md](tests/NwUi.Kit.E2E/README.md).
+
+The smoke test does what the README tells users to do, with packages from your checkout: a new app,
+`nwui init`, `nwui add` and a build. Run it when you change the CLI, `NwUi.Tailwind` or a
+`component.json`; `-Browser` also opens a dialog in the built app:
+
+```sh
+pwsh tests/smoke-test.ps1 -Browser
+```
 
 Run the showcase with live reload:
 
@@ -58,11 +67,30 @@ Code that runs in the browser should avoid APIs that pull in the Unicode tables 
 
 ## Overlays
 
-Popover, Dialog, Menu, Tooltip, Select and Combobox wait for the headless primitives in NetWasm.UI
-([matengo/NetWasm.UI#67](https://github.com/matengo/NetWasm.UI/issues/67)). Please don't add interim
-versions; feedback on the primitive APIs is very welcome in that repo instead.
-
+Dialogs, menus, popovers and tooltips build on `NwUi.Primitives`, which owns focus, keyboard,
+placement and dismissal. Style those parts; don't add your own behaviour. If a primitive falls short,
+open an issue in [NetWasm.UI](https://github.com/matengo/NetWasm.UI/issues). The pattern is in
+[docs/components.md](docs/components.md#overlays).
 ## Commits and pull requests
 
 Keep pull requests focused. Describe what changed and how you checked it (tests, showcase
-screenshots for visual changes).
+screenshots for visual changes), and add a line to `CHANGELOG.md` for anything users notice.
+
+## Releasing
+
+`NwUi.Cli` and `NwUi.Tailwind` share one version. Pushing a tag runs
+[`release.yml`](.github/workflows/release.yml): tests, the smoke test on the exact packages, nuget.org
+and a GitHub release.
+
+Once per repository:
+
+- On nuget.org, add a [Trusted Publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing)
+  policy for this repository and the workflow `release.yml`.
+- Set the repository variable `NUGET_USER` to the nuget.org user name that owns the policy.
+- Under Settings > Pages, choose GitHub Actions as the source.
+
+For each release:
+
+1. Set `Version` in `Directory.Build.props` and add a `## [x.y.z]` section to `CHANGELOG.md`.
+2. Merge to `main` and wait for CI.
+3. `git tag vx.y.z && git push origin vx.y.z`

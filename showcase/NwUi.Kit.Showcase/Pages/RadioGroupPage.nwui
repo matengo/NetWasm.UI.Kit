@@ -1,0 +1,36 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="radiogroup" Title="Radio Group" Description="A set of options of which exactly one can be picked.">
+    <Example Title="With labels">
+        <RadioGroup @bind-Value="density" aria-label="Density">
+            <div class="flex items-center gap-3">
+                <RadioGroupItem Value="default" id="density-default" />
+                <Label for="density-default">Default</Label>
+            </div>
+            <div class="flex items-center gap-3">
+                <RadioGroupItem Value="comfortable" id="density-comfortable" />
+                <Label for="density-comfortable">Comfortable</Label>
+            </div>
+            <div class="flex items-center gap-3">
+                <RadioGroupItem Value="compact" id="density-compact" />
+                <Label for="density-compact">Compact</Label>
+            </div>
+        </RadioGroup>
+        <p class="text-sm text-muted-foreground" data-testid="radio-state">Picked: @(density.Value)</p>
+    </Example>
+    <Example Title="Disabled option">
+        <RadioGroup DefaultValue="free" aria-label="Plan">
+            <div class="flex items-center gap-3">
+                <RadioGroupItem Value="free" id="plan-free" />
+                <Label for="plan-free">Free</Label>
+            </div>
+            <div class="flex items-center gap-3">
+                <RadioGroupItem Value="pro" id="plan-pro" Disabled="@(true)" />
+                <Label for="plan-pro">Pro (sold out)</Label>
+            </div>
+        </RadioGroup>
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<string> density = new("comfortable");
+}

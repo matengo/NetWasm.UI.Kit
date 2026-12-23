@@ -1,5 +1,5 @@
 @using NwUi.Kit.Showcase.Shared
-<DocPage Title="Switch" Description="A control that allows the user to toggle between on and off.">
+<DocPage Name="switch" Title="Switch" Description="A control that allows the user to toggle between on and off.">
     <Example Title="Switch">
         <div class="flex items-center gap-2">
             <Switch id="airplane" @bind-Checked="airplane" />

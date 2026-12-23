@@ -1,12 +1,17 @@
 @namespace NwUi.Kit.Showcase.Shared
-@* One live example: a heading and a preview area. Attributes go to the preview area. *@
+@* One live example: a heading, a preview area and its source. Attributes go to the preview area. *@
 <section class="flex flex-col gap-3">
-    <h2 class="text-lg font-semibold">@(Title.Value)</h2>
+    <h2 class="text-lg font-semibold">@(Title)</h2>
     <div class="flex min-h-32 flex-wrap items-center justify-center gap-4 rounded-lg border p-8" @attributes="Attributes">@render(ChildContent)</div>
+    <CodeBlock Label="@(Title + " source")" Source="@(source)" />
 </section>
 
-@prop string Title = "";
-
 @code {
+    private string source = "";
+
+    public string Title { get; set; } = "";
+
     public Slot? ChildContent { get; set; }
+
+    partial void OnInit() => source = ShowcaseData.Example(Use(DocPage.PageName) + "/" + Title) ?? "";
 }

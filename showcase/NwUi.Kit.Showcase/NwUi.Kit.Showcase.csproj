@@ -20,6 +20,32 @@
   <ItemGroup>
     <Content Include="wwwroot\**" CopyToPublishDirectory="PreserveNewest" Link="%(RecursiveDir)%(Filename)%(Extension)" />
     <TailwindSource Include="..\..\src\NwUi.Kit" />
+    <NetWasmJavaScriptModule Include="site.interop.mjs" Module="kit.site" />
   </ItemGroup>
+
+  <!-- The examples' source and the parameter tables as C#, and the registry as JSON under r/. -->
+  <PropertyGroup>
+    <SiteDataProject>$(MSBuildThisFileDirectory)..\..\tools\NwUi.Kit.SiteData\NwUi.Kit.SiteData.csproj</SiteDataProject>
+    <SiteDataDir>$(MSBuildThisFileDirectory)$(BaseIntermediateOutputPath)site\</SiteDataDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <SiteDataInput Include="Pages\*.nwui;..\..\src\NwUi.Kit\**;..\..\src\NwUi.Cli\**;..\..\tools\NwUi.Kit.SiteData\**;..\..\Directory.Build.props;$(MSBuildThisFileFullPath)"
+                   Exclude="..\..\**\bin\**;..\..\**\obj\**" />
+  </ItemGroup>
+  <Target Name="GenerateSiteData" Inputs="@(SiteDataInput)" Outputs="$(SiteDataDir)ShowcaseData.g.cs">
+    <MSBuild Projects="$(SiteDataProject)" Targets="Restore" Properties="MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" RemoveProperties="PublishDir;RuntimeIdentifier;TargetFramework" />
+    <MSBuild Projects="$(SiteDataProject)" Targets="Build" RemoveProperties="PublishDir;RuntimeIdentifier;TargetFramework">
+      <Output TaskParameter="TargetOutputs" PropertyName="SiteDataTool" />
+    </MSBuild>
+    <RemoveDir Directories="$(SiteDataDir)r" />
+    <Exec Command="&quot;$(DOTNET_HOST_PATH)&quot; &quot;$(SiteDataTool)&quot; Pages &quot;$(SiteDataDir)ShowcaseData.g.cs&quot; &quot;$(SiteDataDir)r&quot;" WorkingDirectory="$(MSBuildThisFileDirectory)" />
+  </Target>
+  <Target Name="AddSiteData" DependsOnTargets="GenerateSiteData" BeforeTargets="BeforeBuild;AssignTargetPaths;CoreCompile">
+    <ItemGroup>
+      <Compile Include="$(SiteDataDir)ShowcaseData.g.cs" />
+      <SiteRegistry Include="$(SiteDataDir)r\*" />
+      <Content Include="@(SiteRegistry)" Link="r\%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
   <Import Project="..\..\src\NwUi.Tailwind\build\NwUi.Tailwind.targets" />
 </Project>

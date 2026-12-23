@@ -1,5 +1,5 @@
 @using NwUi.Kit.Showcase.Shared
-<DocPage Title="Badge" Description="Displays a badge or a component that looks like a badge.">
+<DocPage Name="badge" Title="Badge" Description="Displays a badge or a component that looks like a badge.">
     <Example Title="Variants">
         <Badge>Badge</Badge>
         <Badge Variant="secondary">Secondary</Badge>

@@ -1,0 +1,44 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="select" Title="Select" Description="A button that shows the picked value and opens a list to pick from.">
+    <Example Title="Grouped options">
+        <Select @bind-Value="fruit">
+            <SelectTrigger aria-label="Fruit" class="w-48">
+                <SelectValue Placeholder="Pick a fruit" />
+            </SelectTrigger>
+            <SelectContent>
+                <SelectGroup>
+                    <SelectLabel>Fruits</SelectLabel>
+                    <SelectItem Value="apple" TextValue="Apple" />
+                    <SelectItem Value="banana" TextValue="Banana" />
+                    <SelectItem Value="blueberry" TextValue="Blueberry" />
+                </SelectGroup>
+                <SelectSeparator />
+                <SelectGroup>
+                    <SelectLabel>Vegetables</SelectLabel>
+                    <SelectItem Value="carrot" TextValue="Carrot" />
+                    <SelectItem Value="leek" TextValue="Leek" Disabled="@(true)" />
+                </SelectGroup>
+            </SelectContent>
+        </Select>
+        <p class="text-sm text-muted-foreground" data-testid="select-state">Picked: @(fruit.Value ?? "nothing")</p>
+    </Example>
+    <Example Title="Small and disabled">
+        <Select DefaultValue="utc">
+            <SelectTrigger Size="sm" aria-label="Time zone"><SelectValue /></SelectTrigger>
+            <SelectContent>
+                <SelectItem Value="utc" TextValue="UTC" />
+                <SelectItem Value="cet" TextValue="Central European Time" />
+            </SelectContent>
+        </Select>
+        <Select DefaultValue="sv" Disabled="@(true)">
+            <SelectTrigger aria-label="Language"><SelectValue /></SelectTrigger>
+            <SelectContent>
+                <SelectItem Value="sv" TextValue="Swedish" />
+            </SelectContent>
+        </Select>
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<string?> fruit = new(null);
+}

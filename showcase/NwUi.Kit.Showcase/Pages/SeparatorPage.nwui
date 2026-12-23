@@ -1,5 +1,5 @@
 @using NwUi.Kit.Showcase.Shared
-<DocPage Title="Separator" Description="Visually or semantically separates content.">
+<DocPage Name="separator" Title="Separator" Description="Visually or semantically separates content.">
     <Example Title="Separator">
         <div class="w-full max-w-sm">
             <div class="flex flex-col gap-1">

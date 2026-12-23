@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "direction",
+  "title": "Direction",
+  "description": "The reading direction (dir) for the components inside it: arrow keys in tabs, start/end alignment of floating panels.",
+  "files": [
+    "Direction.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi"
+    ]
+  },
+  "registryDependencies": []
+}

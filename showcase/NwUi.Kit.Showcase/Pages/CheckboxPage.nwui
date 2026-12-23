@@ -1,5 +1,5 @@
 @using NwUi.Kit.Showcase.Shared
-<DocPage Title="Checkbox" Description="A control that allows the user to toggle between checked and not checked.">
+<DocPage Name="checkbox" Title="Checkbox" Description="A control that allows the user to toggle between checked and not checked.">
     <Example Title="Checkbox" class="flex-col items-start">
         <div class="flex items-center gap-3">
             <Checkbox id="terms" @bind-Checked="accepted" />

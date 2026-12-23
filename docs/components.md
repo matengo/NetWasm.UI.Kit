@@ -88,9 +88,25 @@ new P.TabsList { Attributes = [Attr("data-slot", "tabs-list"), Class(ListClasses
 - No component JavaScript.
 - Avoid APIs that pull in the Unicode tables in Wasm code (see [CONTRIBUTING.md](../CONTRIBUTING.md)).
 
+## Overlays
+
+Dialog, Sheet, Popover, DropdownMenu, Select and Tooltip wrap `NwUi.Primitives`. The primitive owns
+focus, keyboard, placement and dismissal; the Kit adds classes and `data-slot`.
+
+- **Triggers look like buttons.** They take `Variant` (default `outline`) and `Size`, and use
+  `Button`'s classes. `Variant="none"` removes the look, for a trigger you style yourself.
+- **Closed panels stay in the page.** They are native popovers and dialogs; a `flex` or `grid` class
+  would show them, so add `not-open:hidden`.
+- **Direction.** Components with arrow keys or placement take `Dir` (`Prop<string?>`); null follows
+  `DirectionProvider`.
+- **Typeahead needs text.** Menu and select items take `TextValue` when their content is more than
+  plain text.
+
 ## Checklist
 
 1. The component folder with its sources and a `component.json` (a test checks that it matches).
-2. A page in `showcase/NwUi.Kit.Showcase/Pages/` and an entry in `App.cs`'s `Pages`.
-3. Tests in `tests/NwUi.Kit.Tests` for variants, attribute pass-through and behaviour.
-4. A row in the README's component table.
+2. A `/// <summary>` on every component and parameter: the site shows them, and its build fails without.
+3. A page in `showcase/NwUi.Kit.Showcase/Pages/` and an entry in `App.cs`'s `Pages`.
+4. Tests in `tests/NwUi.Kit.Tests` for variants, attribute pass-through and behaviour.
+5. The path in `AccessibilityTests.Pages`, and a browser test for keyboard and focus.
+6. A row in the README's component table.

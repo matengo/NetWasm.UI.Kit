@@ -1,15 +1,31 @@
-# Registry (planned)
-
-The goal is a shadcn-style workflow:
+# Registry and CLI
 
 ```sh
-dotnet nwui add button card
+dotnet nwui init              # once per app
+dotnet nwui add button card   # copies components, with the ones they build on
+dotnet nwui list              # all components, and which are installed
 ```
 
-copies the components' source into the app, adds the NuGet packages they need and pulls in the Kit
-components they depend on. The app then owns the code. The CLI and the registry do not exist yet;
-this page describes the format they will read, which every component already has.
+The registry is bundled in the `NwUi.Cli` package, so the CLI works offline and the components always
+match the NetWasm.UI version the CLI was made for. The same data is published as JSON at
+`https://matengo.github.io/NetWasm.UI.Kit/r/index.json` and `/r/<name>.json`.
 
+## What the commands do
+
+`init` adds the `NwUi.Tailwind` package, creates `styles/app.css` and `styles/kit.css` (the design
+tokens), and writes `nwui.json`. An existing `wwwroot/app.css` moves to `styles/site.css` and is
+imported from the new stylesheet. Options: `--namespace` (default `<RootNamespace>.Components.UI`)
+and `--dir` (default `Components/UI`).
+
+`add` copies the files, rewrites the `NwUi.Kit` namespace to yours, and adds missing NuGet packages.
+`--all` adds everything. It stops with an error when the app uses another NetWasm.UI minor version than
+the components were built for.
+
+`nwui.json` belongs in source control. It holds the namespace, the folder and a hash of every
+installed file. Running `init` or `add` again updates files you have not touched and leaves the ones
+you changed alone; `--overwrite` replaces those too.
+
+All commands take `--project <path>` when the current folder is not the app's.
 ## component.json
 
 Each folder under `src/NwUi.Kit/Components/` has a `component.json`, validated by
@@ -36,12 +52,5 @@ Each folder under `src/NwUi.Kit/Components/` has a `component.json`, validated b
 | `registryDependencies` | Other Kit components (by `name`) to add first. |
 
 `tests/NwUi.Kit.Tests/ComponentManifestTests.cs` keeps the manifests honest: the file list must match
-the folder, `NwUi.Primitives` must be listed exactly when the source uses it, and every
-`registryDependencies` entry must exist.
-
-## Open questions for the CLI
-
-- Where the registry is served from (a JSON index built from these files on GitHub Pages is the
-  simplest option) and how it is versioned against NetWasm.UI minor versions.
-- How `kit.css` is installed and updated (`dotnet nwui init`).
-- Rewriting the `NwUi.Kit` namespace to the app's namespace on copy.
+the folder, `NwUi.Primitives` must be listed exactly when the source uses it, and
+`registryDependencies` must be exactly the other Kit components the source uses.

@@ -411,4 +411,264 @@ public class ComponentTests
         Assert.Equal("open", root.GetAttribute("data-state"));
         Assert.Equal("true", button.GetAttribute("aria-expanded"));
     }
+
+    [Fact]
+    public void Tabs_trigger_can_be_disabled()
+    {
+        using var r = TestRenderer.Render(new Tabs
+        {
+            DefaultValue = "a",
+            ChildContent = new Slot(() => new Content[]
+            {
+                new TabsList
+                {
+                    ChildContent = new Slot(() => new Content[]
+                    {
+                        new TabsTrigger { Value = "a" },
+                        new TabsTrigger { Value = "b", Disabled = true },
+                    }),
+                },
+            }),
+        });
+
+        Assert.NotNull(r.FindAll("[role=tab]")[1].GetAttribute("disabled"));
+    }
+
+    [Fact]
+    public void Direction_comes_from_the_provider_unless_the_component_sets_its_own()
+    {
+        var dir = new Signal<string>("rtl");
+        using var r = TestRenderer.Render(new DirectionProvider
+        {
+            Dir = dir,
+            ChildContent = new Slot(() => new Content[]
+            {
+                new Tabs { Attributes = [Id("inherited")] },
+                new Tabs { Dir = "ltr", Attributes = [Id("own")] },
+            }),
+        });
+
+        Assert.Equal("rtl", r.Find("#inherited").GetAttribute("dir"));
+        Assert.Equal("ltr", r.Find("#own").GetAttribute("dir"));
+
+        dir.Value = "ltr";
+        Assert.Equal("ltr", r.Find("#inherited").GetAttribute("dir"));
+    }
+
+    [Fact]
+    public void Without_a_provider_no_direction_is_set()
+    {
+        using var r = TestRenderer.Render(new Tabs { Attributes = [Id("tabs")] });
+
+        Assert.Null(r.Find("#tabs").GetAttribute("dir"));
+    }
+
+    [Theory]
+    [InlineData("start", "bottom", "rtl", "end")]
+    [InlineData("end", "top", "rtl", "start")]
+    [InlineData("center", "bottom", "rtl", "center")]
+    [InlineData("start", "left", "rtl", "start")]
+    [InlineData("start", "bottom", "ltr", "start")]
+    public void Alignment_is_mirrored_above_and_below_in_right_to_left(string align, string side, string dir, string expected)
+    {
+        string? actual = null;
+        using var r = TestRenderer.Render(new DirectionProvider
+        {
+            Dir = dir,
+            ChildContent = new Slot(() =>
+            {
+                actual = Direction.Align(align, side, default);
+                return Text("");
+            }),
+        });
+
+        Assert.Equal(expected, actual);
+    }
+
+    [Fact]
+    public void Dialog_opens_from_its_trigger_and_closes_from_the_corner_button()
+    {
+        var open = new Signal<bool>(false);
+        using var r = TestRenderer.Render(new Dialog
+        {
+            Open = open,
+            ChildContent = new Slot(() => new Content[]
+            {
+                new DialogTrigger { ChildContent = TextSlot("Edit") },
+                new DialogContent { CloseLabel = "Stäng", ChildContent = new Slot(() => new DialogTitle { ChildContent = TextSlot("Profile") }) },
+            }),
+        });
+
+        r.Click(r.Find("[data-slot=dialog-trigger]"));
+        Assert.True(open.Value);
+
+        r.Click(r.Find("[aria-label=Stäng]"));
+        Assert.False(open.Value);
+    }
+
+    [Fact]
+    public void Dialog_corner_button_can_be_left_out()
+    {
+        using var r = TestRenderer.Render(new Dialog
+        {
+            DefaultOpen = true,
+            ChildContent = new Slot(() => new DialogContent { ShowClose = false }),
+        });
+
+        Assert.Empty(r.FindAll("[data-slot=dialog-close-icon]"));
+    }
+
+    [Fact]
+    public void Trigger_with_variant_none_has_no_look()
+    {
+        using var r = TestRenderer.Render(new Dialog
+        {
+            ChildContent = new Slot(() => new DialogTrigger { Variant = "none", Attributes = [Class("mine")] }),
+        });
+
+        Assert.Equal(["mine"], ClassList(r.Find("button")));
+    }
+
+    [Fact]
+    public void Alert_dialog_action_runs_the_handler_and_closes()
+    {
+        var open = new Signal<bool>(true);
+        var deleted = false;
+        using var r = TestRenderer.Render(new AlertDialog
+        {
+            Open = open,
+            ChildContent = new Slot(() => new AlertDialogContent
+            {
+                ChildContent = new Slot(() => new AlertDialogAction { Attributes = [OnClick(() => deleted = true)] }),
+            }),
+        });
+
+        r.Click(r.Find("[data-slot=alert-dialog-action]"));
+
+        Assert.True(deleted);
+        Assert.False(open.Value);
+    }
+
+    [Fact]
+    public void Dropdown_menu_items_report_their_selection()
+    {
+        var picked = "";
+        var wrap = new Signal<bool>(false);
+        var size = new Signal<string>("s");
+        using var r = TestRenderer.Render(new DropdownMenu
+        {
+            DefaultOpen = true,
+            ChildContent = new Slot(() => new Content[]
+            {
+                new DropdownMenuTrigger(),
+                new DropdownMenuContent
+                {
+                    ChildContent = new Slot(() => new Content[]
+                    {
+                        new DropdownMenuItem { OnSelect = _ => picked = "copy" },
+                        new DropdownMenuCheckboxItem { Checked = wrap },
+                        new DropdownMenuRadioGroup
+                        {
+                            Value = size,
+                            ChildContent = new Slot(() => new Content[]
+                            {
+                                new DropdownMenuRadioItem { Value = "s" },
+                                new DropdownMenuRadioItem { Value = "l" },
+                            }),
+                        },
+                    }),
+                },
+            }),
+        });
+
+        // Picking an item closes the menu.
+        var trigger = r.Find("[data-slot=dropdown-menu-trigger]");
+        r.Click(r.Find("[role=menuitem]"));
+        r.Click(trigger);
+        r.Click(r.Find("[role=menuitemcheckbox]"));
+        r.Click(trigger);
+        r.Click(r.FindAll("[role=menuitemradio]")[1]);
+
+        Assert.Equal("copy", picked);
+        Assert.True(wrap.Value);
+        Assert.Equal("l", size.Value);
+    }
+
+    [Fact]
+    public void Select_shows_the_text_of_the_picked_option()
+    {
+        var value = new Signal<string?>(null);
+        using var r = TestRenderer.Render(new Select
+        {
+            Value = value,
+            DefaultOpen = true,
+            ChildContent = new Slot(() => new Content[]
+            {
+                new SelectTrigger { ChildContent = new Slot(() => new SelectValue { Placeholder = "Pick" }) },
+                new SelectContent { ChildContent = new Slot(() => new SelectItem { Value = "se", TextValue = "Sweden" }) },
+            }),
+        });
+        Assert.Equal("Pick", r.Find("[data-slot=select-value]").Text);
+        Assert.Equal("Sweden", r.Find("[role=option]").Text);
+
+        r.Click(r.Find("[role=option]"));
+
+        Assert.Equal("se", value.Value);
+        Assert.Equal("Sweden", r.Find("[data-slot=select-value]").Text);
+    }
+
+    [Fact]
+    public void Accordion_opens_one_item_at_a_time()
+    {
+        using var r = TestRenderer.Render(new Accordion
+        {
+            DefaultValue = "a",
+            ChildContent = new Slot(() => new Content[] { Item("a"), Item("b") }),
+        });
+
+        r.Click(r.FindAll("[data-slot=accordion-trigger]")[1]);
+
+        Assert.Equal(["closed", "open"], r.FindAll("[data-slot=accordion-content]").Select(e => e.GetAttribute("data-state")));
+
+        static AccordionItem Item(string value) => new()
+        {
+            Value = value,
+            ChildContent = new Slot(() => new Content[] { new AccordionTrigger(), new AccordionContent() }),
+        };
+    }
+
+    [Fact]
+    public void Radio_group_shares_a_name_and_updates_its_signal()
+    {
+        var value = new Signal<string>("a");
+        var changes = new List<string>();
+        using var r = TestRenderer.Render(new RadioGroup
+        {
+            Value = value,
+            OnValueChange = changes.Add,
+            ChildContent = new Slot(() => new Content[] { new RadioGroupItem { Value = "a" }, new RadioGroupItem { Value = "b" } }),
+        });
+        var inputs = r.FindAll("input[type=radio]");
+        Assert.Equal(inputs[0].GetAttribute("name"), inputs[1].GetAttribute("name"));
+        Assert.False(string.IsNullOrEmpty(inputs[0].GetAttribute("name")));
+
+        r.Dispatch(inputs[1], new DomEvent("change", isChecked: true));
+
+        Assert.Equal("b", value.Value);
+        Assert.Equal(["b"], changes);
+        Assert.Equal("unchecked", inputs[0].GetAttribute("data-state"));
+        Assert.Equal("checked", inputs[1].GetAttribute("data-state"));
+    }
+
+    [Fact]
+    public void Disabled_radio_group_disables_every_item()
+    {
+        using var r = TestRenderer.Render(new RadioGroup
+        {
+            Disabled = true,
+            ChildContent = new Slot(() => new RadioGroupItem { Value = "a" }),
+        });
+
+        Assert.NotNull(r.Find("input").GetAttribute("disabled"));
+    }
 }

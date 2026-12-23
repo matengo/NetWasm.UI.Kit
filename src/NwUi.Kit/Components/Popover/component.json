@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "popover",
+  "title": "Popover",
+  "description": "A non-modal panel anchored to its trigger: trigger, content, close.",
+  "files": [
+    "Popover.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Primitives"
+    ]
+  },
+  "registryDependencies": [
+    "button",
+    "direction"
+  ]
+}

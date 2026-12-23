@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "accordion",
+  "title": "Accordion",
+  "description": "Stacked headings that show and hide a section each: one or several open.",
+  "files": [
+    "Accordion.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Primitives"
+    ]
+  },
+  "registryDependencies": []
+}

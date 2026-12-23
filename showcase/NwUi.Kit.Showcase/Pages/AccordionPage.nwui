@@ -1,0 +1,35 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="accordion" Title="Accordion" Description="A vertically stacked set of headings that each reveal a section of content.">
+    <Example Title="Single">
+        <Accordion DefaultValue="accessible" Collapsible="@(true)" class="w-full max-w-md">
+            <AccordionItem Value="accessible">
+                <AccordionTrigger>Is it accessible?</AccordionTrigger>
+                <AccordionContent>Yes. It follows the WAI-ARIA accordion pattern.</AccordionContent>
+            </AccordionItem>
+            <AccordionItem Value="styled">
+                <AccordionTrigger>Is it styled?</AccordionTrigger>
+                <AccordionContent>Yes, and the styles are yours to change once you have added it.</AccordionContent>
+            </AccordionItem>
+            <AccordionItem Value="animated">
+                <AccordionTrigger>Is it animated?</AccordionTrigger>
+                <AccordionContent>Yes, with CSS only. It respects reduced motion.</AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    </Example>
+    <Example Title="Multiple">
+        <Accordion Multiple="@(true)" class="w-full max-w-md">
+            <AccordionItem Value="shipping">
+                <AccordionTrigger>Shipping</AccordionTrigger>
+                <AccordionContent>Orders ship within two working days.</AccordionContent>
+            </AccordionItem>
+            <AccordionItem Value="returns">
+                <AccordionTrigger>Returns</AccordionTrigger>
+                <AccordionContent>Send it back within 30 days.</AccordionContent>
+            </AccordionItem>
+            <AccordionItem Value="support" Disabled="@(true)">
+                <AccordionTrigger>Support (coming soon)</AccordionTrigger>
+                <AccordionContent>Not yet.</AccordionContent>
+            </AccordionItem>
+        </Accordion>
+    </Example>
+</DocPage>

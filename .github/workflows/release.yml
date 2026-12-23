@@ -1,0 +1,81 @@
+name: Release
+
+# Push a tag such as v0.1.0-preview.1 to publish NwUi.Cli and NwUi.Tailwind to nuget.org and create
+# a GitHub release from CHANGELOG.md. See "Releasing" in CONTRIBUTING.md.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  id-token: write # nuget.org Trusted Publishing
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  NUGET_USER: ${{ vars.NUGET_USER }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Version and changelog
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          grep -qF "## [$VERSION]" CHANGELOG.md || { echo "::error::CHANGELOG.md has no section for $VERSION"; exit 1; }
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Require the nuget.org user
+        if: env.NUGET_USER == ''
+        run: |
+          echo "::error::Set the repository variable NUGET_USER (see Releasing in CONTRIBUTING.md)"
+          exit 1
+
+      - name: Build
+        run: dotnet build NetWasm.UI.Kit.slnx -p:CI=true -p:Version=$VERSION
+
+      - name: Test
+        run: dotnet test NetWasm.UI.Kit.slnx --no-build --filter "FullyQualifiedName!~NwUi.Kit.E2E"
+
+      - name: Pack
+        run: |
+          dotnet pack src/NwUi.Tailwind -c Release -p:CI=true -p:Version=$VERSION -o "$RUNNER_TEMP/feed"
+          dotnet pack src/NwUi.Cli -c Release -p:CI=true -p:Version=$VERSION -o "$RUNNER_TEMP/feed"
+
+      - name: Install Chromium
+        run: pwsh tests/NwUi.Kit.E2E/bin/Debug/net10.0/playwright.ps1 install --with-deps chromium
+
+      - name: Browser tests
+        run: dotnet test tests/NwUi.Kit.E2E --no-build --blame-hang-timeout 5m --blame-hang-dump-type none
+
+      - name: Smoke test the packages in a new app
+        run: pwsh tests/smoke-test.ps1 -Feed "$RUNNER_TEMP/feed" -Version "$VERSION" -Browser
+
+      - name: Log in to nuget.org
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ env.NUGET_USER }}
+
+      - name: Publish to nuget.org
+        run: >
+          dotnet nuget push "$RUNNER_TEMP/feed/*.nupkg"
+          --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}"
+          --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v v="## [$VERSION]" 'index($0, v) == 1 {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          sed -i -E "s#\]\(((docs|src|showcase|tests)/[^)]*|[A-Z-]+\.(md|txt))\)#](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/\1)#g" "$RUNNER_TEMP/notes.md"
+          PRERELEASE=""
+          if [[ "$VERSION" == *-* ]]; then PRERELEASE="--prerelease"; fi
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/feed/*.nupkg --title "$VERSION" --notes-file "$RUNNER_TEMP/notes.md" $PRERELEASE

@@ -1,0 +1,29 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="popover" Title="Popover" Description="Rich content in a panel next to the button that opens it.">
+    <Example Title="With a form">
+        <Popover>
+            <PopoverTrigger>Dimensions</PopoverTrigger>
+            <PopoverContent aria-label="Dimensions" class="grid gap-4">
+                <div class="grid gap-2">
+                    <Label for="popover-width">Width</Label>
+                    <Input id="popover-width" DefaultValue="100%" />
+                </div>
+                <div class="grid gap-2">
+                    <Label for="popover-height">Height</Label>
+                    <Input id="popover-height" DefaultValue="25px" />
+                </div>
+                <PopoverClose class="justify-self-end">Done</PopoverClose>
+            </PopoverContent>
+        </Popover>
+    </Example>
+    <Example Title="Side and alignment">
+        <Popover>
+            <PopoverTrigger>Top, start</PopoverTrigger>
+            <PopoverContent Side="top" Align="start" aria-label="Aligned above">Lines up with the start of the button.</PopoverContent>
+        </Popover>
+        <Popover>
+            <PopoverTrigger>Bottom, end</PopoverTrigger>
+            <PopoverContent Align="end" aria-label="Aligned below">Lines up with the end of the button.</PopoverContent>
+        </Popover>
+    </Example>
+</DocPage>
