@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "dropdownmenu",
+  "title": "DropdownMenu",
+  "description": "A menu of actions behind a button: items, checkbox and radio items, labels, separators, shortcuts.",
+  "files": [
+    "DropdownMenu.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Primitives"
+    ]
+  },
+  "registryDependencies": [
+    "button",
+    "direction"
+  ]
+}

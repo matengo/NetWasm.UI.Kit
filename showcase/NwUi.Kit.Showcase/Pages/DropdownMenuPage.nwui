@@ -1,0 +1,44 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Dropdown Menu" Description="A menu of actions or options behind a button.">
+    <Example Title="Actions">
+        <DropdownMenu>
+            <DropdownMenuTrigger>Open menu</DropdownMenuTrigger>
+            <DropdownMenuContent class="w-56">
+                <DropdownMenuLabel>My account</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem TextValue="Profile" OnSelect="@(_ => last.Value = "Profile")">Profile <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut></DropdownMenuItem>
+                <DropdownMenuItem TextValue="Settings" OnSelect="@(_ => last.Value = "Settings")">Settings</DropdownMenuItem>
+                <DropdownMenuItem TextValue="Billing" Disabled="@(true)">Billing</DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem Variant="destructive" TextValue="Log out" OnSelect="@(_ => last.Value = "Log out")">Log out</DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
+        <p class="text-sm text-muted-foreground" data-testid="menu-state">Last picked: @(last.Value)</p>
+    </Example>
+    <Example Title="Checkbox and radio items">
+        <DropdownMenu>
+            <DropdownMenuTrigger>View</DropdownMenuTrigger>
+            <DropdownMenuContent class="w-56">
+                <DropdownMenuLabel>Panels</DropdownMenuLabel>
+                <DropdownMenuCheckboxItem TextValue="Status bar" @bind-Checked="statusBar">Status bar</DropdownMenuCheckboxItem>
+                <DropdownMenuCheckboxItem TextValue="Activity bar" @bind-Checked="activityBar">Activity bar</DropdownMenuCheckboxItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuLabel>Position</DropdownMenuLabel>
+                <DropdownMenuRadioGroup @bind-Value="position" aria-label="Position">
+                    <DropdownMenuRadioItem Value="top" TextValue="Top">Top</DropdownMenuRadioItem>
+                    <DropdownMenuRadioItem Value="bottom" TextValue="Bottom">Bottom</DropdownMenuRadioItem>
+                </DropdownMenuRadioGroup>
+            </DropdownMenuContent>
+        </DropdownMenu>
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<string> last = new("nothing");
+
+    private readonly Signal<bool> statusBar = new(true);
+
+    private readonly Signal<bool> activityBar = new(false);
+
+    private readonly Signal<string> position = new("bottom");
+}

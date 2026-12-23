@@ -3,10 +3,8 @@ using static Microsoft.Playwright.Assertions;
 
 namespace NwUi.Kit.E2E;
 
-/// <summary>
-/// Keyboard smoke tests for the interactive components. Left-to-right only for arrow keys: horizontal arrow keys do
-/// not follow <c>dir</c> yet (matengo/NetWasm.UI#70).
-/// </summary>
+/// <summary>Keyboard smoke tests for the interactive components.</summary>
+
 public sealed class KeyboardTests(ShowcaseFixture app) : PageTest(app)
 {
     [Fact]
@@ -31,6 +29,20 @@ public sealed class KeyboardTests(ShowcaseFixture app) : PageTest(app)
         await Expect(password).ToHaveAttributeAsync("aria-selected", "true");
         await Page.Keyboard.PressAsync("Home");
         await Expect(account).ToHaveAttributeAsync("aria-selected", "true");
+    }
+
+    [Fact]
+    public async Task Arrow_keys_follow_the_reading_direction()
+    {
+        await OpenAsync("/tabs");
+        await Page.ClickAsync("[data-testid=dir-toggle]");
+        await Expect(Page.Locator("#app > div").First).ToHaveAttributeAsync("dir", "rtl");
+        var tabs = Page.Locator("[role=tablist]").First.Locator("[role=tab]");
+
+        // Two tabs wrap around either way, so a disabled or missing mirror only shows from Home and End.
+        await tabs.Nth(0).FocusAsync();
+        await Page.Keyboard.PressAsync("ArrowLeft");
+        await Expect(tabs.Nth(1)).ToBeFocusedAsync();
     }
 
     [Fact]

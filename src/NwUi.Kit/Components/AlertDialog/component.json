@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "alertdialog",
+  "title": "AlertDialog",
+  "description": "A modal dialog that asks for a decision: action and cancel, no closing by a click outside.",
+  "files": [
+    "AlertDialog.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Primitives"
+    ]
+  },
+  "registryDependencies": [
+    "button"
+  ]
+}

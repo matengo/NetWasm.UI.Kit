@@ -1,0 +1,21 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Tooltip" Description="A short description of a button, shown on hover and on keyboard focus.">
+    <Example Title="On a button">
+        <Tooltip>
+            <TooltipTrigger>Hover me</TooltipTrigger>
+            <TooltipContent>Add to library</TooltipContent>
+        </Tooltip>
+    </Example>
+    <Example Title="Sides and shared delay">
+        <TooltipProvider DelayMs="@(300)">
+            <Tooltip>
+                <TooltipTrigger Size="icon" aria-label="Bold"><b aria-hidden="true">B</b></TooltipTrigger>
+                <TooltipContent>Makes the selection bold</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+                <TooltipTrigger Size="icon" aria-label="Italic"><i aria-hidden="true">I</i></TooltipTrigger>
+                <TooltipContent Side="bottom">Makes the selection italic</TooltipContent>
+            </Tooltip>
+        </TooltipProvider>
+    </Example>
+</DocPage>

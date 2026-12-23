@@ -32,7 +32,10 @@ public static class ButtonStyles
         _ => "h-9 px-4 py-2 has-[>svg]:px-3",
     };
 
-    /// <summary>All classes for a variant and size; unknown values fall back to the defaults.</summary>
+    /// <summary>
+    /// All classes for a variant and size; unknown values fall back to the defaults. The variant <c>none</c> has no
+    /// classes at all, for a trigger that brings its own look.
+    /// </summary>
     public static string Classes(string? variant = "default", string? size = "default") =>
-        Base + " " + Variant(variant) + " " + Size(size);
+        variant == "none" ? "" : Base + " " + Variant(variant) + " " + Size(size);
 }

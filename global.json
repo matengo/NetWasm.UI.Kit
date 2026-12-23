@@ -2,10 +2,10 @@
   "$schema": "https://json.schemastore.org/global.json",
   "sdk": {
     "version": "10.0.303",
-    "rollForward": "latestMajor",
+    "rollForward": "latestFeature",
     "allowPrerelease": false
   },
   "msbuild-sdks": {
-    "NetWasm.Sdk": "0.17.0"
+    "NetWasm.Sdk": "0.17.1"
   }
 }

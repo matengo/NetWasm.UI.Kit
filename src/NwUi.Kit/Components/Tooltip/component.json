@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "tooltip",
+  "title": "Tooltip",
+  "description": "A short description of a button on hover and keyboard focus.",
+  "files": [
+    "Tooltip.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Primitives"
+    ]
+  },
+  "registryDependencies": [
+    "button",
+    "direction"
+  ]
+}

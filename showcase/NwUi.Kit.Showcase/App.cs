@@ -15,19 +15,28 @@ public sealed class App : Component
 {
     private static readonly (string Path, string Title, Func<Node> Page)[] Pages =
     [
+        ("/accordion", "Accordion", () => new AccordionPage().Render()),
         ("/alert", "Alert", () => new AlertPage().Render()),
+        ("/alertdialog", "Alert Dialog", () => new AlertDialogPage().Render()),
         ("/badge", "Badge", () => new BadgePage().Render()),
         ("/button", "Button", () => new ButtonPage().Render()),
         ("/card", "Card", () => new CardPage().Render()),
         ("/checkbox", "Checkbox", () => new CheckboxPage().Render()),
         ("/collapsible", "Collapsible", () => new CollapsiblePage().Render()),
+        ("/dialog", "Dialog", () => new DialogPage().Render()),
+        ("/dropdownmenu", "Dropdown Menu", () => new DropdownMenuPage().Render()),
         ("/input", "Input", () => new InputPage().Render()),
         ("/label", "Label", () => new LabelPage().Render()),
+        ("/popover", "Popover", () => new PopoverPage().Render()),
+        ("/radiogroup", "Radio Group", () => new RadioGroupPage().Render()),
+        ("/select", "Select", () => new SelectPage().Render()),
         ("/separator", "Separator", () => new SeparatorPage().Render()),
+        ("/sheet", "Sheet", () => new SheetPage().Render()),
         ("/skeleton", "Skeleton", () => new SkeletonPage().Render()),
         ("/switch", "Switch", () => new SwitchPage().Render()),
         ("/tabs", "Tabs", () => new TabsPage().Render()),
         ("/textarea", "Textarea", () => new TextareaPage().Render()),
+        ("/tooltip", "Tooltip", () => new TooltipPage().Render()),
     ];
 
     private const string LinkClasses = "rounded-md px-3 py-1.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground ";
@@ -37,14 +46,6 @@ public sealed class App : Component
 
     protected override Node Build()
     {
-        var routes = new Route[Pages.Length + 1];
-        routes[0] = Route("/", () => new HomePage().Render());
-        for (var i = 0; i < Pages.Length; i++)
-        {
-            var page = Pages[i].Page;
-            routes[i + 1] = Route(Pages[i].Path, page);
-        }
-
         var links = new Content[Pages.Length];
         for (var i = 0; i < Pages.Length; i++)
         {
@@ -99,7 +100,32 @@ public sealed class App : Component
                             Spread(links))),
                     Main(
                         Class("min-w-0 flex-1 py-8"),
-                        Routes(NotFound, routes)))));
+                        new DirectionProvider
+                        {
+                            Dir = new Prop<string>(() => rtl.Value ? "rtl" : "ltr"),
+
+                            // Floating panels read the direction when they are built, so the page is rebuilt for a new one.
+                            ChildContent = new Slot(() => DynamicComponent(() => rtl.Value ? RightToLeft : LeftToRight)),
+                        }))));
+    }
+
+    private static readonly Func<Component> LeftToRight = () => new PageRoutes();
+
+    private static readonly Func<Component> RightToLeft = () => new PageRoutes();
+
+    private sealed class PageRoutes : Component
+    {
+        protected override Node Build()
+        {
+            var routes = new Route[Pages.Length + 1];
+            routes[0] = Route("/", () => new HomePage().Render());
+            for (var i = 0; i < Pages.Length; i++)
+            {
+                routes[i + 1] = Route(Pages[i].Path, Pages[i].Page);
+            }
+
+            return Div(Routes(NotFound, routes));
+        }
     }
 
     // Not Html.NavLink: its active class would be replaced by a Class(...) passed next to it.

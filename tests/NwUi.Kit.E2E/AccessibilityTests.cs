@@ -13,8 +13,9 @@ public sealed class AccessibilityTests(ShowcaseFixture app) : PageTest(app)
 {
     private static readonly string[] Pages =
     [
-        "/", "/alert", "/badge", "/button", "/card", "/checkbox", "/collapsible", "/input", "/label",
-        "/separator", "/skeleton", "/switch", "/tabs", "/textarea",
+        "/", "/accordion", "/alert", "/alertdialog", "/badge", "/button", "/card", "/checkbox", "/collapsible",
+        "/dialog", "/dropdownmenu", "/input", "/label", "/popover", "/radiogroup", "/select", "/separator",
+        "/sheet", "/skeleton", "/switch", "/tabs", "/textarea", "/tooltip",
     ];
 
     // ToHaveClassAsync with a string compares the whole class attribute; this matches the token only.
@@ -62,6 +63,41 @@ public sealed class AccessibilityTests(ShowcaseFixture app) : PageTest(app)
         var result = await Page.RunAxe();
 
         Assert.True(result.Violations.Length == 0, Describe(path, theme, dir, result.Violations));
+    }
+
+    [Theory]
+    [InlineData("/alertdialog", "[data-slot=alert-dialog-trigger]", "[role=alertdialog]")]
+    [InlineData("/dialog", "[data-slot=dialog-trigger]", "dialog[open]")]
+    [InlineData("/dropdownmenu", "[data-slot=dropdown-menu-trigger]", "[role=menu]")]
+    [InlineData("/popover", "[data-slot=popover-trigger]", "[data-slot=popover-content]")]
+    [InlineData("/select", "[data-slot=select-trigger]", "[role=listbox]")]
+    [InlineData("/sheet", "[data-slot=sheet-trigger]", "dialog[open]")]
+    [InlineData("/tooltip", "[data-slot=tooltip-trigger]", "[role=tooltip]")]
+    public async Task Open_overlay_has_no_axe_violations(string path, string trigger, string panel)
+    {
+        foreach (var theme in new[] { "light", "dark" })
+        {
+            await OpenAsync(path);
+            await Page.AddStyleTagAsync(new() { Content = "*, *::before, *::after, *::backdrop { transition: none !important; }" });
+            if (theme == "dark")
+            {
+                await Page.ClickAsync("[data-testid=theme-toggle]");
+                await Assertions.Expect(Page.Locator("#app > div").First).ToHaveClassAsync(DarkClass);
+            }
+
+            var first = Page.Locator(trigger).First;
+            await first.FocusAsync();
+            if (path != "/tooltip")
+            {
+                await Page.Keyboard.PressAsync("Enter");
+            }
+
+            await Assertions.Expect(Page.Locator(panel).First).ToBeVisibleAsync();
+
+            var result = await Page.RunAxe();
+
+            Assert.True(result.Violations.Length == 0, Describe(path + " (open)", theme, "ltr", result.Violations));
+        }
     }
 
     private static string Describe(string path, string theme, string dir, AxeResultItem[] violations)

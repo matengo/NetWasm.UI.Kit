@@ -2,7 +2,7 @@
   "$schema": "../../../../schemas/component.schema.json",
   "name": "button",
   "title": "Button",
-  "description": "A button with variants (default, destructive, outline, secondary, ghost, link) and sizes (default, sm, lg, icon, icon-sm, icon-lg).",
+  "description": "A button with variants (default, destructive, outline, secondary, ghost, link) and sizes (default, sm, lg, icon).",
   "files": [
     "Button.nwui",
     "ButtonStyles.cs"
