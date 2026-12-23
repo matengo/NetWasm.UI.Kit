@@ -220,7 +220,7 @@ public abstract class PageTest : IAsyncLifetime
         Page = await context.NewPageAsync();
         Page.Console += (_, m) =>
         {
-            // Chrome and Edge request /favicon.ico, which the showcase doesn't ship.
+            // Chrome and Edge request /favicon.ico in apps without an icon (tests/smoke-test.ps1).
             if (m.Type == "error" && !m.Location.Contains("/favicon.ico", StringComparison.Ordinal))
             {
                 errors.Add("console: " + m.Text + " (" + m.Location + ")");

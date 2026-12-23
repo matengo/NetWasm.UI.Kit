@@ -1,5 +1,5 @@
 @using NwUi.Kit.Showcase.Shared
-<DocPage Title="Textarea" Description="Displays a form textarea that grows with its content.">
+<DocPage Name="textarea" Title="Textarea" Description="Displays a form textarea that grows with its content.">
     <Example Title="Textarea" class="flex-col">
         <div class="grid w-full max-w-md gap-2">
             <Label for="message">Your message</Label>

@@ -107,7 +107,7 @@ public sealed class KeyboardTests(ShowcaseFixture app) : PageTest(app)
         await trigger.FocusAsync();
         await Page.Keyboard.PressAsync(key);
         await Expect(trigger).ToHaveAttributeAsync("aria-expanded", "true");
-        await Expect(Page.GetByText("matengo/NetWasm.UI.Kit")).ToBeVisibleAsync();
+        await Expect(Page.GetByText("matengo/NetWasm.UI.Kit", new() { Exact = true })).ToBeVisibleAsync();
 
         await Page.Keyboard.PressAsync(key);
         await Expect(trigger).ToHaveAttributeAsync("aria-expanded", "false");

@@ -1,0 +1,22 @@
+@namespace NwUi.Kit.Showcase.Shared
+@* The sidebar's links in a sheet, for screens too narrow for the sidebar. *@
+<div class="md:hidden">
+    <Button Variant="ghost" Size="icon" aria-label="Menu" aria-haspopup="dialog" data-testid="mobile-nav" @onclick="@(() => open.Value = true)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+    </Button>
+    <Sheet @bind-Open="open">
+        <SheetContent Side="start" class="overflow-y-auto">
+            <SheetHeader>
+                <SheetTitle>NetWasm.UI Kit</SheetTitle>
+                <SheetDescription class="sr-only">The pages of this site.</SheetDescription>
+            </SheetHeader>
+            <nav aria-label="Pages" class="flex flex-col gap-1 px-4 pb-4" @onclick="@(() => open.Value = false)">@render(ChildContent)</nav>
+        </SheetContent>
+    </Sheet>
+</div>
+
+@code {
+    private readonly Signal<bool> open = new(false);
+
+    public Slot? ChildContent { get; set; }
+}

@@ -1,5 +1,5 @@
 @using NwUi.Kit.Showcase.Shared
-<DocPage Title="Button" Description="Displays a button or a component that looks like a button.">
+<DocPage Name="button" Title="Button" Description="Displays a button or a component that looks like a button.">
     <Example Title="Variants">
         <Button>Default</Button>
         <Button Variant="secondary">Secondary</Button>

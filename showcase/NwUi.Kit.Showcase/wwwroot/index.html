@@ -3,12 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- Change the base href when the site is served from a sub-path (such as GitHub Pages). -->
+  <!-- "/" for local development; the GitHub Pages workflow rewrites it to "/NetWasm.UI.Kit/". -->
   <base href="/" />
   <title>NetWasm.UI Kit</title>
+  <meta name="description" content="Styled, accessible components for NetWasm.UI, inspired by shadcn/ui. Add the ones you need with a CLI and own the code: C#, Tailwind CSS, no Node." />
+  <meta property="og:title" content="NetWasm.UI Kit" />
+  <meta property="og:description" content="Styled, accessible components for NetWasm.UI that you copy into your app and own." />
+  <meta property="og:type" content="website" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <script>
+    (() => {
+      let theme = null;
+      try { theme = localStorage.getItem("theme"); } catch { }
+      theme ??= matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.style.colorScheme = theme;
+    })();
+  </script>
   <link rel="stylesheet" href="app.css" />
 </head>
 <body>
+  <noscript>This site is a NetWasm.UI app: C# compiled to WebAssembly. Enable JavaScript to see it, or read the <a href="https://github.com/matengo/NetWasm.UI.Kit">README on GitHub</a>.</noscript>
   <div id="app"></div>
   <script type="module" src="app.mjs"></script>
 </body>

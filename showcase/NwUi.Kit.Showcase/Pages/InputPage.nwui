@@ -1,5 +1,5 @@
 @using NwUi.Kit.Showcase.Shared
-<DocPage Title="Input" Description="Displays a form input field.">
+<DocPage Name="input" Title="Input" Description="Displays a form input field.">
     <Example Title="Input">
         <Input type="email" placeholder="Email" class="max-w-sm" aria-label="Email" />
     </Example>

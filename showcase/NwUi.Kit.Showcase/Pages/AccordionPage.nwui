@@ -1,5 +1,5 @@
 @using NwUi.Kit.Showcase.Shared
-<DocPage Title="Accordion" Description="A vertically stacked set of headings that each reveal a section of content.">
+<DocPage Name="accordion" Title="Accordion" Description="A vertically stacked set of headings that each reveal a section of content.">
     <Example Title="Single">
         <Accordion DefaultValue="accessible" Collapsible="@(true)" class="w-full max-w-md">
             <AccordionItem Value="accessible">

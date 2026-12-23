@@ -14,7 +14,7 @@ public sealed class AccessibilityTests(ShowcaseFixture app) : PageTest(app)
     private static readonly string[] Pages =
     [
         "/", "/accordion", "/alert", "/alertdialog", "/badge", "/button", "/card", "/checkbox", "/collapsible",
-        "/dialog", "/dropdownmenu", "/input", "/label", "/popover", "/radiogroup", "/select", "/separator",
+        "/dialog", "/direction", "/dropdownmenu", "/input", "/label", "/popover", "/radiogroup", "/select", "/separator",
         "/sheet", "/skeleton", "/switch", "/tabs", "/textarea", "/tooltip",
     ];
 

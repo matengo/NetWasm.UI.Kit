@@ -1,5 +1,5 @@
 @using NwUi.Kit.Showcase.Shared
-<DocPage Title="Radio Group" Description="A set of options of which exactly one can be picked.">
+<DocPage Name="radiogroup" Title="Radio Group" Description="A set of options of which exactly one can be picked.">
     <Example Title="With labels">
         <RadioGroup @bind-Value="density" aria-label="Density">
             <div class="flex items-center gap-3">

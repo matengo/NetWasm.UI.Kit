@@ -1,0 +1,15 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="direction" Title="Direction Provider" Description="Tells the components inside which way the text runs, for arrow keys and for panels placed at the start or the end.">
+    <Example Title="Right-to-left">
+        <DirectionProvider Dir="rtl">
+            <Tabs DefaultValue="home" class="w-full max-w-sm">
+                <TabsList>
+                    <TabsTrigger Value="home">الرئيسية</TabsTrigger>
+                    <TabsTrigger Value="settings">الإعدادات</TabsTrigger>
+                </TabsList>
+                <TabsContent Value="home" class="text-sm">مرحبا</TabsContent>
+                <TabsContent Value="settings" class="text-sm">إعدادات الحساب</TabsContent>
+            </Tabs>
+        </DirectionProvider>
+    </Example>
+</DocPage>

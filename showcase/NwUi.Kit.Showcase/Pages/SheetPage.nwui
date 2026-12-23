@@ -1,5 +1,5 @@
 @using NwUi.Kit.Showcase.Shared
-<DocPage Title="Sheet" Description="A dialog that slides in from an edge of the screen, next to the page's content.">
+<DocPage Name="sheet" Title="Sheet" Description="A dialog that slides in from an edge of the screen, next to the page's content.">
     <Example Title="From the end">
         <Sheet>
             <SheetTrigger>Open sheet</SheetTrigger>

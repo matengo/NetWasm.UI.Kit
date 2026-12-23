@@ -1,5 +1,5 @@
 @using NwUi.Kit.Showcase.Shared
-<DocPage Title="Popover" Description="Rich content in a panel next to the button that opens it.">
+<DocPage Name="popover" Title="Popover" Description="Rich content in a panel next to the button that opens it.">
     <Example Title="With a form">
         <Popover>
             <PopoverTrigger>Dimensions</PopoverTrigger>

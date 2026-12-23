@@ -1,16 +1,34 @@
 @namespace NwUi.Kit.Showcase.Shared
-@* The frame of a component page: a title, a short description and the examples. *@
+@* The frame of a page: a title, a short description and the content. With a Name it documents that component: how to add it, the examples and the parameters. *@
 <article class="flex flex-col gap-10">
     <header class="flex flex-col gap-2">
         <h1 class="text-3xl font-semibold tracking-tight">@(Title.Value)</h1>
         <p class="text-muted-foreground">@(Description.Value)</p>
     </header>
+    @if (info is not null) {
+        <CodeBlock Label="Command" Source="@("dotnet nwui add " + Name)" />
+    }
     @render(ChildContent)
+    @if (info is not null) {
+        <ApiTable Info="@(info!)" />
+    }
 </article>
 
 @prop string Title = "";
 @prop string Description = "";
 
 @code {
+    internal static readonly Context<string> PageName = new("NwUi.Kit.Showcase.PageName", "");
+
+    private ComponentInfo? info;
+
+    public string Name { get; set; } = "";
+
     public Slot? ChildContent { get; set; }
+
+    partial void OnInit()
+    {
+        info = ShowcaseData.Component(Name);
+        Provide(PageName, Name);
+    }
 }

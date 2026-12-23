@@ -7,6 +7,9 @@
   <Folder Name="/showcase/">
     <Project Path="showcase/NwUi.Kit.Showcase/NwUi.Kit.Showcase.csproj" />
   </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/NwUi.Kit.SiteData/NwUi.Kit.SiteData.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/NwUi.Cli.Tests/NwUi.Cli.Tests.csproj" />
     <Project Path="tests/NwUi.Kit.E2E/NwUi.Kit.E2E.csproj" />

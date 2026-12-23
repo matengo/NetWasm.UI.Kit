@@ -1,5 +1,5 @@
 @using NwUi.Kit.Showcase.Shared
-<DocPage Title="Select" Description="A button that shows the picked value and opens a list to pick from.">
+<DocPage Name="select" Title="Select" Description="A button that shows the picked value and opens a list to pick from.">
     <Example Title="Grouped options">
         <Select @bind-Value="fruit">
             <SelectTrigger aria-label="Fruit" class="w-48">
