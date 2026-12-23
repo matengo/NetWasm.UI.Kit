@@ -1,9 +1,10 @@
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace NwUi.Kit.Tests;
 
 /// <summary>
-/// Checks every Components/*/component.json against its folder, so a future registry (dotnet nwui add) can rely on it.
+/// Checks every Components/*/component.json against its folder, which nwui add relies on.
 /// </summary>
 public class ComponentManifestTests
 {
@@ -44,12 +45,14 @@ public class ComponentManifestTests
         Assert.Contains("NwUi", nuget);
         Assert.Equal(source.Contains("NetWasm.UI.Primitives", StringComparison.Ordinal), nuget.Contains("NwUi.Primitives"));
 
-        foreach (var dependency in root.GetProperty("registryDependencies").EnumerateArray().Select(d => d.GetString()!))
-        {
-            Assert.True(
-                Directory.GetDirectories(ComponentsDir).Any(d => Path.GetFileName(d).ToLowerInvariant() == dependency),
-                $"{component} depends on unknown component '{dependency}'");
-        }
+        var code = Regex.Replace(source, @"@\*.*?\*@|//[^\n]*", "", RegexOptions.Singleline);
+
+        // The components whose types the source uses, so an app gets everything that is needed to build it.
+        var used = Directory.GetDirectories(ComponentsDir)
+            .Where(d => d != dir && Types(d).Any(t => Regex.IsMatch(code, $@"\bnew {t}\b|</?{t}[\s/>]|(?<!\.)\b{t}\.\w")))
+            .Select(d => Path.GetFileName(d).ToLowerInvariant());
+        var dependencies = root.GetProperty("registryDependencies").EnumerateArray().Select(d => d.GetString()!);
+        Assert.Equal(used.Order(StringComparer.Ordinal), dependencies.Order(StringComparer.Ordinal));
     }
 
     [Fact]
@@ -63,6 +66,11 @@ public class ComponentManifestTests
                 $"{Path.GetFileName(file)} must be in namespace NwUi.Kit");
         }
     }
+
+    private static IEnumerable<string> Types(string dir) =>
+        Directory.GetFiles(dir, "*.nwui").Select(f => Path.GetFileNameWithoutExtension(f)!)
+            .Concat(Directory.GetFiles(dir, "*.cs").SelectMany(f =>
+                Regex.Matches(File.ReadAllText(f), @"^(?:public|internal) (?:\w+ )*(?:class|record|enum|struct) (\w+)", RegexOptions.Multiline).Select(m => m.Groups[1].Value)));
 
     private static string FindRepoRoot()
     {

@@ -10,7 +10,7 @@ namespace NwUi.Kit.E2E;
 /// <summary>
 /// Publishes and serves the showcase with nwui-dev (once per test run) and launches the browser named by
 /// <c>E2E_BROWSER</c> (default Chromium). Set <c>KIT_E2E_URL</c> (e.g. http://localhost:8765) to test an already
-/// running server instead, and <c>KIT_E2E_RELEASE=1</c> to serve a Release build.
+/// running server instead, <c>KIT_E2E_APP</c> to serve the app in another folder (tests/smoke-test.ps1), and <c>KIT_E2E_RELEASE=1</c> to serve a Release build.
 /// </summary>
 public sealed class ShowcaseFixture : IAsyncLifetime
 {
@@ -90,8 +90,8 @@ public sealed class ShowcaseFixture : IAsyncLifetime
 
     private async Task<string> StartServerAsync()
     {
-        var showcase = Path.Combine(FindRepoRoot(), "showcase", "NwUi.Kit.Showcase");
-        await RunAsync(showcase, "tool", "restore");
+        var app = InstalledAppTests.AppDirectory ?? Path.Combine(FindRepoRoot(), "showcase", "NwUi.Kit.Showcase");
+        await RunAsync(app, "tool", "restore");
 
         var port = FreePort();
         var args = new List<string> { "tool", "run", "nwui-dev", "--", "--port", port.ToString(), "--no-watch" };
@@ -101,7 +101,7 @@ public sealed class ShowcaseFixture : IAsyncLifetime
         }
 
         var ready = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        server = new Process { StartInfo = StartInfo(showcase, args), EnableRaisingEvents = true };
+        server = new Process { StartInfo = StartInfo(app, args), EnableRaisingEvents = true };
         server.OutputDataReceived += (_, e) => OnLine(e.Data, ready);
         server.ErrorDataReceived += (_, e) => OnLine(e.Data, ready);
         server.Exited += (_, _) => ready.TrySetException(new InvalidOperationException($"nwui-dev exited ({server.ExitCode}).\n{Log()}"));

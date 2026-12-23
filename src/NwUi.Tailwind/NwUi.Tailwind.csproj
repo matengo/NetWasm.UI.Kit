@@ -3,7 +3,6 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <PackageId>NwUi.Tailwind</PackageId>
-    <Version>0.1.0-alpha.1</Version>
     <Description>Tailwind CSS v4 for .NET projects without Node: downloads the pinned standalone Tailwind CLI, verifies its SHA-256 and compiles your stylesheet on build. Made for NetWasm.UI apps and the NwUi.Kit components.</Description>
     <PackageTags>tailwind;tailwindcss;css;msbuild;netwasm;nwui</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
