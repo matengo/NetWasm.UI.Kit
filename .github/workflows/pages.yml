@@ -1,0 +1,63 @@
+name: Pages
+
+# Publishes the showcase to https://matengo.github.io/NetWasm.UI.Kit/. Needs Settings > Pages >
+# Source = GitHub Actions.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "showcase/**"
+      - "src/**"
+      - "tools/**"
+      - "*.props"
+      - "global.json"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Publish the showcase
+        run: dotnet publish showcase/NwUi.Kit.Showcase -c Release -p:NetWasmOptimization=Oz
+
+      - name: Prepare the site
+        # The site lives under /NetWasm.UI.Kit/. 404.html makes deep links work.
+        run: |
+          mkdir _site
+          rsync -a --exclude '*.dll' --exclude '*.pdb' showcase/NwUi.Kit.Showcase/bin/Release/net10.0-netwasm/publish/ _site/
+          sed -i 's#<base href="/" />#<base href="/NetWasm.UI.Kit/" />#' _site/index.html
+          grep -q '<base href="/NetWasm.UI.Kit/" />' _site/index.html
+          test -f _site/r/index.json
+          cp _site/index.html _site/404.html
+          touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

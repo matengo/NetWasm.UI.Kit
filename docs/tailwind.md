@@ -6,11 +6,11 @@
 assembled.
 
 ```xml
-<PackageReference Include="NwUi.Tailwind" Version="0.1.0-alpha.1" PrivateAssets="all" />
+<PackageReference Include="NwUi.Tailwind" Version="0.1.0-preview.1" PrivateAssets="all" />
 ```
 
-Until the package is on nuget.org, pack it locally (`dotnet pack src/NwUi.Tailwind -o ~/nwui-feed`)
-and add that folder as a package source, or import the targets from a clone as the showcase does:
+`dotnet nwui init` ([registry.md](registry.md)) adds it for you. To use a clone instead of the package,
+import the targets as the showcase does:
 
 ```xml
 <Import Project="path\to\src\NwUi.Tailwind\build\NwUi.Tailwind.props" />

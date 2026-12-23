@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
     The Kit's components, one folder per component under Components/. Not packed: apps copy the
-    components they use (later with `dotnet nwui add`, see docs/registry.md). This project exists so
+    components they use (with `dotnet nwui add`, see docs/registry.md). This project exists so
     the showcase and the tests compile against the same source.
   -->
   <PropertyGroup>

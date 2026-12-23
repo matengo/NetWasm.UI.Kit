@@ -1,0 +1,35 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component or tool
+      placeholder: Dialog, dotnet nwui add, NwUi.Tailwind, ...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+      description: Include the markup or commands that show the problem.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Kit version
+      description: "`dotnet nwui --version`"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system
+  - type: checkboxes
+    id: changed
+    attributes:
+      label: Your copy
+      options:
+        - label: The problem is also in the unmodified component

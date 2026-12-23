@@ -16,7 +16,7 @@ components use Tailwind utilities that read them (`bg-primary`, `text-muted-fore
 |---|---|
 | `--background`, `--foreground` | the page |
 | `--card`, `--card-foreground` | cards |
-| `--popover`, `--popover-foreground` | floating surfaces (reserved for overlays) |
+| `--popover`, `--popover-foreground` | menus, popovers and selects |
 | `--primary`, `--primary-foreground` | primary buttons, checked controls, badges |
 | `--secondary`, `--secondary-foreground` | secondary buttons and badges |
 | `--muted`, `--muted-foreground` | quiet backgrounds, descriptions, placeholders |
@@ -89,9 +89,13 @@ Do the same in your own components: a test (`LogicalPropertyTests`) fails on phy
 `left-`, `text-left`, `rounded-l`, `border-r`, ... utilities and on `translate-x-*` without an `rtl:`
 counterpart.
 
-Keyboard: arrow keys in horizontal Tabs come from `NwUi.Primitives`. Its `Tabs.Dir` (since 0.20)
-swaps ArrowLeft and ArrowRight in a right-to-left group, but the Kit's `Tabs` doesn't pass it yet, so
-ArrowRight still means "next" (see
-[matengo/NetWasm.UI#70](https://github.com/matengo/NetWasm.UI/issues/70)).
+CSS follows `dir`, but arrow keys and the placement of menus are C#, which has to be told. Wrap the
+app in `DirectionProvider`, which sets `dir` on its element and tells the components inside:
 
+```html
+<DirectionProvider Dir="rtl">...</DirectionProvider>
+```
+
+Tabs, DropdownMenu, Popover, Select and Tooltip also have a `Dir` parameter that overrides the
+provider.
 The showcase has an LTR/RTL toggle next to the theme toggle.

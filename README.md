@@ -1,7 +1,14 @@
 # NetWasm.UI Kit
 
 Styled, accessible components for [NetWasm.UI](https://github.com/matengo/NetWasm.UI), inspired by
-[shadcn/ui](https://ui.shadcn.com). You copy the components you need into your app and own the code.
+[shadcn/ui](https://ui.shadcn.com). You add the components you need to your app and own the code.
+See them live in the [documentation](https://matengo.github.io/NetWasm.UI.Kit/).
+
+```sh
+dotnet tool install NwUi.Cli --prerelease
+dotnet nwui init
+dotnet nwui add dialog button
+```
 
 - **Tailwind CSS v4, no Node.** [`NwUi.Tailwind`](src/NwUi.Tailwind) is an MSBuild package that runs
   the standalone Tailwind CLI on build: pinned version, SHA-256 verified, works with `dotnet run`,
@@ -13,57 +20,90 @@ Styled, accessible components for [NetWasm.UI](https://github.com/matengo/NetWas
 - **No component JavaScript.** Behaviour is C# compiled to WebAssembly; interactive parts build on
   the headless [`NwUi.Primitives`](https://github.com/matengo/NetWasm.UI/blob/main/docs/headless-libraries.md).
 
-> **Status: preview.** The components and APIs may change. Nothing is published to nuget.org yet.
+> **Status: preview.** The components and APIs may change. See the [changelog](CHANGELOG.md).
 
 ## Components
 
 | Component | Notes |
 |---|---|
+| Accordion | one or several open, `@bind-Value`/`@bind-Values`, arrow keys |
 | Alert | `default`, `destructive`; title and description parts |
+| AlertDialog | a dialog that asks for a decision; starts on Cancel |
 | Badge | `default`, `secondary`, `destructive`, `outline`; `Badge.Classes(...)` for links |
 | Button | `default`, `destructive`, `outline`, `secondary`, `ghost`, `link`; sizes `default`, `sm`, `lg`, `icon` |
 | Card | header, title, description, action, content and footer parts |
 | Checkbox | native `<input type="checkbox">`, `@bind-Checked`, `Field<bool>` |
 | Collapsible | on `NwUi.Primitives` Disclosure, `@bind-Open` |
+| Dialog | modal: focus stays inside, the page does not scroll, Escape closes, `@bind-Open` |
+| Direction | `DirectionProvider`: left-to-right or right-to-left for everything inside |
+| DropdownMenu | items, checkbox and radio items, labels, shortcuts; arrow keys and typeahead |
 | Input | native `<input>`, `@bind-Value`, `Field<string>` |
 | Label | |
+| Popover | placed next to its trigger, `@bind-Open` |
+| RadioGroup | `@bind-Value`, arrow keys |
+| Select | listbox with groups, `@bind-Value`, typeahead |
 | Separator | horizontal/vertical, decorative or semantic |
+| Sheet | a dialog from an edge: `start`, `end`, `top`, `bottom` |
 | Skeleton | |
 | Switch | native `<input type="checkbox" role="switch">`, `@bind-Checked` |
 | Tabs | on `NwUi.Primitives` Tabs, horizontal/vertical |
 | Textarea | native `<textarea>`, `@bind-Value`, `Field<string>` |
+| Tooltip | on hover and focus |
 
 Every component passes extra attributes (`class`, `id`, `aria-*`, `@onclick`, ...) through to its
-element. See them all in the [showcase](showcase/NwUi.Kit.Showcase).
+element. The [documentation](https://matengo.github.io/NetWasm.UI.Kit/) has examples with source and
+every parameter.
 
-Popover, Dialog, Menu, Tooltip, Select, Combobox and Accordion wait for the headless primitives
-being built in NetWasm.UI ([matengo/NetWasm.UI#67](https://github.com/matengo/NetWasm.UI/issues/67)).
+## Get started
 
-## Use the components
+You need the .NET SDK 10.0.303 or later and a NetWasm.UI app. To create one:
 
-Until `dotnet nwui add` exists (see [docs/registry.md](docs/registry.md)), copy by hand:
+```sh
+dotnet new install NwUi.Templates
+dotnet new netwasm-ui -o MyApp
+cd MyApp
+```
 
-1. Add `NwUi.Tailwind` to your NetWasm.UI app (pack it from `src/NwUi.Tailwind` for now, see
-   [docs/tailwind.md](docs/tailwind.md)) and create `styles/app.css`:
+1. Install the CLI and set up the app. This adds `NwUi.Tailwind`, `styles/app.css` with the design
+   tokens in `styles/kit.css`, and `nwui.json`, which records what is installed:
 
-   ```css
-   @import "tailwindcss";
-   @import "./kit.css";
+   ```sh
+   dotnet tool install NwUi.Cli --prerelease
+   dotnet nwui init
    ```
 
-2. Copy [`src/NwUi.Kit/styles/kit.css`](src/NwUi.Kit/styles/kit.css) to `styles/kit.css` and link
-   `app.css` from `wwwroot/index.html`: `<link rel="stylesheet" href="app.css" />`.
-3. Copy a component folder, such as `src/NwUi.Kit/Components/Button`, into your project. Its
-   `component.json` lists the NuGet packages it needs (`NwUi`, sometimes `NwUi.Primitives`).
-4. Use it: `<Button Variant="outline" @onclick="Save">Save</Button>`.
+2. Add components. The source lands in `Components/UI`, with the components it builds on:
 
-Dark mode: put the `dark` class on any ancestor. Right-to-left: put `dir="rtl"` on any ancestor; the components use logical utilities only. See [docs/theming.md](docs/theming.md).
+   ```sh
+   dotnet nwui add dialog button
+   ```
 
+3. Use them, for example in `Pages/Home.nwui`:
+
+   ```html
+   @using MyApp.Components.UI
+
+   <Dialog>
+       <DialogTrigger>Open</DialogTrigger>
+       <DialogContent>
+           <DialogHeader>
+               <DialogTitle>Hello</DialogTitle>
+               <DialogDescription>A dialog you own.</DialogDescription>
+           </DialogHeader>
+       </DialogContent>
+   </Dialog>
+   ```
+
+`dotnet nwui list` shows all components. `add` never overwrites a file you changed unless you pass
+`--overwrite`. See [docs/registry.md](docs/registry.md).
+
+Dark mode: put the `dark` class on any ancestor. Right-to-left: wrap the app in
+`<DirectionProvider Dir="rtl">` (`dotnet nwui add direction`). See [docs/theming.md](docs/theming.md).
 ## Compatibility
 
-| NwUi.Kit | NwUi, NwUi.Primitives | NetWasm.Sdk | .NET SDK | Tailwind CSS | Browsers |
+| Kit | NwUi, NwUi.Primitives | NetWasm.Sdk | .NET SDK | Tailwind CSS | Browsers |
 |---|---|---|---|---|---|
-| 0.1 (preview) | `[0.22.0, 0.23.0)` | 0.17.0 | 10.0.303 | 4.3.5 | Chrome 137, Firefox 131, Safari 18.4 |
+| 0.1 (preview) | `[0.22.0, 0.23.0)` | 0.17.1 | 10.0.303 | 4.3.5 | Chrome 137, Firefox 131, Safari 18.4 |
 
 The NwUi range is capped because a new NetWasm.UI minor version may change the APIs the components
 use. To try the NetWasm.UI preview feed, build with `-p:NwUiVersion="*-*"` (see `nuget.config`).
@@ -72,10 +112,12 @@ use. To try the NetWasm.UI preview feed, build with `-p:NwUiVersion="*-*"` (see 
 
 | Path | What |
 |---|---|
-| `src/NwUi.Kit` | the components (`Components/<Name>/`) and the tokens (`styles/kit.css`); not packed |
+| `src/NwUi.Kit` | the components (`Components/<Name>/`) and the tokens (`styles/kit.css`); shipped inside NwUi.Cli |
+| `src/NwUi.Cli` | the `dotnet nwui` tool |
 | `src/NwUi.Tailwind` | the Tailwind MSBuild package |
-| `showcase/NwUi.Kit.Showcase` | a NetWasm.UI app with every component, light/dark and LTR/RTL |
-| `tests/` | component tests (NwUi.Testing), NwUi.Tailwind build tests and [browser tests](tests/NwUi.Kit.E2E/README.md) (Playwright + axe) |
+| `showcase/NwUi.Kit.Showcase` | the documentation site: every component with examples, source and parameters |
+| `tools/NwUi.Kit.SiteData` | generates the site's source, parameter tables and registry JSON |
+| `tests/` | component tests (NwUi.Testing), CLI tests, NwUi.Tailwind build tests, a [smoke test](tests/smoke-test.ps1) of the packages in a new app, and [browser tests](tests/NwUi.Kit.E2E/README.md) (Playwright + axe) |
 | `schemas/component.schema.json` | the schema for each component's `component.json` |
 | `docs/` | [Tailwind](docs/tailwind.md), [theming](docs/theming.md), [writing components](docs/components.md), [registry](docs/registry.md) |
 
@@ -90,4 +132,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## License
 
 MIT. The design tokens and component styles are adapted from [shadcn/ui](https://github.com/shadcn-ui/ui)
-(MIT, © shadcn).
+(MIT, © shadcn). See [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES.md).
