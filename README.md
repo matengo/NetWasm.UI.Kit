@@ -103,7 +103,7 @@ Dark mode: put the `dark` class on any ancestor. Right-to-left: wrap the app in
 
 | Kit | NwUi, NwUi.Primitives | NetWasm.Sdk | .NET SDK | Tailwind CSS | Browsers |
 |---|---|---|---|---|---|
-| 0.1 (preview) | `[0.22.0, 0.23.0)` | 0.17.1 | 10.0.303 | 4.3.5 | Chrome 137, Firefox 131, Safari 18.4 |
+| 0.1 (preview) | `[0.23.0, 0.24.0)` | 0.17.1 | 10.0.303 | 4.3.5 | Chrome 137, Firefox 131, Safari 18.4 |
 
 The NwUi range is capped because a new NetWasm.UI minor version may change the APIs the components
 use. To try the NetWasm.UI preview feed, build with `-p:NwUiVersion="*-*"` (see `nuget.config`).

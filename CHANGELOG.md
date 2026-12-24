@@ -5,7 +5,7 @@
 
 ## [0.1.0-preview.1]
 
-The first preview. It needs NetWasm.UI 0.22 and the .NET SDK 10.0.303. APIs may change.
+The first preview. It needs NetWasm.UI 0.23 and the .NET SDK 10.0.303. APIs may change.
 
 ### Added
 
