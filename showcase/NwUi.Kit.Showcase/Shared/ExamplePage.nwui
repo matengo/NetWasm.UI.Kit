@@ -1,0 +1,22 @@
+@namespace NwUi.Kit.Showcase.Shared
+@using System
+@* An example page from Examples/: live, with the command that adds its components and its whole source. *@
+<DocPage Title="@Title" Description="@Description">
+    <section aria-label="Preview" class="rounded-lg border bg-background p-4 sm:p-8" data-testid="example">@render(View().Render())</section>
+    <section class="flex flex-col gap-3">
+        <h2 class="text-lg font-semibold">The code</h2>
+        <p class="text-sm">Add the components it uses, and copy the source to a file of its own.</p>
+        <CodeBlock Label="Command" Source="@(ShowcaseData.ExampleCommand(Name))" />
+        <CodeBlock Label="Source" Source="@(ShowcaseData.ExampleSource(Name))" />
+    </section>
+</DocPage>
+
+@code {
+    public string Name { get; set; } = "";
+
+    public string Title { get; set; } = "";
+
+    public string Description { get; set; } = "";
+
+    public Func<Component> View { get; set; } = null!;
+}

@@ -2,6 +2,7 @@ using System;
 using NetWasm.UI;
 using NetWasm.UI.Forms;
 using NetWasm.UI.Reactive;
+using NwUi.Icons;
 using static NetWasm.UI.Html;
 
 namespace NwUi.Kit;
@@ -52,15 +53,6 @@ public sealed class Checkbox : Component
                 Class(Classes),
                 // Splat joins the caller's class with the base class only when the caller passes one.
                 Splat(Attributes, Classes)),
-            SvgEl("svg",
-                Attr("viewBox", "0 0 24 24"),
-                Attr("fill", "none"),
-                Attr("stroke", "currentColor"),
-                Attr("stroke-width", "3"),
-                Attr("stroke-linecap", "round"),
-                Attr("stroke-linejoin", "round"),
-                Attr("aria-hidden", "true"),
-                Class("pointer-events-none absolute size-3.5 text-primary-foreground opacity-0 peer-checked:opacity-100"),
-                SvgEl("path", Attr("d", "M20 6 9 17l-5-5"))));
+            new Icon { Of = Lucide.Check, StrokeWidth = "3", Attributes = [Class("pointer-events-none absolute size-3.5 text-primary-foreground opacity-0 peer-checked:opacity-100")] });
     }
 }

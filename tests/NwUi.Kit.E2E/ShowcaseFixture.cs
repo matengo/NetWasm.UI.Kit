@@ -226,7 +226,14 @@ public abstract class PageTest : IAsyncLifetime
                 errors.Add("console: " + m.Text + " (" + m.Location + ")");
             }
         };
-        Page.PageError += (_, e) => errors.Add("pageerror: " + e);
+        Page.PageError += (_, e) =>
+        {
+            // WebKit's note that a resize caused another one, delivered in the next frame. Nothing is wrong.
+            if (!e.Contains("ResizeObserver loop completed", StringComparison.Ordinal))
+            {
+                errors.Add("pageerror: " + e);
+            }
+        };
     }
 
     public async Task DisposeAsync()

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using NetWasm.UI;
 using NetWasm.UI.Reactive;
+using NwUi.Icons;
 using static NetWasm.UI.Html;
 using P = NetWasm.UI.Primitives;
 
@@ -92,16 +93,7 @@ public sealed class AccordionTrigger : Component
             ChildContent = new Slot(() => new Content[]
             {
                 content is null ? Spread() : content,
-                SvgEl("svg",
-                    Attr("viewBox", "0 0 24 24"),
-                    Attr("fill", "none"),
-                    Attr("stroke", "currentColor"),
-                    Attr("stroke-width", "2"),
-                    Attr("stroke-linecap", "round"),
-                    Attr("stroke-linejoin", "round"),
-                    Attr("aria-hidden", "true"),
-                    Class("pointer-events-none size-4 shrink-0 translate-y-0.5 text-muted-foreground transition-transform duration-200 group-data-[state=open]/accordion-trigger:rotate-180"),
-                    SvgEl("path", Attr("d", "m6 9 6 6 6-6"))),
+                new Icon { Of = Lucide.ChevronDown, Attributes = [Class("pointer-events-none size-4 shrink-0 translate-y-0.5 text-muted-foreground transition-transform duration-200 group-data-[state=open]/accordion-trigger:rotate-180")] },
             }),
             Attributes =
             [

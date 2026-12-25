@@ -1,6 +1,7 @@
 using System;
 using NetWasm.UI;
 using NetWasm.UI.Reactive;
+using NwUi.Icons;
 using static NetWasm.UI.Html;
 using P = NetWasm.UI.Primitives;
 
@@ -97,16 +98,7 @@ internal sealed class DialogCloseIcon : Component
 
     protected override Node Build() => new P.DialogClose
     {
-        ChildContent = new Slot(() => SvgEl("svg",
-            Attr("viewBox", "0 0 24 24"),
-            Attr("fill", "none"),
-            Attr("stroke", "currentColor"),
-            Attr("stroke-width", "2"),
-            Attr("stroke-linecap", "round"),
-            Attr("stroke-linejoin", "round"),
-            Attr("aria-hidden", "true"),
-            Class("size-4"),
-            SvgEl("path", Attr("d", "M18 6 6 18M6 6l12 12")))),
+        ChildContent = new Slot(() => new Icon { Of = Lucide.X, Attributes = [Class("size-4")] }),
         Attributes =
         [
             Attr("data-slot", "dialog-close-icon"),

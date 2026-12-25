@@ -16,17 +16,40 @@ internal static class CommandLine
             --all                Every component
             --overwrite          Replace the named components even if you changed them
 
-          list                 Show the components, and which ones the app has
+          list [@registry]     Show the components, and which ones the app has
 
-        Every command takes --project <path> (default: the project in this folder).
+          diff [component...]  Show which files differ from this version of the Kit, or, with components
+                               (or kit.css), what taking this version's files would change
+
+          remove <component...>
+                               Delete components that no other component uses
+            --force              Even files you changed
+
+          apply <theme>        Use a theme, such as slate-violet-r8. Put one together at
+                               https://matengo.github.io/NetWasm.UI.Kit/themes
+            --overwrite          Replace styles/theme.css even if you changed it
+
+          new <folder> [component...]
+                               Create a NetWasm.UI app with the Kit set up
+            --theme <theme>      With a theme
+            --all                With every component
+
+          registry add <name> <url>
+                               Get components from elsewhere too, with: add @<name>/<component>
+          registry remove <name>
+          registry list
+          registry build <folder> <output>
+                               Make a registry of your own components
+
+        The commands work on the project in this folder. Use --project <path> for another.
         --version shows the version.
         """;
 
-    public static int Run(string[] args, TextWriter output, TextWriter error)
+    public static int Run(string[] args, TextWriter output, TextWriter error, Host? host = null)
     {
         try
         {
-            return Dispatch(args, output);
+            return Dispatch(args, output, host ?? Host.Default);
         }
         catch (Exception e) when (e is CliException or IOException or UnauthorizedAccessException)
         {
@@ -35,7 +58,7 @@ internal static class CommandLine
         }
     }
 
-    private static int Dispatch(string[] args, TextWriter output)
+    private static int Dispatch(string[] args, TextWriter output, Host host)
     {
         if (args.Length == 0 || args[0] == "help" || args.Any(a => a is "-h" or "--help" or "-?"))
         {
@@ -43,7 +66,7 @@ internal static class CommandLine
             return 0;
         }
 
-        var commands = new Commands(Registry.Instance, output);
+        var commands = new Commands(Registry.Instance, host, output);
         switch (args[0])
         {
             case "--version":
@@ -67,7 +90,54 @@ internal static class CommandLine
             }
 
             case "list":
-                return commands.List(Parse(args, ["--project"], [], takesNames: false).Values.GetValueOrDefault("--project"));
+            {
+                var (values, _, names) = Parse(args, ["--project"], [], takesNames: true);
+                return names.Count == 0 || (names.Count == 1 && names[0].StartsWith('@'))
+                    ? commands.List(values.GetValueOrDefault("--project"), names.FirstOrDefault())
+                    : throw new CliException("Usage: dotnet nwui list [@registry]");
+            }
+
+            case "diff":
+            {
+                var (values, _, names) = Parse(args, ["--project"], [], takesNames: true);
+                return commands.Diff(values.GetValueOrDefault("--project"), names);
+            }
+
+            case "remove":
+            {
+                var (values, flags, names) = Parse(args, ["--project"], ["--force"], takesNames: true);
+                return commands.Remove(values.GetValueOrDefault("--project"), names, flags.Contains("--force"));
+            }
+
+            case "apply":
+            {
+                var (values, flags, names) = Parse(args, ["--project"], ["--overwrite"], takesNames: true);
+                return names is [var theme]
+                    ? commands.Apply(values.GetValueOrDefault("--project"), theme, flags.Contains("--overwrite"))
+                    : throw new CliException("Usage: dotnet nwui apply <theme>, such as slate-violet-r8");
+            }
+
+            case "new":
+            {
+                var (values, flags, names) = Parse(args, ["--theme"], ["--all"], takesNames: true);
+                return names is [var folder, .. var components]
+                    ? commands.New(folder, components, flags.Contains("--all"), values.GetValueOrDefault("--theme"))
+                    : throw new CliException("Usage: dotnet nwui new <folder> [component...]");
+            }
+
+            case "registry":
+            {
+                var (values, _, names) = Parse(args, ["--project"], [], takesNames: true);
+                var project = values.GetValueOrDefault("--project");
+                return names switch
+                {
+                    ["add", var name, var url] => commands.RegistryAdd(project, name, url),
+                    ["remove", var name] => commands.RegistryRemove(project, name),
+                    ["list"] => commands.RegistryList(project),
+                    ["build", var source, var destination] => commands.RegistryBuild(source, destination),
+                    _ => throw new CliException("Usage: dotnet nwui registry add <name> <url>, remove <name>, list, or build <folder> <output>"),
+                };
+            }
 
             default:
                 throw new CliException($"Unknown command '{args[0]}'. See: dotnet nwui --help");

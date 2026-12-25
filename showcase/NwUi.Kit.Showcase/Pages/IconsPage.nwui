@@ -1,0 +1,121 @@
+@using System
+@using NwUi.Icons
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Icons" Description="Lucide's icons as C#, in the package NwUi.Icons. Only the ones you use end up in your app.">
+    <section class="flex flex-col gap-3">
+        <h2 class="text-lg font-semibold">Set up</h2>
+        <p class="text-sm">Components that show icons bring the package along. For icons of your own choice:</p>
+        <CodeBlock Label="Add the icons" Source="dotnet add package NwUi.Icons" />
+        <CodeBlock Label="Use an icon" Source="@UseIcon" />
+        <p class="text-sm">An icon is decoration, hidden from screen readers. Give it a <code class="rounded bg-muted px-1 py-0.5">Label</code> when it stands alone and means something.</p>
+    </section>
+    <section class="flex flex-col gap-4">
+        <h2 class="text-lg font-semibold">Find an icon</h2>
+        <div class="flex flex-col gap-2">
+            <Label for="icon-search">Name, or what it is about</Label>
+            <Input id="icon-search" type="search" placeholder="mail" class="max-w-sm" @bind-Value="query" />
+        </div>
+        <p class="text-sm text-muted-foreground" role="status" data-testid="icon-count">@Status()</p>
+        <div class="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+            @foreach (var icon in shown.Value) {
+                <Button @key="icon.Name" Variant="outline" class="h-auto min-w-0 flex-col gap-2 px-2 py-4" title="@("Copy " + icon.Name)" @onclick="@(() => Copy(icon.Name))">
+                    <Icon Of="@(new IconData(icon.Path))" class="size-6" />
+                    <span class="w-full truncate text-center text-xs font-normal">@(icon.Name)</span>
+                </Button>
+            }
+        </div>
+    </section>
+</DocPage>
+
+@code {
+    private const int Most = 96;
+
+    private const string UseIcon = """
+        @using NwUi.Icons
+        <Icon Of="@Lucide.Mail" class="size-4" />
+        """;
+
+    private readonly Signal<string> query = new("");
+
+    private readonly Signal<IconEntry[]> all = new([]);
+
+    private readonly Signal<bool> failed = new(false);
+
+    private Computed<List<IconEntry>> matches = null!;
+
+    private Computed<List<IconEntry>> shown = null!;
+
+    partial void OnInit()
+    {
+        matches = new(Search);
+        shown = new(() => matches.Value.Count <= Most ? matches.Value : matches.Value.GetRange(0, Most));
+        _ = Load();
+    }
+
+    private async Task Load()
+    {
+        try
+        {
+            var lines = (await SiteJs.LoadText("icons.txt")).Split('\n', StringSplitOptions.RemoveEmptyEntries);
+            var icons = new IconEntry[lines.Length];
+            for (var i = 0; i < lines.Length; i++)
+            {
+                var parts = lines[i].Split('|');
+                icons[i] = new IconEntry(parts[0], parts[1], parts[2]);
+            }
+
+            Scheduler.Batch(() => all.Value = icons);
+        }
+        catch (Exception)
+        {
+            Scheduler.Batch(() => failed.Value = true);
+        }
+    }
+
+    // Every word has to match. Icons whose name matches come before those that are only about it.
+    private List<IconEntry> Search()
+    {
+        var words = query.Value.ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var named = new List<IconEntry>();
+        var about = new List<IconEntry>();
+        foreach (var icon in all.Value)
+        {
+            if (Array.TrueForAll(words, w => icon.Words.Contains(w, StringComparison.Ordinal)))
+            {
+                (Array.TrueForAll(words, w => icon.Name.Contains(w, StringComparison.OrdinalIgnoreCase)) ? named : about).Add(icon);
+            }
+        }
+
+        named.AddRange(about);
+        return named;
+    }
+
+    private string Status()
+    {
+        if (failed.Value)
+        {
+            return "The icons could not be loaded. Reload the page to try again.";
+        }
+
+        var count = matches.Value.Count;
+        return all.Value.Length == 0 ? "Loading the icons."
+            : count == 0 ? "No icon matches."
+            : count > Most ? "The first " + Most + " of " + count + " icons. Click one to copy its tag."
+            : count + (count == 1 ? " icon." : " icons.") + " Click one to copy its tag.";
+    }
+
+    private static void Copy(string name)
+    {
+        SiteJs.CopyText("<Icon Of=\"@Lucide." + name + "\" />");
+        Toasts.Default.Success("Copied " + name);
+    }
+
+    private sealed class IconEntry(string name, string path, string words)
+    {
+        public string Name => name;
+
+        public string Path => path;
+
+        public string Words => words;
+    }
+}

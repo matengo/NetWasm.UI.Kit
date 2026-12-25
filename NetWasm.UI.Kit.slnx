@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/NwUi.Cli/NwUi.Cli.csproj" />
+    <Project Path="src/NwUi.Icons/NwUi.Icons.csproj" />
     <Project Path="src/NwUi.Kit/NwUi.Kit.csproj" />
     <Project Path="src/NwUi.Tailwind/NwUi.Tailwind.csproj" />
   </Folder>

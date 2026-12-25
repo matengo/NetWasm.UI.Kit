@@ -23,14 +23,14 @@
       "additionalProperties": false,
       "required": ["nuget"],
       "properties": {
-        "nuget": { "type": "array", "uniqueItems": true, "items": { "enum": ["NwUi", "NwUi.Primitives"] } }
+        "nuget": { "type": "array", "uniqueItems": true, "items": { "type": "string" }, "description": "The packages the source uses. The registry gives their versions." }
       }
     },
     "registryDependencies": {
       "type": "array",
       "uniqueItems": true,
       "items": { "type": "string" },
-      "description": "Other Kit components this one uses (by name)."
+      "description": "The components this one uses, by name. In a third-party registry, the Kit's are @nwui/<name>."
     }
   }
 }

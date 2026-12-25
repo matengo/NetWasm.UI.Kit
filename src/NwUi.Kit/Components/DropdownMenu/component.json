@@ -9,6 +9,7 @@
   "dependencies": {
     "nuget": [
       "NwUi",
+      "NwUi.Icons",
       "NwUi.Primitives"
     ]
   },

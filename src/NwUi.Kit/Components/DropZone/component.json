@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "dropzone",
+  "title": "DropZone",
+  "description": "An area to drop files on, with a button that opens the file picker.",
+  "files": [
+    "DropZone.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Icons",
+      "NwUi.Primitives"
+    ]
+  },
+  "registryDependencies": []
+}

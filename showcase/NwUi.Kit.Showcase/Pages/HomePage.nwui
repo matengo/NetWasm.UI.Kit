@@ -40,7 +40,8 @@
     <section class="flex flex-col gap-3 text-sm leading-relaxed">
         <h2 class="text-lg font-semibold">The code is yours</h2>
         <p>Each component is a few <code class="rounded bg-muted px-1 py-0.5">.nwui</code> or <code class="rounded bg-muted px-1 py-0.5">.cs</code> files with its Tailwind classes inside. Change classes, add variants, remove what you do not need. Running <code class="rounded bg-muted px-1 py-0.5">add</code> again never overwrites a file you have changed, unless you ask for it.</p>
-        <p>Colours, radius and dark mode come from the CSS variables in <code class="rounded bg-muted px-1 py-0.5">kit.css</code>, so a theme is a set of variables, not a set of classes.</p>
+        <p>Colours, radius and dark mode come from the CSS variables in <code class="rounded bg-muted px-1 py-0.5">kit.css</code>, so a theme is a set of variables, not a set of classes. Make your own on <Link href="/themes" class="underline underline-offset-4">the themes page</Link> and add it with <code class="rounded bg-muted px-1 py-0.5">dotnet nwui apply</code>.</p>
+        <p>When a newer version of the Kit is out, <code class="rounded bg-muted px-1 py-0.5">dotnet nwui diff</code> shows what differs from your copy, and <code class="rounded bg-muted px-1 py-0.5">dotnet nwui remove</code> takes out what you no longer use.</p>
         <p>There is no Node and no component JavaScript: behaviour is C# compiled to WebAssembly, and Tailwind runs at build time.</p>
     </section>
 </DocPage>
@@ -48,7 +49,7 @@
 @code {
     private const string CreateApp = "dotnet new install NwUi.Templates\ndotnet new netwasm-ui -o MyApp\ncd MyApp";
 
-    private const string SetUp = "dotnet tool install NwUi.Cli --prerelease\ndotnet nwui init";
+    private const string SetUp = "dotnet tool install NwUi.Cli\ndotnet nwui init";
 
     private const string UseThem = """
         @using MyApp.Components.UI

@@ -1,7 +1,10 @@
 using System;
+using System.Collections.Generic;
 using NetWasm.UI;
 using NetWasm.UI.Reactive;
 using NetWasm.UI.Routing;
+using NwUi.Icons;
+using NwUi.Kit.Showcase.Examples;
 using NwUi.Kit.Showcase.Pages;
 using NwUi.Kit.Showcase.Shared;
 using static NetWasm.UI.Html;
@@ -24,9 +27,13 @@ public sealed class App : Component
         ("/card", "Card", () => new CardPage().Render()),
         ("/checkbox", "Checkbox", () => new CheckboxPage().Render()),
         ("/collapsible", "Collapsible", () => new CollapsiblePage().Render()),
+        ("/combobox", "Combobox", () => new ComboboxPage().Render()),
+        ("/command", "Command", () => new CommandPage().Render()),
         ("/dialog", "Dialog", () => new DialogPage().Render()),
         ("/direction", "Direction Provider", () => new DirectionPage().Render()),
         ("/dropdownmenu", "Dropdown Menu", () => new DropdownMenuPage().Render()),
+        ("/dropzone", "Drop Zone", () => new DropZonePage().Render()),
+        ("/form", "Form", () => new FormPage().Render()),
         ("/input", "Input", () => new InputPage().Render()),
         ("/label", "Label", () => new LabelPage().Render()),
         ("/popover", "Popover", () => new PopoverPage().Render()),
@@ -38,20 +45,30 @@ public sealed class App : Component
         ("/switch", "Switch", () => new SwitchPage().Render()),
         ("/tabs", "Tabs", () => new TabsPage().Render()),
         ("/textarea", "Textarea", () => new TextareaPage().Render()),
+        ("/toast", "Toast", () => new ToastPage().Render()),
         ("/tooltip", "Tooltip", () => new TooltipPage().Render()),
+    ];
+
+    // The key is the file's name without "Example", lower-case; ShowcaseData has its source.
+    private static readonly (string Key, string Title, string Description, Func<Component> View)[] Examples =
+    [
+        ("login", "Sign in", "A form with validation, an answer from the server, and a link to get a new password.", () => new LoginExample()),
+        ("dashboard", "Dashboard", "Key figures, a chart and a table with a menu on every row.", () => new DashboardExample()),
+        ("settings", "Settings", "Tabs with a profile form, notifications, and an action that asks first.", () => new SettingsExample()),
+        ("tasks", "Tasks", "A list to add to, filter and tick off, where removing can be undone.", () => new TasksExample()),
     ];
 
     private const string LinkClasses = "rounded-md px-3 py-1.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground ";
 
-    private readonly Signal<bool> dark = new(SiteJs.IsDark());
     private readonly Signal<bool> rtl = new(false);
 
     protected override Node Build()
     {
-
+        var dark = SiteTheme.Dark;
         return Div(
-            Attr("class", () => dark.Value ? "dark" : null),
+            Attr("class", () => dark.Value ? "font-sans dark" : "font-sans"),
             Attr("dir", () => rtl.Value ? "rtl" : "ltr"),
+            Attr("style", SiteTheme.Style),
             Div(
                 Class("min-h-screen bg-background text-foreground"),
                 Header(
@@ -78,7 +95,7 @@ public sealed class App : Component
                     {
                         Variant = "ghost",
                         Size = "icon",
-                        ChildContent = new Slot(() => Span(Text(() => dark.Value ? "☀" : "☾"))),
+                        ChildContent = new Slot(() => new Icon { Of = new Prop<IconData>(() => dark.Value ? Lucide.Sun : Lucide.Moon) }),
                         Attributes =
                         [
                             Attr("data-testid", "theme-toggle"),
@@ -106,7 +123,8 @@ public sealed class App : Component
 
                             // Floating panels read the direction when they are built, so the page is rebuilt for a new one.
                             ChildContent = new Slot(() => DynamicComponent(() => rtl.Value ? RightToLeft : LeftToRight)),
-                        }))));
+                        }))),
+            new Toaster());
     }
 
     private static readonly Func<Component> LeftToRight = () => new PageRoutes();
@@ -117,29 +135,54 @@ public sealed class App : Component
     {
         protected override Node Build()
         {
-            var routes = new Route[Pages.Length + 1];
-            routes[0] = Route("/", () => new HomePage().Render(), title: "NetWasm.UI Kit");
-            for (var i = 0; i < Pages.Length; i++)
+            var routes = new List<Route>
             {
-                routes[i + 1] = Route(Pages[i].Path, Pages[i].Page, title: Pages[i].Title + " - NetWasm.UI Kit");
+                Route("/", () => new HomePage().Render(), title: "NetWasm.UI Kit"),
+                Route("/themes", () => new ThemesPage().Render(), title: "Themes - NetWasm.UI Kit"),
+                Route("/icons", () => new IconsPage().Render(), title: "Icons - NetWasm.UI Kit"),
+            };
+            foreach (var (key, title, description, view) in Examples)
+            {
+                routes.Add(Route(
+                    "/examples/" + key,
+                    () => new ExamplePage { Name = key, Title = title, Description = description, View = view }.Render(),
+                    title: title + " example - NetWasm.UI Kit"));
             }
 
-            return Div(Routes(NotFound, routes));
+            foreach (var (path, title, page) in Pages)
+            {
+                routes.Add(Route(path, page, title: title + " - NetWasm.UI Kit"));
+            }
+
+            return Div(Routes(NotFound, [.. routes]));
         }
     }
 
     private static Content[] SideLinks()
     {
-        var links = new Content[Pages.Length + 2];
-        links[0] = SideLink("/", "Getting started");
-        links[1] = P(Class("mt-4 mb-1 px-3 text-xs font-medium text-muted-foreground"), "Components");
-        for (var i = 0; i < Pages.Length; i++)
+        var links = new List<Content>
         {
-            links[i + 2] = SideLink(Pages[i].Path, Pages[i].Title);
+            SideLink("/", "Getting started"),
+            SideLink("/themes", "Themes"),
+            SideLink("/icons", "Icons"),
+            SideHeading("Examples"),
+        };
+        foreach (var (key, title, _, _) in Examples)
+        {
+            links.Add(SideLink("/examples/" + key, title));
         }
 
-        return links;
+        links.Add(SideHeading("Components"));
+        foreach (var (path, title, _) in Pages)
+        {
+            links.Add(SideLink(path, title));
+        }
+
+        return [.. links];
     }
+
+    private static Element SideHeading(string text) =>
+        P(Class("mt-4 mb-1 px-3 text-xs font-medium text-muted-foreground"), text);
 
     // Not Html.NavLink: its active class would be replaced by a Class(...) passed next to it.
     private static Element SideLink(string path, string title)

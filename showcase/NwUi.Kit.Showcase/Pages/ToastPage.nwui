@@ -1,0 +1,27 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="toast" Title="Toast" Description="Short messages in a corner of the screen, shown from anywhere in the app.">
+    <section class="flex flex-col gap-3">
+        <h2 class="text-lg font-semibold">Set up</h2>
+        <p class="text-sm text-muted-foreground">Put one Toaster in the app's root, after everything else. This site has one in the bottom corner.</p>
+        <CodeBlock Label="Set up source" Source="@("<Toaster />")" />
+    </section>
+    <Example Title="Show a toast">
+        <Button Variant="outline" @onclick="@(() => Toasts.Default.Show("Draft saved", "You can go on where you left off."))">Message</Button>
+        <Button Variant="outline" @onclick="@(() => Toasts.Default.Success("Changes published"))">Success</Button>
+        <Button Variant="outline" @onclick="@(() => Toasts.Default.Error("Could not save", "Check your connection and try again."))">Error</Button>
+    </Example>
+    <Example Title="With a button">
+        <Button Variant="outline" @onclick="Archive">Archive</Button>
+        <p class="text-sm text-muted-foreground" data-testid="toast-state">@(archived.Value ? "Archived" : "In the inbox")</p>
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<bool> archived = new(false);
+
+    private void Archive()
+    {
+        archived.Value = true;
+        Toasts.Default.Show("Conversation archived", action: "Undo", onAction: () => archived.Value = false);
+    }
+}

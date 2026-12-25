@@ -1,3 +1,4 @@
+@using NwUi.Icons
 @using NwUi.Kit.Showcase.Shared
 <DocPage Name="button" Title="Button" Description="Displays a button or a component that looks like a button.">
     <Example Title="Variants">
@@ -13,12 +14,12 @@
         <Button>Default</Button>
         <Button Size="lg">Large</Button>
         <Button Variant="outline" Size="icon" aria-label="Add">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+            <Icon Of="@Lucide.Plus" />
         </Button>
     </Example>
     <Example Title="With an icon">
         <Button Variant="outline" Size="sm">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>
+            <Icon Of="@Lucide.Download" />
             Download
         </Button>
     </Example>

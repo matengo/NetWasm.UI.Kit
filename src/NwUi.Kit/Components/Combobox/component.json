@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "combobox",
+  "title": "Combobox",
+  "description": "A text input with suggestions to pick from: one value, or several as chips.",
+  "files": [
+    "Combobox.cs",
+    "MultiCombobox.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Icons",
+      "NwUi.Primitives"
+    ]
+  },
+  "registryDependencies": [
+    "direction",
+    "input"
+  ]
+}

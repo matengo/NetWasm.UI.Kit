@@ -84,7 +84,7 @@ internal sealed class AppProject
     public bool References(string package) => Elements(FilePath, "PackageReference", package).Any();
 
     /// <summary>Fails when the app's NwUi version is one the components are not written for.</summary>
-    public void CheckNwUi(string range)
+    public void CheckNwUi(string range, string? component = null)
     {
         if (!NwUiPackages.Any(References))
         {
@@ -94,8 +94,9 @@ internal sealed class AppProject
         var supported = Regex.Match(range, @"^\[(\d+\.\d+)\.");
         if (supported.Success && NwUiVersion is { } version && Regex.Match(version, @"^\d+\.\d+").Value != supported.Groups[1].Value)
         {
-            throw new CliException(
-                $"The app uses NwUi {version}, but this version of nwui has components for NwUi {supported.Groups[1].Value}. " +
+            throw new CliException(component is not null
+                ? $"The app uses NwUi {version}, but {component} is for NwUi {supported.Groups[1].Value}."
+                : $"The app uses NwUi {version}, but this version of nwui has components for NwUi {supported.Groups[1].Value}. " +
                 "Update the older of the two (nwui: dotnet tool update NwUi.Cli).");
         }
     }

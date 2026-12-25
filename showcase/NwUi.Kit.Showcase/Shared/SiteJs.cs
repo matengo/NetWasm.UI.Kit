@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices.JavaScript;
+using System.Threading.Tasks;
 
 namespace NwUi.Kit.Showcase.Shared;
 
@@ -15,4 +16,13 @@ internal static class SiteJs
 
     [JSImport("saveTheme", Module)]
     public static extern void SaveTheme(bool dark);
+
+    [JSImport("kitTheme", Module)]
+    public static extern string KitTheme();
+
+    [JSImport("saveKitTheme", Module)]
+    public static extern void SaveKitTheme(string code);
+
+    [JSImport("loadText", Module)]
+    public static extern Task<string> LoadText(string url);
 }

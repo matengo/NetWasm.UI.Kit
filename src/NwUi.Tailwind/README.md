@@ -8,7 +8,7 @@ NetWasm.UI app the result is served by `dotnet run`, copied by `dotnet publish` 
 `nwui-dev`.
 
 ```xml
-<PackageReference Include="NwUi.Tailwind" Version="0.1.0-preview.1" PrivateAssets="all" />
+<PackageReference Include="NwUi.Tailwind" Version="0.1.0" PrivateAssets="all" />
 ```
 
 ```css

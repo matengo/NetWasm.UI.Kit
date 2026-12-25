@@ -1,0 +1,91 @@
+@using System
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="combobox" Title="Combobox" Description="A text input with suggestions to pick from: one value, or several as chips.">
+    <Example Title="Pick one">
+        <div class="w-64">
+            <Combobox Query="@countryQuery" @bind-Value="country">
+                <ComboboxInput aria-label="Country" placeholder="Search countries" />
+                <ComboboxContent aria-label="Country">
+                    @foreach (var name in matchingCountries.Value) {
+                        <ComboboxItem @key="name" Value="@name" />
+                    }
+                    <ComboboxEmpty>No country matches.</ComboboxEmpty>
+                </ComboboxContent>
+            </Combobox>
+        </div>
+        <p class="text-sm text-muted-foreground" data-testid="combobox-state">Picked: @(country.Value ?? "nothing")</p>
+    </Example>
+    <Example Title="Pick several">
+        <div class="w-80">
+            <MultiCombobox Query="@languageQuery" @bind-Values="languages">
+                <MultiComboboxLabel>Languages</MultiComboboxLabel>
+                <MultiComboboxChips>
+                    @foreach (var name in languages.Value) {
+                        <MultiComboboxChip @key="name" Value="@name">
+                            @name
+                            <MultiComboboxChipRemove aria-label="@("Remove " + name)" />
+                        </MultiComboboxChip>
+                    }
+                    <MultiComboboxInput placeholder="Add a language" />
+                </MultiComboboxChips>
+                <MultiComboboxContent>
+                    @foreach (var name in matchingLanguages.Value) {
+                        <MultiComboboxItem @key="name" Value="@name" />
+                    }
+                    <MultiComboboxEmpty>No language matches.</MultiComboboxEmpty>
+                </MultiComboboxContent>
+            </MultiCombobox>
+        </div>
+    </Example>
+    <Example Title="Groups, own text and disabled">
+        <div class="w-56">
+            <Combobox>
+                <ComboboxInput aria-label="Time zone" placeholder="Time zone" />
+                <ComboboxContent aria-label="Time zone">
+                    <ComboboxGroup>
+                        <ComboboxGroupLabel>Europe</ComboboxGroupLabel>
+                        <ComboboxItem Value="cet" TextValue="Stockholm" />
+                        <ComboboxItem Value="gmt" TextValue="London" />
+                    </ComboboxGroup>
+                    <ComboboxGroup>
+                        <ComboboxGroupLabel>America</ComboboxGroupLabel>
+                        <ComboboxItem Value="est" TextValue="New York" />
+                        <ComboboxItem Value="pst" TextValue="Los Angeles" Disabled="@(true)" />
+                    </ComboboxGroup>
+                </ComboboxContent>
+            </Combobox>
+        </div>
+        <div class="w-56">
+            <Combobox DefaultValue="Sweden" Disabled="@(true)">
+                <ComboboxInput aria-label="Country of birth" />
+                <ComboboxContent aria-label="Country of birth">
+                    <ComboboxItem Value="Sweden" />
+                </ComboboxContent>
+            </Combobox>
+        </div>
+    </Example>
+</DocPage>
+
+@code {
+    private static readonly string[] Countries = ["Denmark", "Finland", "Iceland", "Norway", "Sweden", "Åland"];
+
+    private static readonly string[] Languages = ["C#", "F#", "Go", "Kotlin", "Rust", "Swift", "TypeScript"];
+
+    private readonly Signal<string?> country = new(null);
+
+    private readonly Signal<string> countryQuery = new("");
+
+    private readonly Signal<IReadOnlyList<string>> languages = new(new[] { "C#" });
+
+    private readonly Signal<string> languageQuery = new("");
+
+    private Computed<IReadOnlyList<string>> matchingCountries = null!;
+
+    private Computed<IReadOnlyList<string>> matchingLanguages = null!;
+
+    partial void OnInit()
+    {
+        matchingCountries = new(() => Array.FindAll(Countries, name => ComboboxFilter.Matches(name, countryQuery.Value)));
+        matchingLanguages = new(() => Array.FindAll(Languages, name => ComboboxFilter.Matches(name, languageQuery.Value)));
+    }
+}

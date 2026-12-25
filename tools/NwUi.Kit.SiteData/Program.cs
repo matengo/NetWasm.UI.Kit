@@ -2,9 +2,9 @@ using System.Text;
 using NwUi.Cli;
 using NwUi.Kit.SiteData;
 
-if (args.Length != 3)
+if (args.Length != 4)
 {
-    Console.Error.WriteLine("Usage: NwUi.Kit.SiteData <pages folder> <output .cs> <registry output folder>");
+    Console.Error.WriteLine("Usage: NwUi.Kit.SiteData <pages folder> <examples folder> <output .cs> <registry output folder>");
     return 1;
 }
 
@@ -37,7 +37,20 @@ try
         }
     }
 
-    code.Append("        _ => null,\n    };\n\n    public static ComponentInfo? Component(string name) => name switch\n    {\n");
+    code.Append("        _ => null,\n    };\n\n    public static string ExampleSource(string name) => name switch\n    {\n");
+    var fullExamples = Directory.GetFiles(args[1], "*Example.nwui").Order(StringComparer.Ordinal).Select(FullExample.Read).ToList();
+    foreach (var example in fullExamples)
+    {
+        code.Append($"        {Literal(example.Name)} => {Literal(example.Source)},\n");
+    }
+
+    code.Append("        _ => \"\",\n    };\n\n    public static string ExampleCommand(string name) => name switch\n    {\n");
+    foreach (var example in fullExamples)
+    {
+        code.Append($"        {Literal(example.Name)} => {Literal(example.Command)},\n");
+    }
+
+    code.Append("        _ => \"\",\n    };\n\n    public static ComponentInfo? Component(string name) => name switch\n    {\n");
     foreach (var item in Registry.Instance.Items)
     {
         code.Append($"        {Literal(item.Manifest.Name)} => new({Literal(item.Manifest.Title)},\n        [\n");
@@ -57,9 +70,9 @@ try
 
     code.Append($"        _ => null,\n    }};\n\n    public const string Version = {Literal(Registry.Instance.Version)};\n}}\n");
 
-    Directory.CreateDirectory(Path.GetDirectoryName(args[1])!);
-    File.WriteAllText(args[1], code.Replace("\r\n", "\n").ToString());
-    Registry.Instance.WriteJson(args[2]);
+    Directory.CreateDirectory(Path.GetDirectoryName(args[2])!);
+    File.WriteAllText(args[2], code.Replace("\r\n", "\n").ToString());
+    Registry.Instance.WriteJson(args[3]);
     return 0;
 }
 catch (InvalidDataException ex)

@@ -1,0 +1,80 @@
+@using System
+<div class="mx-auto flex max-w-sm flex-col gap-6">
+    <Card>
+        <CardHeader>
+            <CardTitle>Sign in</CardTitle>
+            <CardDescription>Use the email address you signed up with.</CardDescription>
+        </CardHeader>
+        <CardContent>
+            <form novalidate class="flex flex-col gap-6" @onsubmit="@(() => form.Submit(SignIn))">
+                <Alert Variant="destructive" class="@(form.SubmitError is null ? "hidden" : "")">
+                    <AlertTitle>Could not sign in</AlertTitle>
+                    <AlertDescription>@(form.SubmitError ?? "")</AlertDescription>
+                </Alert>
+                <FormItem For="@email">
+                    <FormLabel>Email</FormLabel>
+                    <Input Field="@email" type="email" autocomplete="username" placeholder="ada@example.com" />
+                    <FormMessage />
+                </FormItem>
+                <FormItem For="@password">
+                    <FormLabel>Password</FormLabel>
+                    <Input Field="@password" type="password" autocomplete="current-password" />
+                    <FormDescription>In this example it is "lovelace".</FormDescription>
+                    <FormMessage />
+                </FormItem>
+                <div class="flex items-center gap-2">
+                    <Checkbox id="login-remember" @bind-Checked="remember" />
+                    <Label for="login-remember">Keep me signed in</Label>
+                </div>
+                <Button type="submit" disabled="@(form.Submitting)">@(form.Submitting ? "Signing in" : "Sign in")</Button>
+            </form>
+        </CardContent>
+        <CardFooter class="justify-center">
+            <Dialog>
+                <DialogTrigger Variant="link">Forgot your password?</DialogTrigger>
+                <DialogContent class="sm:max-w-sm">
+                    <DialogHeader>
+                        <DialogTitle>Get a new password</DialogTitle>
+                        <DialogDescription>We send you a link that works for an hour.</DialogDescription>
+                    </DialogHeader>
+                    <div class="grid gap-2">
+                        <Label for="login-reset">Email</Label>
+                        <Input id="login-reset" type="email" autocomplete="email" />
+                    </div>
+                    <DialogFooter>
+                        <DialogClose>Cancel</DialogClose>
+                        <DialogClose Variant="default" @onclick="@(() => Toasts.Default.Show("Check your inbox", "The link is on its way."))">Send the link</DialogClose>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+        </CardFooter>
+    </Card>
+</div>
+
+@code {
+    private readonly Form form = new();
+
+    private readonly Signal<bool> remember = new(false);
+
+    private Field<string> email = null!;
+
+    private Field<string> password = null!;
+
+    partial void OnInit()
+    {
+        email = form.Field("", Validators.Required("Enter your email."), Validators.Email("That is not an email address."));
+        password = form.Field("", Validators.Required("Enter your password."));
+    }
+
+    private async Task SignIn()
+    {
+        // Call your server here.
+        await Task.Delay(600);
+        if (password.Value != "lovelace")
+        {
+            throw new InvalidOperationException("The email or the password is wrong.");
+        }
+
+        Toasts.Default.Success("Welcome back", "You are signed in as " + email.Value + ".");
+    }
+}

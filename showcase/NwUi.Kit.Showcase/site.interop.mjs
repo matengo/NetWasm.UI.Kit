@@ -12,8 +12,34 @@ export function isDark() {
 export function saveTheme(dark) {
   const theme = dark ? "dark" : "light";
   document.documentElement.style.colorScheme = theme;
+  save("theme", theme);
+}
+
+// The code of the theme made on /themes.
+export function kitTheme() {
   try {
-    localStorage.setItem("theme", theme);
+    return localStorage.getItem("kit-theme") ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function saveKitTheme(code) {
+  save("kit-theme", code);
+}
+
+export async function loadText(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`${url}: ${response.status}`);
+  }
+
+  return await response.text();
+}
+
+function save(key, value) {
+  try {
+    localStorage.setItem(key, value);
   } catch {
     // Storage can be blocked. The choice then lasts until the page is closed.
   }

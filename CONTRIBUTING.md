@@ -71,6 +71,20 @@ Dialogs, menus, popovers and tooltips build on `NwUi.Primitives`, which owns foc
 placement and dismissal. Style those parts; don't add your own behaviour. If a primitive falls short,
 open an issue in [NetWasm.UI](https://github.com/matengo/NetWasm.UI/issues). The pattern is in
 [docs/components.md](docs/components.md#overlays).
+
+## Icons
+
+`src/NwUi.Icons/Lucide.g.cs` is generated from the npm package `lucide-static`. To update it, unpack the
+new version and run:
+
+```sh
+npm pack lucide-static && tar -xf lucide-static-*.tgz
+dotnet run tools/generate-lucide.cs package src/NwUi.Icons/Lucide.g.cs showcase/NwUi.Kit.Showcase/wwwroot/icons.txt
+```
+
+Each icon is a property of its own, so an app only downloads the ones it uses. Don't add a list of all
+icons to the package: it would keep every one of them.
+
 ## Commits and pull requests
 
 Keep pull requests focused. Describe what changed and how you checked it (tests, showcase
@@ -78,7 +92,7 @@ screenshots for visual changes), and add a line to `CHANGELOG.md` for anything u
 
 ## Releasing
 
-`NwUi.Cli` and `NwUi.Tailwind` share one version. Pushing a tag runs
+`NwUi.Cli`, `NwUi.Icons` and `NwUi.Tailwind` share one version. Pushing a tag runs
 [`release.yml`](.github/workflows/release.yml): tests, the smoke test on the exact packages, nuget.org
 and a GitHub release.
 

@@ -2,6 +2,7 @@ using System;
 using NetWasm.UI;
 using NetWasm.UI.Primitives;
 using NetWasm.UI.Reactive;
+using NwUi.Icons;
 using static NetWasm.UI.Html;
 
 namespace NwUi.Kit;
@@ -48,16 +49,7 @@ public sealed class Collapsible : Component
             Trigger = new Slot(() => new Content[]
             {
                 Span(Class("flex-1"), trigger is null ? Spread() : trigger),
-                SvgEl("svg",
-                    Attr("viewBox", "0 0 24 24"),
-                    Attr("fill", "none"),
-                    Attr("stroke", "currentColor"),
-                    Attr("stroke-width", "2"),
-                    Attr("stroke-linecap", "round"),
-                    Attr("stroke-linejoin", "round"),
-                    Attr("aria-hidden", "true"),
-                    Class("size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/collapsible:rotate-180"),
-                    SvgEl("path", Attr("d", "m6 9 6 6 6-6"))),
+                new Icon { Of = Lucide.ChevronDown, Attributes = [Class("size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/collapsible:rotate-180")] },
             }),
             ChildContent = ChildContent,
             Attributes = [Attr("data-slot", "collapsible"), Class(Classes), .. Attributes],

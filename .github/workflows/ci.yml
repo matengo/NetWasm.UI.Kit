@@ -46,6 +46,7 @@ jobs:
       - name: Pack
         run: |
           dotnet pack src/NwUi.Tailwind -c Release -p:CI=true -o "$RUNNER_TEMP/feed"
+          dotnet pack src/NwUi.Icons -c Release -p:CI=true -o "$RUNNER_TEMP/feed"
           dotnet pack src/NwUi.Cli -c Release -p:CI=true -o "$RUNNER_TEMP/feed"
 
       - uses: actions/upload-artifact@v4

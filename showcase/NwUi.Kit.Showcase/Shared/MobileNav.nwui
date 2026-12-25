@@ -1,8 +1,9 @@
 @namespace NwUi.Kit.Showcase.Shared
+@using NwUi.Icons
 @* The sidebar's links in a sheet, for screens too narrow for the sidebar. *@
 <div class="md:hidden">
     <Button Variant="ghost" Size="icon" aria-label="Menu" aria-haspopup="dialog" data-testid="mobile-nav" @onclick="@(() => open.Value = true)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        <Icon Of="@Lucide.Menu" />
     </Button>
     <Sheet @bind-Open="open">
         <SheetContent Side="start" class="overflow-y-auto">

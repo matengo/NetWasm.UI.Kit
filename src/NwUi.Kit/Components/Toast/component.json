@@ -1,0 +1,18 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "toast",
+  "title": "Toast",
+  "description": "Short messages in a corner of the screen, shown from anywhere in the app.",
+  "files": [
+    "Toast.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Icons"
+    ]
+  },
+  "registryDependencies": [
+    "button"
+  ]
+}

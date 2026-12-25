@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
-    <!-- NwUi.Cli and NwUi.Tailwind are released together, with one version. release.yml sets it from the tag. -->
-    <Version>0.1.0-preview.1</Version>
+    <!-- NwUi.Cli, NwUi.Icons and NwUi.Tailwind are released together, with one version. release.yml sets it from the tag. -->
+    <Version>0.1.0</Version>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
