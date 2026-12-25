@@ -1,5 +1,4 @@
 using System.Text.RegularExpressions;
-using NwUi.Themes;
 
 namespace NwUi.Cli;
 
@@ -32,9 +31,9 @@ internal sealed partial class Commands(Registry registry, Host host, TextWriter 
         AddStylesheet(project);
         var kitCss = state.Write(project.Directory, KitCss, registry.KitCss, overwrite);
         Report(kitCss, KitCss);
-        if (state.Theme is not null && Theme.Parse(state.Theme, out _) is { } theme)
+        if (state.Theme is not null)
         {
-            Report(state.Write(project.Directory, ThemeCss, theme.Css(), overwrite: false), ThemeCss);
+            Report(state.Write(project.Directory, ThemeCss, ThemeGallery.Find(state.Theme, project.Directory).Css(), overwrite: false), ThemeCss);
         }
 
         if (!project.ReferencesTailwind)

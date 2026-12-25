@@ -247,7 +247,7 @@ internal sealed class Registry
         };
     }
 
-    private static string Read(string resource)
+    internal static string Read(string resource)
     {
         using var reader = new StreamReader(typeof(Registry).Assembly.GetManifestResourceStream(resource)!);
         return reader.ReadToEnd().Replace("\r\n", "\n");

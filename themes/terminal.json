@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/theme.schema.json",
+  "name": "terminal",
+  "title": "Terminal",
+  "author": "matengo",
+  "description": "Green phosphor, square corners and a code font.",
+  "theme": "h145c17-r0-flat-code",
+  "dark": {
+    "--background": "oklch(0.13 0.01 145)",
+    "--foreground": "oklch(0.9 0.09 145)",
+    "--card": "oklch(0.17 0.014 145)",
+    "--card-foreground": "oklch(0.9 0.09 145)",
+    "--popover": "oklch(0.17 0.014 145)",
+    "--popover-foreground": "oklch(0.9 0.09 145)",
+    "--muted-foreground": "oklch(0.72 0.07 145)"
+  }
+}

@@ -25,7 +25,10 @@ internal static class CommandLine
                                Delete components that no other component uses
             --force              Even files you changed
 
-          apply <theme>        Use a theme, such as slate-violet-r8. Put one together at
+          themes               Show the ready-made themes
+
+          apply <theme>        Use a theme: a ready-made one such as ocean, a file such as my-theme.json,
+                               or choices such as slate-violet-r8. Put one together at
                                https://matengo.github.io/NetWasm.UI.Kit/themes
             --overwrite          Replace styles/theme.css even if you changed it
 
@@ -109,12 +112,16 @@ internal static class CommandLine
                 return commands.Remove(values.GetValueOrDefault("--project"), names, flags.Contains("--force"));
             }
 
+            case "themes":
+                Parse(args, [], [], takesNames: false);
+                return commands.Themes();
+
             case "apply":
             {
                 var (values, flags, names) = Parse(args, ["--project"], ["--overwrite"], takesNames: true);
                 return names is [var theme]
                     ? commands.Apply(values.GetValueOrDefault("--project"), theme, flags.Contains("--overwrite"))
-                    : throw new CliException("Usage: dotnet nwui apply <theme>, such as slate-violet-r8");
+                    : throw new CliException("Usage: dotnet nwui apply <theme>, such as ocean or slate-violet-r8");
             }
 
             case "new":

@@ -33,15 +33,17 @@ public sealed partial class ThemeTests
             from chroma in new[] { 0, 5, 10, 15, 20, 25 }
             select Theme.AccentOf(hue * 5, chroma)).ToList();
         var failures = new List<string>();
-        foreach (var theme in from b in Theme.Bases from a in accents select new Theme { Base = b, Accent = a })
+        var composed = from b in Theme.Bases from a in accents select new Theme { Base = b, Accent = a };
+        foreach (var theme in ThemeGallery.All.Select(t => t.Theme).Concat(composed))
         {
             foreach (var dark in new[] { false, true })
             {
                 var colors = theme.Colors(dark).ToDictionary(v => v.Name, v => v.Value);
-                foreach (var (text, background) in Pairs)
+                var charts = Enumerable.Range(1, 5).Select(i => ($"--chart-{i}", "--card", 3.0));
+                foreach (var (text, background, least) in Pairs.Select(p => (p.Text, p.Background, 4.5)).Concat(charts))
                 {
                     var contrast = Contrast(colors[text], colors[background]);
-                    if (contrast < 4.5)
+                    if (contrast < least)
                     {
                         failures.Add($"{theme.Code} {(dark ? "dark" : "light")}: {text} on {background} is {contrast:0.00}");
                     }
@@ -101,6 +103,39 @@ public sealed partial class ThemeTests
         Assert.Null(Theme.Parse(code, out var error));
         Assert.NotEmpty(error);
     }
+
+    [Fact]
+    public void A_ready_made_theme_sets_its_own_colours_over_its_choices()
+    {
+        var theme = ThemeGallery.Read("themes/mine.json", Mine).Theme;
+
+        Assert.Equal("mine", theme.Code);
+        Assert.Contains(("--background", "oklch(0.98 0.01 85)"), theme.Colors(dark: false));
+        Assert.Contains(("--primary", "oklch(0.47 0.21 260)"), theme.Colors(dark: false));
+        Assert.DoesNotContain(("--background", "oklch(0.98 0.01 85)"), theme.Colors(dark: true));
+        Assert.Contains(("--radius", "0.25rem"), theme.Shape());
+    }
+
+    [Theory]
+    [InlineData("\"name\": \"mine\"", "\"name\": \"other\"")] // not the file's name
+    [InlineData("\"title\": \"Mine\"", "\"title\": \"\"")]
+    [InlineData("blue-r4", "purple")]
+    [InlineData("--background", "--spacing")]
+    [InlineData("oklch(0.98 0.01 85)", "red")]
+    [InlineData("oklch(0.98 0.01 85)", "oklch(0.98 0.01 85); } body { display: none")]
+    public void A_file_that_is_not_a_theme_is_refused(string text, string replacement) =>
+        Assert.Throws<CliException>(() => ThemeGallery.Read("themes/mine.json", Mine.Replace(text, replacement)));
+
+    [Fact]
+    public void A_name_that_is_also_a_code_is_refused() =>
+        Assert.Throws<CliException>(() => ThemeGallery.Read("themes/blue.json", Mine.Replace("\"mine\"", "\"blue\"")));
+
+    private const string Mine = """
+        {
+          "name": "mine", "title": "Mine", "author": "me", "description": "A test.", "theme": "blue-r4",
+          "light": { "--background": "oklch(0.98 0.01 85)" }
+        }
+        """;
 
     private static double Contrast(string a, string b)
     {

@@ -1,0 +1,13 @@
+{
+  "$schema": "../schemas/theme.schema.json",
+  "name": "candy",
+  "title": "Candy",
+  "author": "matengo",
+  "description": "Bright pink, round and roomy.",
+  "theme": "h350c22-r20-raised-roomy-rounded",
+  "light": {
+    "--muted": "oklch(0.97 0.014 350)",
+    "--secondary": "oklch(0.97 0.014 350)",
+    "--accent": "oklch(0.955 0.026 350)"
+  }
+}

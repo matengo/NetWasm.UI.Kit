@@ -1,5 +1,4 @@
 using System.Text.RegularExpressions;
-using NwUi.Themes;
 
 namespace NwUi.Cli;
 
@@ -9,7 +8,7 @@ internal sealed partial class Commands
     /// <summary>Writes a theme to styles/theme.css, on top of kit.css.</summary>
     public int Apply(string? projectPath, string code, bool overwrite)
     {
-        var theme = Theme.Parse(code, out var error) ?? throw new CliException(error);
+        var theme = ThemeGallery.Find(code, Environment.CurrentDirectory);
         var project = AppProject.Open(projectPath);
         var state = Installed(project);
 
@@ -37,7 +36,10 @@ internal sealed partial class Commands
             Report(WriteResult.Updated, "styles/app.css");
         }
 
-        state.Theme = theme.Code;
+        // init and diff read a theme of your own again, from the project.
+        state.Theme = code.EndsWith(".json", StringComparison.OrdinalIgnoreCase)
+            ? Path.GetRelativePath(project.Directory, Path.GetFullPath(code)).Replace('\\', '/')
+            : theme.Code;
         state.Save(project.Directory);
 
         if (kitCss == WriteResult.Kept && !File.ReadAllText(Path.Combine(project.Directory, KitCss)).Contains("--elevation-xs", StringComparison.Ordinal))
@@ -47,6 +49,20 @@ internal sealed partial class Commands
 
         output.WriteLine();
         output.WriteLine($"The theme is {theme.Code}.");
+        return 0;
+    }
+
+    /// <summary>Lists the ready-made themes.</summary>
+    public int Themes()
+    {
+        var width = ThemeGallery.All.Max(t => t.Theme.Code.Length);
+        foreach (var theme in ThemeGallery.All)
+        {
+            output.WriteLine($"{theme.Theme.Code.PadRight(width)}  {theme.Description}");
+        }
+
+        output.WriteLine();
+        output.WriteLine("Use one with: dotnet nwui apply <theme>. Or put your own together at https://matengo.github.io/NetWasm.UI.Kit/themes");
         return 0;
     }
 
@@ -129,7 +145,7 @@ internal sealed partial class Commands
             else if (name is "theme.css" or ThemeCss)
             {
                 var code = state.Theme ?? throw new CliException("The app has no theme. Choose one with: dotnet nwui apply <theme>");
-                files = [(ThemeCss, (Theme.Parse(code, out var error) ?? throw new CliException(error)).Css())];
+                files = [(ThemeCss, ThemeGallery.Find(code, project.Directory).Css())];
             }
             else
             {
@@ -270,9 +286,9 @@ internal sealed partial class Commands
     public int New(string folder, IReadOnlyList<string> names, bool all, string? theme)
     {
         // Mistakes come out before there is an app.
-        if (theme is not null && Theme.Parse(theme, out var error) is null)
+        if (theme is not null)
         {
-            throw new CliException(error);
+            ThemeGallery.Find(theme, Environment.CurrentDirectory);
         }
 
         var catalog = new Catalog(registry, new KitState(), host.Fetch);

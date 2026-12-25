@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/matengo/NetWasm.UI.Kit/schemas/theme.schema.json",
+  "title": "NwUi.Kit theme",
+  "description": "A ready-made theme: themes/<name>.json. See docs/theming.md.",
+  "type": "object",
+  "required": [
+    "name",
+    "title",
+    "author",
+    "description",
+    "theme"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "maxLength": 30,
+      "description": "What nwui apply takes; also the file's name."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 30
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 39,
+      "description": "Your GitHub user name."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "One sentence."
+    },
+    "theme": {
+      "type": "string",
+      "description": "The choices, as the theme composer gives them, such as slate-violet-r8-flat."
+    },
+    "light": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "--background": {
+          "$ref": "#/$defs/color"
+        },
+        "--foreground": {
+          "$ref": "#/$defs/color"
+        },
+        "--card": {
+          "$ref": "#/$defs/color"
+        },
+        "--card-foreground": {
+          "$ref": "#/$defs/color"
+        },
+        "--popover": {
+          "$ref": "#/$defs/color"
+        },
+        "--popover-foreground": {
+          "$ref": "#/$defs/color"
+        },
+        "--primary": {
+          "$ref": "#/$defs/color"
+        },
+        "--primary-foreground": {
+          "$ref": "#/$defs/color"
+        },
+        "--secondary": {
+          "$ref": "#/$defs/color"
+        },
+        "--secondary-foreground": {
+          "$ref": "#/$defs/color"
+        },
+        "--muted": {
+          "$ref": "#/$defs/color"
+        },
+        "--muted-foreground": {
+          "$ref": "#/$defs/color"
+        },
+        "--accent": {
+          "$ref": "#/$defs/color"
+        },
+        "--accent-foreground": {
+          "$ref": "#/$defs/color"
+        },
+        "--destructive": {
+          "$ref": "#/$defs/color"
+        },
+        "--border": {
+          "$ref": "#/$defs/color"
+        },
+        "--input": {
+          "$ref": "#/$defs/color"
+        },
+        "--ring": {
+          "$ref": "#/$defs/color"
+        },
+        "--chart-1": {
+          "$ref": "#/$defs/color"
+        },
+        "--chart-2": {
+          "$ref": "#/$defs/color"
+        },
+        "--chart-3": {
+          "$ref": "#/$defs/color"
+        },
+        "--chart-4": {
+          "$ref": "#/$defs/color"
+        },
+        "--chart-5": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "description": "Colours to set in light mode instead of the ones the choices give."
+    },
+    "dark": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "--background": {
+          "$ref": "#/$defs/color"
+        },
+        "--foreground": {
+          "$ref": "#/$defs/color"
+        },
+        "--card": {
+          "$ref": "#/$defs/color"
+        },
+        "--card-foreground": {
+          "$ref": "#/$defs/color"
+        },
+        "--popover": {
+          "$ref": "#/$defs/color"
+        },
+        "--popover-foreground": {
+          "$ref": "#/$defs/color"
+        },
+        "--primary": {
+          "$ref": "#/$defs/color"
+        },
+        "--primary-foreground": {
+          "$ref": "#/$defs/color"
+        },
+        "--secondary": {
+          "$ref": "#/$defs/color"
+        },
+        "--secondary-foreground": {
+          "$ref": "#/$defs/color"
+        },
+        "--muted": {
+          "$ref": "#/$defs/color"
+        },
+        "--muted-foreground": {
+          "$ref": "#/$defs/color"
+        },
+        "--accent": {
+          "$ref": "#/$defs/color"
+        },
+        "--accent-foreground": {
+          "$ref": "#/$defs/color"
+        },
+        "--destructive": {
+          "$ref": "#/$defs/color"
+        },
+        "--border": {
+          "$ref": "#/$defs/color"
+        },
+        "--input": {
+          "$ref": "#/$defs/color"
+        },
+        "--ring": {
+          "$ref": "#/$defs/color"
+        },
+        "--chart-1": {
+          "$ref": "#/$defs/color"
+        },
+        "--chart-2": {
+          "$ref": "#/$defs/color"
+        },
+        "--chart-3": {
+          "$ref": "#/$defs/color"
+        },
+        "--chart-4": {
+          "$ref": "#/$defs/color"
+        },
+        "--chart-5": {
+          "$ref": "#/$defs/color"
+        }
+      },
+      "description": "The same for dark mode."
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^oklch\\((0(\\.\\d{1,4})?|1) (0(\\.\\d{1,4})?) \\d{1,3}(\\.\\d{1,3})?( / \\d{1,3}%)?\\)$",
+      "description": "Such as oklch(0.62 0.19 260)."
+    }
+  }
+}

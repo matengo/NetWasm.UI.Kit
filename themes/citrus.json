@@ -1,0 +1,8 @@
+{
+  "$schema": "../schemas/theme.schema.json",
+  "name": "citrus",
+  "title": "Citrus",
+  "author": "matengo",
+  "description": "Lime on neutral grey, crisp and flat.",
+  "theme": "h125c17-r8-flat-geometric"
+}

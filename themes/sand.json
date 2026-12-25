@@ -1,0 +1,25 @@
+{
+  "$schema": "../schemas/theme.schema.json",
+  "name": "sand",
+  "title": "Sand",
+  "author": "matengo",
+  "description": "Warm beige with a quiet clay accent.",
+  "theme": "stone-h55c9-r8-humanist",
+  "light": {
+    "--background": "oklch(0.975 0.013 80)",
+    "--card": "oklch(0.992 0.006 80)",
+    "--popover": "oklch(0.992 0.006 80)",
+    "--muted": "oklch(0.945 0.018 80)",
+    "--muted-foreground": "oklch(0.5 0.025 70)",
+    "--secondary": "oklch(0.945 0.018 80)",
+    "--accent": "oklch(0.93 0.024 80)",
+    "--border": "oklch(0.89 0.02 80)",
+    "--input": "oklch(0.89 0.02 80)",
+    "--destructive": "oklch(0.55 0.22 27.325)"
+  },
+  "dark": {
+    "--background": "oklch(0.18 0.012 70)",
+    "--card": "oklch(0.225 0.014 70)",
+    "--popover": "oklch(0.225 0.014 70)"
+  }
+}

@@ -19,6 +19,7 @@
   <ItemGroup>
     <EmbeddedResource Include="..\NwUi.Kit\Components\**\*.*" LogicalName="registry/components/%(RecursiveDir)%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\NwUi.Kit\styles\kit.css" LogicalName="registry/kit.css" />
+    <EmbeddedResource Include="..\..\themes\*.json" LogicalName="registry/themes/%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\..\LICENSE" LogicalName="registry/LICENSE" />
     <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="registry/THIRD-PARTY-NOTICES.md" />
     <AssemblyMetadata Include="NwUiVersion" Value="$(NwUiVersion)" />
