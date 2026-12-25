@@ -118,7 +118,7 @@ one together there. [Share yours](CONTRIBUTING.md#adding-a-theme) with a pull re
 
 | Kit | NwUi, NwUi.Primitives | NetWasm.Sdk | .NET SDK | Tailwind CSS | Browsers |
 |---|---|---|---|---|---|
-| 0.1 | `[0.23.0, 0.24.0)` | 0.17.1 | 10.0.303 | 4.3.5 | Chrome 137, Firefox 131, Safari 18.4 |
+| 0.1, 0.2 | `[0.23.0, 0.24.0)` | 0.17.1 | 10.0.303 | 4.3.5 | Chrome 137, Firefox 131, Safari 18.4 |
 
 The NwUi range is capped because a new NetWasm.UI minor version may change the APIs the components
 use. To try the NetWasm.UI preview feed, build with `-p:NwUiVersion="*-*"` (see `nuget.config`).
