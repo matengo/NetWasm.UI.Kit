@@ -1,0 +1,133 @@
+@using System
+@using NwUi.Themes
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Themes" Description="Put a theme together. The whole site shows it, so look around, and then use it in your app.">
+    <section aria-label="Theme composer" class="flex flex-col gap-6 rounded-lg border p-6">
+        <ThemeChoice Label="Base grey" Options="@Theme.Bases" Picked="@(Now.Base)" OnPick="@(x => Pick(grey: x))" Swatch="@BaseSwatch" />
+        <ThemeChoice Label="Accent colour" Options="@Theme.Accents" Picked="@(Now.Accent)" OnPick="@(x => Pick(accent: x))" Swatch="@AccentSwatch" />
+        <div class="grid gap-4 sm:grid-cols-2">
+            <div class="flex flex-col gap-2">
+                <Label for="theme-hue">Own colour: hue @(hue.Value)</Label>
+                <input id="theme-hue" type="range" min="0" max="359" class="w-full accent-primary" value="@(hue.Value.ToString())" @oninput="@(e => PickOwn(e.Value, null))" />
+            </div>
+            <div class="flex flex-col gap-2">
+                <Label for="theme-chroma">Own colour: strength @(chroma.Value)</Label>
+                <input id="theme-chroma" type="range" min="0" max="25" class="w-full accent-primary" value="@(chroma.Value.ToString())" @oninput="@(e => PickOwn(null, e.Value))" />
+            </div>
+        </div>
+        <div class="flex flex-col gap-2 sm:w-1/2 sm:pe-2">
+            <Label for="theme-radius">Radius @(Now.Radius)/16 rem</Label>
+            <input id="theme-radius" type="range" min="0" max="32" class="w-full accent-primary" value="@(Now.Radius.ToString())" @oninput="@(e => Pick(radius: int.Parse(e.Value!)))" />
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2">
+            <ThemeChoice Label="Shadows" Options="@Theme.Shadows" Picked="@(Now.Shadow)" OnPick="@(x => Pick(shadow: x))" />
+            <ThemeChoice Label="Density" Options="@Theme.Densities" Picked="@(Now.Density)" OnPick="@(x => Pick(density: x))" />
+        </div>
+        <ThemeChoice Label="Font" Options="@Theme.Fonts" Picked="@(Now.Font)" OnPick="@(x => Pick(font: x))" />
+        <Button Variant="outline" class="self-start" data-testid="theme-reset" @onclick="@(() => SiteTheme.Use(new Theme()))">Reset</Button>
+    </section>
+    <section class="flex flex-col gap-3">
+        <h2 class="text-lg font-semibold">Preview</h2>
+        <div class="grid items-start gap-6 lg:grid-cols-2">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Invite someone</CardTitle>
+                    <CardDescription>They get an email with a link.</CardDescription>
+                </CardHeader>
+                <CardContent class="flex flex-col gap-4">
+                    <div class="grid gap-2">
+                        <Label for="theme-email">Email</Label>
+                        <Input id="theme-email" type="email" placeholder="ada@example.com" />
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <Switch id="theme-admin" DefaultChecked="@(true)" />
+                        <Label for="theme-admin">Administrator</Label>
+                    </div>
+                </CardContent>
+                <CardFooter class="flex justify-end gap-2">
+                    <Button Variant="outline">Cancel</Button>
+                    <Button @onclick="@(() => Toasts.Default.Success("Invitation sent"))">Send</Button>
+                </CardFooter>
+            </Card>
+            <div class="flex flex-col gap-6">
+                <Alert>
+                    <AlertTitle>Your trial ends on Friday</AlertTitle>
+                    <AlertDescription>Pick a plan to keep your projects.</AlertDescription>
+                </Alert>
+                <div class="flex flex-wrap gap-2">
+                    <Badge>New</Badge>
+                    <Badge Variant="secondary">Draft</Badge>
+                    <Badge Variant="outline">Archived</Badge>
+                    <Badge Variant="destructive">Failed</Badge>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <Button Variant="secondary">Secondary</Button>
+                    <Button Variant="destructive">Delete</Button>
+                    <Button Variant="ghost">Ghost</Button>
+                </div>
+                <RadioGroup DefaultValue="monthly" aria-label="Billing">
+                    <div class="flex items-center gap-3">
+                        <RadioGroupItem Value="monthly" id="theme-monthly" />
+                        <Label for="theme-monthly">Monthly</Label>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <RadioGroupItem Value="yearly" id="theme-yearly" />
+                        <Label for="theme-yearly">Yearly</Label>
+                    </div>
+                </RadioGroup>
+            </div>
+        </div>
+    </section>
+    <section class="flex flex-col gap-3">
+        <h2 class="text-lg font-semibold">Use it</h2>
+        <p class="text-sm">In the folder of an app that has the Kit. It writes the theme to <code class="rounded bg-muted px-1 py-0.5">styles/theme.css</code>.</p>
+        <CodeBlock Label="Apply the theme" Source="@("dotnet nwui apply " + Now.Code)" />
+        <p class="text-sm">Or copy the variables yourself, to after the import of <code class="rounded bg-muted px-1 py-0.5">kit.css</code>.</p>
+        <CodeBlock Label="Theme CSS" Source="@(Now.Css())" />
+    </section>
+</DocPage>
+
+@code {
+    private readonly Signal<int> hue = new(210);
+
+    private readonly Signal<int> chroma = new(14);
+
+    private static Theme Now => SiteTheme.Current.Value;
+
+    partial void OnInit()
+    {
+        // The sliders start at the colour of the theme in use, such as h210c14.
+        var accent = SiteTheme.Current.Peek().Accent;
+        var c = accent.IndexOf('c');
+        if (Array.IndexOf(Theme.Accents, accent) < 0 && c > 0)
+        {
+            hue.Value = int.Parse(accent[1..c]);
+            chroma.Value = int.Parse(accent[(c + 1)..]);
+        }
+    }
+
+    private static void Pick(string? grey = null, string? accent = null, int? radius = null, string? shadow = null, string? density = null, string? font = null)
+    {
+        var now = SiteTheme.Current.Peek();
+        SiteTheme.Use(new Theme
+        {
+            Base = grey ?? now.Base,
+            Accent = accent ?? now.Accent,
+            Radius = radius ?? now.Radius,
+            Shadow = shadow ?? now.Shadow,
+            Density = density ?? now.Density,
+            Font = font ?? now.Font,
+        });
+    }
+
+    private void PickOwn(string? newHue, string? newChroma)
+    {
+        hue.Value = newHue is null ? hue.Peek() : int.Parse(newHue);
+        chroma.Value = newChroma is null ? chroma.Peek() : int.Parse(newChroma);
+        Pick(accent: Theme.AccentOf(hue.Peek(), chroma.Peek()));
+    }
+
+    private static string BaseSwatch(string name) => SiteTheme.Color(new Theme { Base = name }, "--muted-foreground");
+
+    private static string AccentSwatch(string name) => SiteTheme.Color(new Theme { Base = Now.Base, Accent = name }, "--primary");
+}

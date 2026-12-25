@@ -1,0 +1,93 @@
+@using System
+@using NwUi.Icons
+<div class="mx-auto flex max-w-xl flex-col gap-4">
+    <div class="flex flex-col gap-1">
+        <h2 class="text-2xl font-semibold tracking-tight">Tasks</h2>
+        <p class="text-sm text-muted-foreground" role="status" data-testid="tasks-left">@Left()</p>
+    </div>
+    <form class="flex gap-2" @onsubmit="Add">
+        <Input aria-label="New task" placeholder="What needs doing?" @bind-Value="title" />
+        <Button type="submit"><Icon Of="@Lucide.Plus" />Add</Button>
+    </form>
+    <div role="group" aria-label="Show" class="flex gap-2">
+        @foreach (var option in Filters) {
+            <Button @key="option" Size="sm" Variant="@(filter.Value == option ? "secondary" : "ghost")" aria-pressed="@(filter.Value == option ? "true" : "false")" @onclick="@(() => filter.Value = option)">@option</Button>
+        }
+    </div>
+    <ul class="flex flex-col divide-y rounded-lg border">
+        @foreach (var task in shown.Value) {
+            <li @key="task.Id" class="flex items-center gap-3 p-3">
+                <Checkbox id="@("task-" + task.Id)" @bind-Checked="task.Done" />
+                <Label for="@("task-" + task.Id)" class="@(task.Done.Value ? "flex-1 font-normal text-muted-foreground line-through" : "flex-1 font-normal")">@(task.Title)</Label>
+                <Button Variant="ghost" Size="icon" aria-label="@("Remove " + task.Title)" @onclick="@(() => Remove(task))"><Icon Of="@Lucide.Trash" /></Button>
+            </li>
+        }
+        <li class="@(shown.Value.Count > 0 ? "hidden" : "p-6 text-center text-sm text-muted-foreground")">Nothing here.</li>
+    </ul>
+</div>
+
+@code {
+    private static readonly string[] Filters = ["All", "Open", "Done"];
+
+    private int lastId = 3;
+
+    private readonly Signal<string> title = new("");
+
+    private readonly Signal<string> filter = new("All");
+
+    private readonly Signal<List<TaskItem>> tasks = new(
+    [
+        new(1, "Water the plants", true),
+        new(2, "Reply to Grace", false),
+        new(3, "Book the train", false),
+    ]);
+
+    private Computed<List<TaskItem>> shown = null!;
+
+    partial void OnInit() => shown = new(() => filter.Value switch
+    {
+        "Open" => tasks.Value.FindAll(t => !t.Done.Value),
+        "Done" => tasks.Value.FindAll(t => t.Done.Value),
+        _ => tasks.Value,
+    });
+
+    private string Left()
+    {
+        var left = tasks.Value.FindAll(t => !t.Done.Value).Count;
+        return left == 0 ? "All done." : left == 1 ? "1 task left." : left + " tasks left.";
+    }
+
+    private void Add()
+    {
+        var text = title.Value.Trim();
+        if (text.Length > 0)
+        {
+            tasks.Value = [.. tasks.Value, new TaskItem(++lastId, text, false)];
+            title.Value = "";
+        }
+    }
+
+    private void Remove(TaskItem task)
+    {
+        var before = tasks.Value;
+        tasks.Value = before.FindAll(t => t != task);
+        Toasts.Default.Show("Task removed", action: "Undo", onAction: () => tasks.Value = Restored(before, task));
+    }
+
+    // Back to where it was, without losing what was added since.
+    private List<TaskItem> Restored(List<TaskItem> before, TaskItem task)
+    {
+        var result = new List<TaskItem>(tasks.Value);
+        result.Insert(Math.Min(before.IndexOf(task), result.Count), task);
+        return result;
+    }
+
+    private sealed class TaskItem(int id, string title, bool done)
+    {
+        public int Id => id;
+
+        public string Title => title;
+
+        public Signal<bool> Done { get; } = new(done);
+    }
+}

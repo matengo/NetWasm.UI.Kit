@@ -1,0 +1,131 @@
+<div class="mx-auto flex max-w-2xl flex-col gap-6">
+    <div class="flex flex-col gap-1">
+        <h2 class="text-2xl font-semibold tracking-tight">Settings</h2>
+        <p class="text-sm text-muted-foreground">Your profile, and what we tell you about.</p>
+    </div>
+    <Tabs DefaultValue="profile">
+        <TabsList>
+            <TabsTrigger Value="profile">Profile</TabsTrigger>
+            <TabsTrigger Value="notifications">Notifications</TabsTrigger>
+            <TabsTrigger Value="account">Account</TabsTrigger>
+        </TabsList>
+        <TabsContent Value="profile">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Profile</CardTitle>
+                    <CardDescription>Other members see this.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <form novalidate class="flex flex-col gap-6" @onsubmit="@(() => form.Submit(Save))">
+                        <FormItem For="@name">
+                            <FormLabel>Name</FormLabel>
+                            <Input Field="@name" autocomplete="name" />
+                            <FormMessage />
+                        </FormItem>
+                        <FormItem For="@bio">
+                            <FormLabel>About you</FormLabel>
+                            <Textarea Field="@bio" rows="3" />
+                            <FormDescription>@(160 - bio.Value.Length) characters left.</FormDescription>
+                            <FormMessage />
+                        </FormItem>
+                        <div class="grid gap-2">
+                            <Label for="settings-language">Language</Label>
+                            <Select @bind-Value="language">
+                                <SelectTrigger id="settings-language" class="w-full"><SelectValue /></SelectTrigger>
+                                <SelectContent aria-label="Language">
+                                    <SelectItem Value="en" TextValue="English" />
+                                    <SelectItem Value="sv" TextValue="Svenska" />
+                                    <SelectItem Value="ar" TextValue="العربية" />
+                                </SelectContent>
+                            </Select>
+                        </div>
+                        <Button type="submit" class="self-start">Save</Button>
+                    </form>
+                </CardContent>
+            </Card>
+        </TabsContent>
+        <TabsContent Value="notifications">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Notifications</CardTitle>
+                    <CardDescription>Changes are saved right away.</CardDescription>
+                </CardHeader>
+                <CardContent class="flex flex-col gap-4">
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="grid gap-1">
+                            <Label for="settings-mentions">Mentions</Label>
+                            <p id="settings-mentions-text" class="text-sm text-muted-foreground">When someone writes your name.</p>
+                        </div>
+                        <Switch id="settings-mentions" aria-describedby="settings-mentions-text" @bind-Checked="mentions" />
+                    </div>
+                    <Separator />
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="grid gap-1">
+                            <Label for="settings-news">News</Label>
+                            <p id="settings-news-text" class="text-sm text-muted-foreground">At most once a month.</p>
+                        </div>
+                        <Switch id="settings-news" aria-describedby="settings-news-text" @bind-Checked="news" />
+                    </div>
+                    <Separator />
+                    <RadioGroup @bind-Value="summary" aria-label="Summary by email">
+                        <div class="flex items-center gap-3">
+                            <RadioGroupItem Value="daily" id="settings-daily" />
+                            <Label for="settings-daily">A summary every day</Label>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <RadioGroupItem Value="weekly" id="settings-weekly" />
+                            <Label for="settings-weekly">A summary every week</Label>
+                        </div>
+                    </RadioGroup>
+                </CardContent>
+            </Card>
+        </TabsContent>
+        <TabsContent Value="account">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Delete the account</CardTitle>
+                    <CardDescription>Your projects go with it.</CardDescription>
+                </CardHeader>
+                <CardFooter>
+                    <AlertDialog>
+                        <AlertDialogTrigger Variant="destructive">Delete account</AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                                <AlertDialogTitle>Delete your account?</AlertDialogTitle>
+                                <AlertDialogDescription>This also deletes your projects. You cannot undo it.</AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                                <AlertDialogCancel>Keep it</AlertDialogCancel>
+                                <AlertDialogAction Variant="destructive" @onclick="@(() => Toasts.Default.Show("Account deleted", "Not really, this is an example."))">Delete it</AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
+                </CardFooter>
+            </Card>
+        </TabsContent>
+    </Tabs>
+</div>
+
+@code {
+    private readonly Form form = new();
+
+    private Field<string> name = null!;
+
+    private Field<string> bio = null!;
+
+    private readonly Signal<string?> language = new("en");
+
+    private readonly Signal<bool> mentions = new(true);
+
+    private readonly Signal<bool> news = new(false);
+
+    private readonly Signal<string> summary = new("weekly");
+
+    partial void OnInit()
+    {
+        name = form.Field("Ada Lovelace", Validators.Required("Enter your name."));
+        bio = form.Field("I write programs for machines that do not exist yet.", Validators.MaxLength(160, "Keep it under 160 characters."));
+    }
+
+    private void Save() => Toasts.Default.Success("Profile saved");
+}

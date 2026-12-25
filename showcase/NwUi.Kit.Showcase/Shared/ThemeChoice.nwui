@@ -1,0 +1,26 @@
+@namespace NwUi.Kit.Showcase.Shared
+@using System
+@* One choice of the theme composer: a button for each option, some with a swatch of its colour. *@
+<div role="group" aria-label="@Label" class="flex flex-col gap-2">
+    <span class="text-sm font-medium" aria-hidden="true">@Label</span>
+    <div class="flex flex-wrap gap-2">
+        @foreach (var option in Options) {
+            <Button @key="option" Variant="@(Picked.Value == option ? "secondary" : "outline")" Size="sm" class="capitalize aria-pressed:ring-2 aria-pressed:ring-ring" aria-pressed="@(Picked.Value == option ? "true" : "false")" @onclick="@(() => OnPick(option))">
+                <span class="@(Swatch is null ? "hidden" : "size-3 rounded-full")" style="@(Swatch is null ? null : "background:" + Swatch(option))"></span>
+                @option
+            </Button>
+        }
+    </div>
+</div>
+
+@prop string Picked = "";
+
+@code {
+    public string Label { get; set; } = "";
+
+    public string[] Options { get; set; } = [];
+
+    public Action<string> OnPick { get; set; } = _ => { };
+
+    public Func<string, string>? Swatch { get; set; }
+}
