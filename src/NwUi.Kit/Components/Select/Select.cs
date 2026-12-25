@@ -1,6 +1,7 @@
 using System;
 using NetWasm.UI;
 using NetWasm.UI.Reactive;
+using NwUi.Icons;
 using static NetWasm.UI.Html;
 using P = NetWasm.UI.Primitives;
 
@@ -74,16 +75,7 @@ public sealed class SelectTrigger : Component
             ChildContent = new Slot(() => new Content[]
             {
                 content is null ? Spread() : content,
-                SvgEl("svg",
-                    Attr("viewBox", "0 0 24 24"),
-                    Attr("fill", "none"),
-                    Attr("stroke", "currentColor"),
-                    Attr("stroke-width", "2"),
-                    Attr("stroke-linecap", "round"),
-                    Attr("stroke-linejoin", "round"),
-                    Attr("aria-hidden", "true"),
-                    Class("size-4 opacity-50"),
-                    SvgEl("path", Attr("d", "m6 9 6 6 6-6"))),
+                new Icon { Of = Lucide.ChevronDown, Attributes = [Class("size-4 opacity-50")] },
             }),
             Attributes =
             [
@@ -174,16 +166,7 @@ public sealed class SelectItem : Component
             ChildContent = new Slot(() => new Content[]
             {
                 content is null ? Text(text) : content,
-                SvgEl("svg",
-                    Attr("viewBox", "0 0 24 24"),
-                    Attr("fill", "none"),
-                    Attr("stroke", "currentColor"),
-                    Attr("stroke-width", "2"),
-                    Attr("stroke-linecap", "round"),
-                    Attr("stroke-linejoin", "round"),
-                    Attr("aria-hidden", "true"),
-                    Class("absolute end-2 size-4 opacity-0 group-data-[state=checked]/select-item:opacity-100"),
-                    SvgEl("path", Attr("d", "M20 6 9 17l-5-5"))),
+                new Icon { Of = Lucide.Check, Attributes = [Class("absolute end-2 size-4 opacity-0 group-data-[state=checked]/select-item:opacity-100")] },
             }),
             Attributes =
             [

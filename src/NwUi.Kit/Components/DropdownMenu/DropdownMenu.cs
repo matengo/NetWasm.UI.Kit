@@ -1,6 +1,7 @@
 using System;
 using NetWasm.UI;
 using NetWasm.UI.Reactive;
+using NwUi.Icons;
 using static NetWasm.UI.Html;
 using P = NetWasm.UI.Primitives;
 
@@ -158,14 +159,7 @@ public sealed class DropdownMenuCheckboxItem : Component
             TextValue = TextValue,
             ChildContent = new Slot(() => new Content[]
             {
-                DropdownMenuStyles.Indicator(SvgEl("svg",
-                    Attr("viewBox", "0 0 24 24"),
-                    Attr("fill", "none"),
-                    Attr("stroke", "currentColor"),
-                    Attr("stroke-width", "2"),
-                    Attr("stroke-linecap", "round"),
-                    Attr("stroke-linejoin", "round"),
-                    SvgEl("path", Attr("d", "M20 6 9 17l-5-5")))),
+                DropdownMenuStyles.Indicator(new Icon { Of = Lucide.Check }),
                 content is null ? Spread() : content,
             }),
             Attributes = [Attr("data-slot", "dropdown-menu-checkbox-item"), Class(DropdownMenuStyles.Item + " ps-8 pe-2"), .. Attributes],

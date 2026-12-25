@@ -105,6 +105,9 @@ internal sealed class Registry
         }
     }
 
+    /// <summary>The version of a package this Kit is made for: its own for the ones released with it, otherwise NwUi's range.</summary>
+    public string PackageVersion(string id) => id is "NwUi.Icons" or "NwUi.Tailwind" ? Version : NwUiRange;
+
     public static string WithNamespace(string source, string ns) =>
         Regex.Replace(source, @"(?<![\w.])NwUi\.Kit(?!\w)", ns);
 
@@ -137,7 +140,7 @@ internal sealed class Registry
                 description = m.Description,
                 version = Version,
                 @namespace = SourceNamespace,
-                dependencies = new { nuget = m.Dependencies.Nuget.ToDictionary(p => p, _ => NwUiRange) },
+                dependencies = new { nuget = m.Dependencies.Nuget.ToDictionary(p => p, PackageVersion) },
                 registryDependencies = m.RegistryDependencies,
                 files = item.Files,
             }, Json));

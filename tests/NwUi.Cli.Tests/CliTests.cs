@@ -100,6 +100,15 @@ public sealed class CliTests : IDisposable
     }
 
     [Fact]
+    public void The_icons_come_in_the_kits_version_not_the_apps_nwui_version()
+    {
+        Run("init");
+        Run("add", "select");
+
+        Assert.Contains($"<PackageReference Include=\"NwUi.Icons\" Version=\"{Registry.Instance.Version}\" />", Read("App.csproj"));
+    }
+
+    [Fact]
     public void Add_keeps_changed_files_until_told_to_overwrite()
     {
         Run("init");

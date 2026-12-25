@@ -14,6 +14,9 @@
     <PackageReference Include="NwUi.Primitives" Version="$(NwUiVersion)" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\NwUi.Icons\NwUi.Icons.csproj" />
+  </ItemGroup>
+  <ItemGroup>
     <None Include="styles\**;Components\**\component.json" />
   </ItemGroup>
 </Project>

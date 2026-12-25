@@ -3,7 +3,7 @@
   Does what the README tells users to do, with packages packed from this checkout: creates an app from the
   NetWasm.UI template, installs the CLI, runs init and add, builds, publishes and (-Browser) tries the dialog.
 .PARAMETER Feed
-  A folder with NwUi.Cli and NwUi.Tailwind packages. Packed from this checkout when omitted.
+  A folder with NwUi.Cli, NwUi.Icons and NwUi.Tailwind packages. Packed from this checkout when omitted.
 .PARAMETER Browser
   Also runs tests/NwUi.Kit.E2E/InstalledAppTests. Needs a built E2E project and its Playwright browser.
 #>
@@ -37,7 +37,7 @@ try {
     if (-not $Version) { $Version = Get-Property 'Version' }
     if (-not $Feed) {
         $Feed = Join-Path $work 'feed'
-        foreach ($project in 'NwUi.Cli', 'NwUi.Tailwind') {
+        foreach ($project in 'NwUi.Cli', 'NwUi.Icons', 'NwUi.Tailwind') {
             Invoke-Dotnet pack (Join-Path $repo "src/$project") -c Release -o $Feed "-p:Version=$Version" -nologo -v quiet
         }
     }

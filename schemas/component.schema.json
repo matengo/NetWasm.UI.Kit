@@ -23,7 +23,7 @@
       "additionalProperties": false,
       "required": ["nuget"],
       "properties": {
-        "nuget": { "type": "array", "uniqueItems": true, "items": { "enum": ["NwUi", "NwUi.Primitives"] } }
+        "nuget": { "type": "array", "uniqueItems": true, "items": { "enum": ["NwUi", "NwUi.Icons", "NwUi.Primitives"] } }
       }
     },
     "registryDependencies": {

@@ -44,6 +44,7 @@ public class ComponentManifestTests
         var nuget = root.GetProperty("dependencies").GetProperty("nuget").EnumerateArray().Select(n => n.GetString()).ToList();
         Assert.Contains("NwUi", nuget);
         Assert.Equal(source.Contains("NetWasm.UI.Primitives", StringComparison.Ordinal), nuget.Contains("NwUi.Primitives"));
+        Assert.Equal(source.Contains("NwUi.Icons", StringComparison.Ordinal), nuget.Contains("NwUi.Icons"));
 
         var code = Regex.Replace(source, @"@\*.*?\*@|//[^\n]*", "", RegexOptions.Singleline);
 

@@ -83,7 +83,9 @@ internal sealed class Commands(Registry registry, TextWriter output)
 
         foreach (var package in items.SelectMany(i => i.Manifest.Dependencies.Nuget).Distinct().Where(p => p != "NwUi"))
         {
-            var version = project.NwUiVersion ?? Regex.Match(registry.NwUiRange, @"\d+(\.\d+)+[\w.-]*").Value;
+            // NwUi's packages share the app's NwUi version. The Kit's own follow the Kit.
+            var range = registry.PackageVersion(package);
+            var version = range == registry.NwUiRange && project.NwUiVersion is { } used ? used : Regex.Match(range, @"\d+(\.\d+)+[\w.-]*").Value;
             if (project.AddPackage(package, version))
             {
                 output.WriteLine($"  added    {package} {version} to {Path.GetFileName(project.FilePath)}");

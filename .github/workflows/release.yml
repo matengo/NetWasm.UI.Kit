@@ -1,6 +1,6 @@
 name: Release
 
-# Push a tag such as v0.1.0-preview.1 to publish NwUi.Cli and NwUi.Tailwind to nuget.org and create
+# Push a tag such as v0.1.0-preview.1 to publish NwUi.Cli, NwUi.Icons and NwUi.Tailwind to nuget.org and create
 # a GitHub release from CHANGELOG.md. See "Releasing" in CONTRIBUTING.md.
 on:
   push:
@@ -47,6 +47,7 @@ jobs:
       - name: Pack
         run: |
           dotnet pack src/NwUi.Tailwind -c Release -p:CI=true -p:Version=$VERSION -o "$RUNNER_TEMP/feed"
+          dotnet pack src/NwUi.Icons -c Release -p:CI=true -p:Version=$VERSION -o "$RUNNER_TEMP/feed"
           dotnet pack src/NwUi.Cli -c Release -p:CI=true -p:Version=$VERSION -o "$RUNNER_TEMP/feed"
 
       - name: Install Chromium
