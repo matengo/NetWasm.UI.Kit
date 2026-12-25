@@ -13,7 +13,7 @@ public sealed class AccessibilityTests(ShowcaseFixture app) : PageTest(app)
 {
     private static readonly string[] Pages =
     [
-        "/", "/accordion", "/alert", "/alertdialog", "/badge", "/button", "/card", "/checkbox", "/collapsible",
+        "/", "/docs", "/docs/agents", "/components", "/examples", "/accordion", "/alert", "/alertdialog", "/badge", "/button", "/card", "/chart", "/charts", "/checkbox", "/collapsible",
         "/combobox", "/command", "/dialog", "/direction", "/dropdownmenu", "/dropzone", "/form", "/input", "/label", "/popover", "/radiogroup", "/select", "/separator",
         "/sheet", "/skeleton", "/switch", "/tabs", "/textarea", "/toast", "/tooltip",
         "/themes", "/icons", "/examples/login", "/examples/dashboard", "/examples/settings", "/examples/tasks",
@@ -68,13 +68,13 @@ public sealed class AccessibilityTests(ShowcaseFixture app) : PageTest(app)
 
     [Theory]
     [InlineData("/alertdialog", "[data-slot=alert-dialog-trigger]", "[role=alertdialog]")]
-    [InlineData("/combobox", "[data-slot=combobox-input]", "[role=listbox]")]
+    [InlineData("/combobox", "[data-slot=combobox-input]", "main [role=listbox]")]
     [InlineData("/combobox", "[data-slot=multi-combobox-input]", "[data-slot=multi-combobox-content]")]
     [InlineData("/command", "[data-testid=open-palette]", "dialog[open]")]
     [InlineData("/dialog", "[data-slot=dialog-trigger]", "dialog[open]")]
     [InlineData("/dropdownmenu", "[data-slot=dropdown-menu-trigger]", "[role=menu]")]
     [InlineData("/popover", "[data-slot=popover-trigger]", "[data-slot=popover-content]")]
-    [InlineData("/select", "[data-slot=select-trigger]", "[role=listbox]")]
+    [InlineData("/select", "main [data-slot=select-trigger]", "main [role=listbox]")]
     [InlineData("/sheet", "[data-slot=sheet-trigger]", "dialog[open]")]
     [InlineData("/toast", "main button:has-text('Message')", "[data-slot=toast]")]
     [InlineData("/tooltip", "[data-slot=tooltip-trigger]", "[role=tooltip]")]

@@ -3,6 +3,7 @@
   "name": "tabs",
   "title": "Tabs",
   "description": "Styled tabs on the NetWasm.UI.Primitives Tabs.",
+  "keywords": ["navigation", "tab"],
   "files": [
     "Tabs.cs"
   ],

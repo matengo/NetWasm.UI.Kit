@@ -1,18 +1,39 @@
+@using System
 @using NwUi.Kit.Showcase.Shared
-<DocPage Name="toast" Title="Toast" Description="Short messages in a corner of the screen, shown from anywhere in the app.">
+<DocPage Name="toast" Title="Toast" Description="Short messages in a corner of the screen, stacked in the manner of Sonner and shown from anywhere in the app.">
     <section class="flex flex-col gap-3">
         <h2 class="text-lg font-semibold">Set up</h2>
-        <p class="text-sm text-muted-foreground">Put one Toaster in the app's root, after everything else. This site has one in the bottom corner.</p>
+        <p class="text-sm text-muted-foreground">Put one Toaster in the app's root, after everything else. This site has one in the bottom corner. Point at the toasts to spread them out; on a touch screen, swipe one to close it.</p>
         <CodeBlock Label="Set up source" Source="@("<Toaster />")" />
     </section>
     <Example Title="Show a toast">
         <Button Variant="outline" @onclick="@(() => Toasts.Default.Show("Draft saved", "You can go on where you left off."))">Message</Button>
         <Button Variant="outline" @onclick="@(() => Toasts.Default.Success("Changes published"))">Success</Button>
+        <Button Variant="outline" @onclick="@(() => Toasts.Default.Info("A new version is out", "Reload the page to get it."))">Info</Button>
+        <Button Variant="outline" @onclick="@(() => Toasts.Default.Warning("Almost out of space"))">Warning</Button>
         <Button Variant="outline" @onclick="@(() => Toasts.Default.Error("Could not save", "Check your connection and try again."))">Error</Button>
     </Example>
     <Example Title="With a button">
         <Button Variant="outline" @onclick="Archive">Archive</Button>
         <p class="text-sm text-muted-foreground" data-testid="toast-state">@(archived.Value ? "Archived" : "In the inbox")</p>
+    </Example>
+    <Example Title="Follow a task">
+        <Button Variant="outline" @onclick="@(() => Toasts.Default.Track(Upload(), "Uploading the photo", "Photo uploaded"))">Upload</Button>
+        <Button Variant="outline" @onclick="@(() => Toasts.Default.Track(Fail(), "Uploading the photo", "Photo uploaded", "The photo is too big"))">Upload a big one</Button>
+    </Example>
+    <Example Title="Position">
+        <Select @bind-Value="SiteTheme.ToastPosition">
+            <SelectTrigger aria-label="Position" class="w-44"><SelectValue /></SelectTrigger>
+            <SelectContent>
+                <SelectItem Value="top-start" TextValue="Top start" />
+                <SelectItem Value="top-center" TextValue="Top center" />
+                <SelectItem Value="top-end" TextValue="Top end" />
+                <SelectItem Value="bottom-start" TextValue="Bottom start" />
+                <SelectItem Value="bottom-center" TextValue="Bottom center" />
+                <SelectItem Value="bottom-end" TextValue="Bottom end" />
+            </SelectContent>
+        </Select>
+        <Button Variant="outline" @onclick="@(() => Toasts.Default.Show("Here it is"))">Try it</Button>
     </Example>
 </DocPage>
 
@@ -23,5 +44,13 @@
     {
         archived.Value = true;
         Toasts.Default.Show("Conversation archived", action: "Undo", onAction: () => archived.Value = false);
+    }
+
+    private static Task Upload() => Task.Delay(2000);
+
+    private static async Task Fail()
+    {
+        await Task.Delay(2000);
+        throw new InvalidOperationException();
     }
 }

@@ -1,0 +1,36 @@
+@using System
+<Card>
+    <CardHeader>
+        <CardTitle><h2>Reviewers</h2></CardTitle>
+        <CardDescription>Everyone here has to approve.</CardDescription>
+    </CardHeader>
+    <CardContent>
+        <MultiCombobox Query="@query" @bind-Values="chosen">
+            <MultiComboboxLabel>People</MultiComboboxLabel>
+            <MultiComboboxChips>
+                @foreach (var name in chosen.Value) {
+                    <MultiComboboxChip @key="name" Value="@name">@name <MultiComboboxChipRemove aria-label="@("Remove " + name)" /></MultiComboboxChip>
+                }
+                <MultiComboboxInput placeholder="Add someone" />
+            </MultiComboboxChips>
+            <MultiComboboxContent>
+                @foreach (var name in found.Value) {
+                    <MultiComboboxItem @key="name" Value="@name">@name</MultiComboboxItem>
+                }
+                <MultiComboboxEmpty>No one by that name.</MultiComboboxEmpty>
+            </MultiComboboxContent>
+        </MultiCombobox>
+    </CardContent>
+</Card>
+
+@code {
+    private static readonly string[] People = ["Ada Lovelace", "Alan Turing", "Barbara Liskov", "Donald Knuth", "Edsger Dijkstra", "Grace Hopper", "Margaret Hamilton"];
+
+    private readonly Signal<string> query = new("");
+
+    private readonly Signal<IReadOnlyList<string>> chosen = new(["Grace Hopper", "Barbara Liskov"]);
+
+    private Computed<string[]> found = null!;
+
+    partial void OnInit() => found = new(() => Array.FindAll(People, name => ComboboxFilter.Matches(name, query.Value)));
+}

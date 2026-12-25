@@ -3,6 +3,7 @@
   "name": "dropzone",
   "title": "DropZone",
   "description": "An area to drop files on, with a button that opens the file picker.",
+  "keywords": ["upload", "file", "drag"],
   "files": [
     "DropZone.cs"
   ],

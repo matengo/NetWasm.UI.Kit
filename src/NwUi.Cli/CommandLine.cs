@@ -11,12 +11,23 @@ internal static class CommandLine
             --namespace <name>   The components' namespace (default: <app>.Components.UI)
             --dir <folder>       The components' folder (default: Components/UI)
             --overwrite          Replace styles/kit.css even if you changed it
+            --no-agents          Do not write about the Kit in AGENTS.md, for AI agents
+
+          search [words]       Find components, whole-page examples and themes, such as: search modal
+            --json               For programs
+
+          view <name>          Show a component's examples and parameters, a whole-page example or a theme
+            --source             And the component's source
+            --json               For programs
 
           add <component...>   Copy components, and what they need, into the app
             --all                Every component
             --overwrite          Replace the named components even if you changed them
 
           list [@registry]     Show the components, and which ones the app has
+
+          info                 Show how the Kit is set up in the app
+            --json               For programs
 
           diff [component...]  Show which files differ from this version of the Kit, or, with components
                                (or kit.css), what taking this version's files would change
@@ -25,7 +36,10 @@ internal static class CommandLine
                                Delete components that no other component uses
             --force              Even files you changed
 
-          apply <theme>        Use a theme, such as slate-violet-r8. Put one together at
+          themes               Show the ready-made themes
+
+          apply <theme>        Use a theme: a ready-made one such as ocean, a file such as my-theme.json,
+                               or choices such as slate-violet-r8. Put one together at
                                https://matengo.github.io/NetWasm.UI.Kit/themes
             --overwrite          Replace styles/theme.css even if you changed it
 
@@ -40,6 +54,8 @@ internal static class CommandLine
           registry list
           registry build <folder> <output>
                                Make a registry of your own components
+
+          mcp                  Serve the commands to an AI agent (Model Context Protocol)
 
         The commands work on the project in this folder. Use --project <path> for another.
         --version shows the version.
@@ -75,12 +91,43 @@ internal static class CommandLine
 
             case "init":
             {
-                var (values, flags, _) = Parse(args, ["--project", "--namespace", "--dir"], ["--overwrite"], takesNames: false);
+                var (values, flags, _) = Parse(args, ["--project", "--namespace", "--dir"], ["--overwrite", "--no-agents"], takesNames: false);
                 return commands.Init(
                     values.GetValueOrDefault("--project"),
                     values.GetValueOrDefault("--namespace"),
                     values.GetValueOrDefault("--dir"),
-                    flags.Contains("--overwrite"));
+                    flags.Contains("--overwrite"),
+                    agents: !flags.Contains("--no-agents"));
+            }
+
+            case "search":
+            {
+                var (_, flags, words) = Parse(args, ["--project"], ["--json"], takesNames: true);
+                return commands.Search(words, flags.Contains("--json"));
+            }
+
+            case "view":
+            {
+                var (values, flags, names) = Parse(args, ["--project"], ["--json", "--source"], takesNames: true);
+                return names is [var name]
+                    ? commands.View(values.GetValueOrDefault("--project"), name, flags.Contains("--json"), flags.Contains("--source"))
+                    : throw new CliException("Usage: dotnet nwui view <name>, such as dialog");
+            }
+
+            case "info":
+            {
+                var (values, flags, _) = Parse(args, ["--project"], ["--json"], takesNames: false);
+                return commands.Info(values.GetValueOrDefault("--project"), flags.Contains("--json"));
+            }
+
+            case "mcp":
+            {
+                Parse(args, [], [], takesNames: false);
+
+                // The protocol is UTF-8 whatever the console is.
+                using var questions = new StreamReader(Console.OpenStandardInput());
+                using var answers = new StreamWriter(Console.OpenStandardOutput());
+                return new McpServer(host).Run(questions, answers);
             }
 
             case "add":
@@ -109,12 +156,16 @@ internal static class CommandLine
                 return commands.Remove(values.GetValueOrDefault("--project"), names, flags.Contains("--force"));
             }
 
+            case "themes":
+                Parse(args, [], [], takesNames: false);
+                return commands.Themes();
+
             case "apply":
             {
                 var (values, flags, names) = Parse(args, ["--project"], ["--overwrite"], takesNames: true);
                 return names is [var theme]
                     ? commands.Apply(values.GetValueOrDefault("--project"), theme, flags.Contains("--overwrite"))
-                    : throw new CliException("Usage: dotnet nwui apply <theme>, such as slate-violet-r8");
+                    : throw new CliException("Usage: dotnet nwui apply <theme>, such as ocean or slate-violet-r8");
             }
 
             case "new":

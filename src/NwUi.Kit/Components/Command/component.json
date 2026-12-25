@@ -3,6 +3,7 @@
   "name": "command",
   "title": "Command",
   "description": "A searchable list of commands, on the page or as a command palette in a dialog.",
+  "keywords": ["palette", "search", "shortcut", "cmdk"],
   "files": [
     "Command.cs"
   ],

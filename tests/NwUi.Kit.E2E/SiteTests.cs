@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using Microsoft.Playwright;
 using static Microsoft.Playwright.Assertions;
@@ -69,9 +70,9 @@ public sealed class SiteTests(ShowcaseFixture app) : PageTest(app)
     }
 
     [Fact]
-    public async Task Home_page_links_to_the_themes_page()
+    public async Task Docs_page_links_to_the_themes_page()
     {
-        await OpenAsync("/");
+        await OpenAsync("/docs");
         await Page.GetByRole(AriaRole.Link, new() { Name = "the themes page" }).ClickAsync();
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Themes", Level = 1 })).ToBeVisibleAsync();
     }
@@ -109,6 +110,129 @@ public sealed class SiteTests(ShowcaseFixture app) : PageTest(app)
         await Expect(command).ToHaveTextAsync("dotnet nwui apply neutral");
         await Expect(primary).ToHaveCSSAsync("background-color", before);
         await Expect(Page.GetByLabel("Radius")).ToHaveValueAsync("10");
+    }
+
+    [Theory]
+    [InlineData("Docs", "/docs", "Getting started")]
+    [InlineData("Components", "/components", "Components")]
+    [InlineData("Examples", "/examples", "Examples")]
+    [InlineData("Themes", "/themes", "Themes")]
+    [InlineData("Charts", "/charts", "Charts")]
+    public async Task Top_menu_leads_to_the_page_and_marks_it(string link, string path, string heading)
+    {
+        await OpenAsync("/");
+        var menu = Page.GetByRole(AriaRole.Navigation, new() { Name = "Main" }).GetByRole(AriaRole.Link, new() { Name = link });
+        await menu.ClickAsync();
+
+        await Expect(Page).ToHaveURLAsync(new Regex(path + "$"));
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = heading, Level = 1 })).ToBeVisibleAsync();
+        await Expect(menu).ToHaveAttributeAsync("aria-current", "page");
+    }
+
+    [Theory]
+    [InlineData("/")]
+    [InlineData("/docs/agents")]
+    [InlineData("/components")]
+    [InlineData("/examples")]
+    [InlineData("/themes")]
+    [InlineData("/charts")]
+    public async Task Pages_fit_a_phone(string path)
+    {
+        await Page.SetViewportSizeAsync(375, 740);
+        await OpenAsync(path);
+        var overflow = await Page.EvaluateAsync<int>("document.documentElement.scrollWidth - document.documentElement.clientWidth");
+        Assert.True(overflow <= 0, $"The page is {overflow}px wider than the screen");
+    }
+
+    [Fact]
+    public async Task Theme_list_changes_the_site_on_any_page_and_is_remembered()
+    {
+        await OpenAsync("/button");
+        var picker = Page.GetByTestId("theme-picker");
+        var button = Page.Locator("main [data-slot=button]").First;
+        await picker.ClickAsync();
+        await Page.GetByRole(AriaRole.Option, new() { Name = "Newsprint" }).ClickAsync();
+        await Expect(picker).ToContainTextAsync("Newsprint");
+        await Expect(button).ToHaveCSSAsync("font-family", new Regex("Georgia"));
+
+        await OpenAsync("/themes");
+        await Expect(picker).ToContainTextAsync("Newsprint");
+        await Expect(Page.GetByLabel("Apply the theme")).ToHaveTextAsync("dotnet nwui apply newsprint");
+
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Use Default" }).ClickAsync();
+        await Expect(picker).ToContainTextAsync("Default");
+        await Expect(Page.GetByLabel("Apply the theme")).ToHaveTextAsync("dotnet nwui apply neutral");
+    }
+
+    [Fact]
+    public async Task Own_theme_is_shared_as_a_file_in_a_pull_request()
+    {
+        await OpenAsync("/themes");
+        var name = Page.GetByLabel("Theme name");
+        var link = Page.GetByRole(AriaRole.Link, new() { Name = "Share it as a pull request" });
+        await Expect(name).ToBeHiddenAsync();
+        await Page.GetByRole(AriaRole.Group, new() { Name = "Accent colour" }).GetByRole(AriaRole.Button, new() { Name = "violet" }).ClickAsync();
+        await Expect(Page.GetByTestId("theme-picker")).ToContainTextAsync("Your own");
+
+        await name.FillAsync("Ocean");
+        await Page.GetByLabel("Your GitHub user name").FillAsync("ada");
+        await Page.GetByLabel("One sentence about it").FillAsync("Grapes \"& cream\", 100% round.");
+        await Expect(Page.GetByText("There is already something called ocean.")).ToBeVisibleAsync();
+        await Expect(link).ToBeHiddenAsync();
+
+        await name.FillAsync("My Grape!");
+        await Expect(link).ToBeVisibleAsync();
+        var address = (await link.GetAttributeAsync("href"))!;
+        Assert.StartsWith("https://github.com/matengo/NetWasm.UI.Kit/new/main/themes?filename=my-grape.json&value=", address);
+        var file = JsonDocument.Parse(Uri.UnescapeDataString(address[(address.IndexOf("&value=") + 7)..])).RootElement;
+        Assert.Equal("my-grape", file.GetProperty("name").GetString());
+        Assert.Equal("My Grape!", file.GetProperty("title").GetString());
+        Assert.Equal("ada", file.GetProperty("author").GetString());
+        Assert.Equal("Grapes & cream, 100% round.", file.GetProperty("description").GetString());
+        Assert.Equal("violet", file.GetProperty("theme").GetString());
+    }
+
+    [Fact]
+    public async Task Front_page_cards_are_live()
+    {
+        await OpenAsync("/");
+        var price = Page.GetByTestId("plan-price");
+        await Expect(price).ToContainTextAsync("120");
+        await Page.GetByRole(AriaRole.Radio, new() { Name = "Starter" }).CheckAsync();
+        await Expect(price).ToContainTextAsync("64");
+
+        await Page.GetByPlaceholder("Write a message").FillAsync("Done.");
+        await Page.Keyboard.PressAsync("Enter");
+        await Expect(Page.GetByText("Done.", new() { Exact = true })).ToBeVisibleAsync();
+
+        var add = Page.GetByRole(AriaRole.Button, new() { Name = "Add the card" });
+        await add.ClickAsync();
+        await Expect(Page.GetByLabel("Name on the card")).ToHaveAttributeAsync("aria-invalid", "true");
+        await Page.GetByLabel("Name on the card").FillAsync("Ada Lovelace");
+        await Page.GetByLabel("Card number").FillAsync("1234 5678 9012 3456");
+        await add.ClickAsync();
+        await Expect(Page.Locator("[data-slot=toast]")).ToContainTextAsync("Card added");
+    }
+
+    [Fact]
+    public async Task Components_page_finds_components()
+    {
+        await OpenAsync("/components");
+        await Page.GetByRole(AriaRole.Searchbox).FillAsync("sonner");
+        await Expect(Page.Locator("main").GetByRole(AriaRole.Link)).ToHaveCountAsync(1);
+        await Page.Locator("main").GetByRole(AriaRole.Link, new() { Name = "Toast" }).ClickAsync();
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Toast", Level = 1 })).ToBeVisibleAsync();
+    }
+
+    [Theory]
+    [InlineData("/llms.txt", "/dialog.md)")]
+    [InlineData("/llms-full.txt", "dotnet nwui add dialog")]
+    [InlineData("/dialog.md", "# Dialog")]
+    public async Task Site_is_published_as_text_for_agents(string path, string content)
+    {
+        var response = await Page.APIRequest.GetAsync(path);
+        Assert.True(response.Ok);
+        Assert.Contains(content, await response.TextAsync());
     }
 
     [Fact]
@@ -173,12 +297,12 @@ public sealed class SiteTests(ShowcaseFixture app) : PageTest(app)
         var example = Page.GetByTestId("example");
         await example.GetByRole(AriaRole.Combobox, new() { Name = "Period" }).ClickAsync();
         await Page.GetByRole(AriaRole.Option, new() { Name = "This month" }).ClickAsync();
-        await Expect(example.GetByText("Orders per week")).ToBeVisibleAsync();
-        await Expect(example.GetByText("Week 4")).ToBeVisibleAsync();
+        await Expect(example.Locator("[data-slot=card-title]", new() { HasText = "Orders per week" })).ToBeVisibleAsync();
+        await Expect(example.Locator("svg text", new() { HasText = "Week 4" })).ToBeVisibleAsync();
 
         await example.GetByRole(AriaRole.Button, new() { Name = "Actions for Grace Hopper" }).ClickAsync();
         await Page.GetByRole(AriaRole.Menuitem, new() { Name = "Cancel the order" }).ClickAsync();
-        await Expect(example.GetByRole(AriaRole.Row)).ToHaveCountAsync(4);
+        await Expect(example.GetByRole(AriaRole.Region, new() { Name = "Latest orders" }).GetByRole(AriaRole.Row)).ToHaveCountAsync(4);
     }
 
     [Fact]

@@ -1,0 +1,97 @@
+@namespace NwUi.Kit.Showcase.Shared
+@using System
+@using System.Text
+@* Opens GitHub's editor with the theme's file filled in, where proposing it makes a pull request. *@
+<div class="flex flex-col gap-4">
+    <p class="@(ReadyMade ? "text-sm" : "hidden")">This theme is already in the list. Change something in the composer to make one of your own.</p>
+    <div class="@(ReadyMade ? "hidden" : "flex flex-col gap-4 rounded-lg border p-6")">
+        <div class="grid gap-4 sm:grid-cols-2">
+            <div class="grid gap-2">
+                <Label for="share-title">Theme name</Label>
+                <Input id="share-title" maxlength="30" placeholder="Northern Lights" @bind-Value="title" />
+            </div>
+            <div class="grid gap-2">
+                <Label for="share-author">Your GitHub user name</Label>
+                <Input id="share-author" maxlength="39" autocomplete="username" autocapitalize="off" @bind-Value="author" />
+            </div>
+        </div>
+        <div class="grid gap-2">
+            <Label for="share-description">One sentence about it</Label>
+            <Input id="share-description" maxlength="100" placeholder="Green and violet on a dark sky." @bind-Value="description" />
+        </div>
+        <p role="status" class="text-sm text-muted-foreground">@(Problem.Length > 0 ? Problem : "GitHub opens with themes/" + Slug + ".json filled in. Press Propose changes there.")</p>
+        <a href="@Address" target="_blank" class="@(Problem.Length > 0 ? "hidden" : LinkClasses)">Share it as a pull request</a>
+    </div>
+</div>
+
+@code {
+    private const string LinkClasses = "inline-flex h-9 items-center self-start rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-xs outline-none hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50";
+
+    private readonly Signal<string> title = new("");
+
+    private readonly Signal<string> author = new("");
+
+    private readonly Signal<string> description = new("");
+
+    private static bool ReadyMade => SiteTheme.Picked.Value != SiteTheme.Own;
+
+    private string Problem
+    {
+        get
+        {
+            if (Slug.Length == 0 || Plain(author.Value).Length == 0 || Plain(description.Value).Length == 0)
+            {
+                return "Fill in all three to share it. The name needs a letter from a to z.";
+            }
+
+            return SiteTheme.IsTaken(Slug) ? "There is already something called " + Slug + ". Choose another name." : "";
+        }
+    }
+
+    private string Address => "https://github.com/matengo/NetWasm.UI.Kit/new/main/themes?filename=" + Slug + ".json&value=" + Uri.EscapeDataString(
+        "{\n  \"$schema\": \"../schemas/theme.schema.json\",\n  \"name\": \"" + Slug
+        + "\",\n  \"title\": \"" + Plain(title.Value)
+        + "\",\n  \"author\": \"" + Plain(author.Value)
+        + "\",\n  \"description\": \"" + Plain(description.Value)
+        + "\",\n  \"theme\": \"" + SiteTheme.Current.Value.Code + "\"\n}\n");
+
+    /// <summary>The name as the file's: lower case letters and digits, with dashes between the words.</summary>
+    private string Slug
+    {
+        get
+        {
+            var slug = new StringBuilder();
+            var gap = false;
+            foreach (var c in title.Value)
+            {
+                var lower = c is >= 'A' and <= 'Z' ? (char)(c + 32) : c;
+                if (lower is >= 'a' and <= 'z' || (lower is >= '0' and <= '9' && slug.Length > 0))
+                {
+                    slug.Append(gap ? "-" : "").Append(lower);
+                    gap = false;
+                }
+                else
+                {
+                    gap = slug.Length > 0;
+                }
+            }
+
+            return slug.ToString();
+        }
+    }
+
+    /// <summary>Text that can stand in JSON as it is.</summary>
+    private static string Plain(string text)
+    {
+        var plain = new StringBuilder();
+        foreach (var c in text)
+        {
+            if (c >= ' ' && c != '"' && c != '\\')
+            {
+                plain.Append(c);
+            }
+        }
+
+        return plain.ToString().Trim();
+    }
+}

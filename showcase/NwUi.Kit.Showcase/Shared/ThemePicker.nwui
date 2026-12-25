@@ -1,0 +1,16 @@
+@namespace NwUi.Kit.Showcase.Shared
+@* The list of ready-made themes in the header. *@
+<Select Value="@SiteTheme.Picked" OnValueChange="@SiteTheme.Pick">
+    <SelectTrigger Size="sm" aria-label="Theme" data-testid="theme-picker" class="px-2 sm:px-3">
+        <span class="size-3 shrink-0 rounded-full bg-primary"></span>
+        <span class="hidden sm:inline"><SelectValue /></span>
+    </SelectTrigger>
+    <SelectContent Align="end" aria-label="Theme">
+        <SelectItem Value="@SiteTheme.Default" TextValue="Default"><span class="size-3 shrink-0 rounded-full" style="@("background:" + SiteTheme.Color(SiteTheme.Neutral, "--primary"))"></span>Default</SelectItem>
+        @foreach (var item in ShowcaseData.Themes) {
+            <SelectItem @key="item.Title" Value="@item.Theme.Code" TextValue="@item.Title"><span class="size-3 shrink-0 rounded-full" style="@("background:" + SiteTheme.Color(item.Theme, "--primary"))"></span>@item.Title</SelectItem>
+        }
+        <SelectSeparator />
+        <SelectItem Value="@SiteTheme.Own" TextValue="Your own" />
+    </SelectContent>
+</Select>

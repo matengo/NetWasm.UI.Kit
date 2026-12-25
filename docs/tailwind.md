@@ -6,7 +6,7 @@
 assembled.
 
 ```xml
-<PackageReference Include="NwUi.Tailwind" Version="0.1.0" PrivateAssets="all" />
+<PackageReference Include="NwUi.Tailwind" Version="0.2.0" PrivateAssets="all" />
 ```
 
 `dotnet nwui init` ([registry.md](registry.md)) adds it for you. To use a clone instead of the package,

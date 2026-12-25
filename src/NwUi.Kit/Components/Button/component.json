@@ -3,6 +3,7 @@
   "name": "button",
   "title": "Button",
   "description": "A button with variants (default, destructive, outline, secondary, ghost, link) and sizes (default, sm, lg, icon).",
+  "keywords": ["action", "link", "submit"],
   "files": [
     "Button.nwui",
     "ButtonStyles.cs"

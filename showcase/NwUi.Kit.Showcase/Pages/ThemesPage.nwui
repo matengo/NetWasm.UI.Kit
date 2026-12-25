@@ -1,8 +1,16 @@
 @using System
 @using NwUi.Themes
 @using NwUi.Kit.Showcase.Shared
-<DocPage Title="Themes" Description="Put a theme together. The whole site shows it, so look around, and then use it in your app.">
-    <section aria-label="Theme composer" class="flex flex-col gap-6 rounded-lg border p-6">
+<DocPage Title="Themes" Description="Pick a theme or put your own together. The whole site shows it, so look around, and then use it in your app.">
+    <section class="flex flex-col gap-3">
+        <h2 class="text-lg font-semibold">Ready-made</h2>
+        <p class="text-sm">Also in the list at the top of every page.</p>
+        <ThemeGallery />
+    </section>
+    <section aria-label="Theme composer" class="flex flex-col gap-3">
+        <h2 class="text-lg font-semibold">Your own</h2>
+        <p class="text-sm">Starts from the theme in use.</p>
+        <div class="flex flex-col gap-6 rounded-lg border p-6">
         <ThemeChoice Label="Base grey" Options="@Theme.Bases" Picked="@(Now.Base)" OnPick="@(x => Pick(grey: x))" Swatch="@BaseSwatch" />
         <ThemeChoice Label="Accent colour" Options="@Theme.Accents" Picked="@(Now.Accent)" OnPick="@(x => Pick(accent: x))" Swatch="@AccentSwatch" />
         <div class="grid gap-4 sm:grid-cols-2">
@@ -25,6 +33,7 @@
         </div>
         <ThemeChoice Label="Font" Options="@Theme.Fonts" Picked="@(Now.Font)" OnPick="@(x => Pick(font: x))" />
         <Button Variant="outline" class="self-start" data-testid="theme-reset" @onclick="@(() => SiteTheme.Use(new Theme()))">Reset</Button>
+        </div>
     </section>
     <section class="flex flex-col gap-3">
         <h2 class="text-lg font-semibold">Preview</h2>
@@ -84,6 +93,11 @@
         <CodeBlock Label="Apply the theme" Source="@("dotnet nwui apply " + Now.Code)" />
         <p class="text-sm">Or copy the variables yourself, to after the import of <code class="rounded bg-muted px-1 py-0.5">kit.css</code>.</p>
         <CodeBlock Label="Theme CSS" Source="@(Now.Css())" />
+    </section>
+    <section class="flex flex-col gap-3">
+        <h2 class="text-lg font-semibold">Share it</h2>
+        <p class="text-sm">Made something good? Add it to the ready-made ones. It is one small file in a pull request, and once that is merged your theme is in the list for everyone.</p>
+        <ShareTheme />
     </section>
 </DocPage>
 

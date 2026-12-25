@@ -32,6 +32,17 @@ components use Tailwind utilities that read them (`bg-primary`, `text-muted-fore
 Each `--x` is exposed to Tailwind as `--color-x` through `@theme inline`, which keeps the `var()`
 reference, so utilities follow the variable when it changes at runtime.
 
+## Ready-made themes
+
+```sh
+dotnet nwui themes          # lists them
+dotnet nwui apply ocean
+```
+
+The list at the top of the [site](https://matengo.github.io/NetWasm.UI.Kit/) shows them on every page. They are files in
+[`themes`](../themes), and yours is welcome: see [CONTRIBUTING.md](../CONTRIBUTING.md#adding-a-theme). `apply` also takes
+such a file of your own: `dotnet nwui apply brand.json`.
+
 ## Your own theme
 
 Put one together in the [theme composer](https://matengo.github.io/NetWasm.UI.Kit/themes): a base grey, an

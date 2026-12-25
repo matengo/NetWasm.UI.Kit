@@ -1,0 +1,16 @@
+@using System
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Examples" Description="Whole pages made of the components. Copy one as a start, and change it.">
+    <ul class="grid gap-6 md:grid-cols-2">
+        @foreach (var item in Items) {
+            <li @key="item.Path" class="grid">
+                <LinkCard Path="@item.Path" Title="@item.Title" Description="@item.Description"><div class="p-8 [zoom:0.5]">@render(item.View().Render())</div></LinkCard>
+            </li>
+        }
+    </ul>
+    <p class="text-sm">An agent, or you in a terminal, gets the same with <code class="rounded bg-muted px-1 py-0.5">dotnet nwui view dashboard</code>.</p>
+</DocPage>
+
+@code {
+    public (string Path, string Title, string Description, Func<Component> View)[] Items { get; set; } = [];
+}

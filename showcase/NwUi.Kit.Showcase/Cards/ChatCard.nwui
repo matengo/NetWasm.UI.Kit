@@ -1,0 +1,56 @@
+@using NwUi.Icons
+<Card>
+    <CardHeader>
+        <CardTitle><h2>Grace Hopper</h2></CardTitle>
+        <CardDescription>Usually answers at once.</CardDescription>
+    </CardHeader>
+    <CardContent class="flex flex-col gap-4">
+        <div role="log" aria-label="Messages" tabindex="0" class="flex max-h-72 flex-col gap-3 overflow-y-auto rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            @foreach (var message in messages.Value) {
+                <p @key="message.Id" class="@(message.Mine ? "max-w-[80%] self-end rounded-lg bg-primary px-3 py-2 text-sm wrap-anywhere text-primary-foreground" : "max-w-[80%] self-start rounded-lg bg-muted px-3 py-2 text-sm wrap-anywhere")">@message.Text</p>
+            }
+        </div>
+        <form class="flex gap-2" @onsubmit="@Send">
+            <Input aria-label="Message" placeholder="Write a message" autocomplete="off" @bind-Value="text" />
+            <Button type="submit" Size="icon" aria-label="Send the message" class="shrink-0"><Icon Of="@Lucide.Send" /></Button>
+        </form>
+    </CardContent>
+</Card>
+
+@code {
+    private static readonly string[] Answers = ["Good, I will have a look.", "Ship it!", "Easier to ask forgiveness than permission."];
+
+    private readonly Signal<(int Id, bool Mine, string Text)[]> messages = new(
+    [
+        (0, false, "Hi! Did you find the bug?"),
+        (1, true, "Yes. There was a moth in the relay."),
+        (2, false, "Tape it into the log book."),
+    ]);
+
+    private readonly Signal<string> text = new("");
+
+    private int answers;
+
+    private void Send()
+    {
+        var mine = text.Peek().Trim();
+        if (mine.Length > 0)
+        {
+            text.Value = "";
+            Add(true, mine);
+            _ = Answer();
+        }
+    }
+
+    private async Task Answer()
+    {
+        await Task.Delay(900);
+        Scheduler.Batch(() => Add(false, Answers[answers++ % Answers.Length]));
+    }
+
+    private void Add(bool mine, string message)
+    {
+        var now = messages.Peek();
+        messages.Value = [.. now, (now.Length, mine, message)];
+    }
+}

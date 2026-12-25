@@ -3,6 +3,7 @@
   "name": "popover",
   "title": "Popover",
   "description": "A non-modal panel anchored to its trigger: trigger, content, close.",
+  "keywords": ["popup", "floating"],
   "files": [
     "Popover.cs"
   ],

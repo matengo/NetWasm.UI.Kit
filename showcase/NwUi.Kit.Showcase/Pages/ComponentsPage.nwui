@@ -1,0 +1,26 @@
+@using System
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="Components" Description="@(Items.Length.ToString() + " components. Each page has live examples, their source and every parameter.")">
+    <section class="flex flex-col gap-6">
+        <Input type="search" aria-label="Find a component" placeholder="Find a component" class="max-w-sm" @bind-Value="query" />
+        <p class="sr-only" role="status">@(found.Value.Length) components</p>
+        <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            @foreach (var item in found.Value) {
+                <li @key="item.Path" class="grid"><LinkCard Path="@item.Path" Title="@item.Title" Description="@item.Description" /></li>
+            }
+        </ul>
+        <p class="@(found.Value.Length == 0 ? "text-sm text-muted-foreground" : "hidden")">No component matches.</p>
+    </section>
+</DocPage>
+
+@code {
+    private readonly Signal<string> query = new("");
+
+    private Computed<(string Path, string Title, string Description)[]> found = null!;
+
+    public (string Path, string Title, string Description)[] Items { get; set; } = [];
+
+    partial void OnInit() => found = new(() => Array.FindAll(
+        Items,
+        item => ComboboxFilter.Matches(item.Title, query.Value) || ComboboxFilter.Matches(item.Description, query.Value)));
+}

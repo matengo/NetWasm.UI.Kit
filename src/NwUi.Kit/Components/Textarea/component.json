@@ -3,6 +3,7 @@
   "name": "textarea",
   "title": "Textarea",
   "description": "A multi-line text input that grows with its content.",
+  "keywords": ["multiline", "text", "comment", "message"],
   "files": [
     "Textarea.cs"
   ],

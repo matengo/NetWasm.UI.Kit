@@ -1,0 +1,31 @@
+<Card>
+    <CardHeader>
+        <CardTitle><h2>Notifications</h2></CardTitle>
+        <CardDescription>What we may disturb you with.</CardDescription>
+    </CardHeader>
+    <CardContent class="flex flex-col gap-5">
+        <div class="flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+                <Label for="card-mentions">Mentions</Label>
+                <p id="card-mentions-text" class="text-sm text-muted-foreground">When someone writes your name.</p>
+            </div>
+            <Switch id="card-mentions" aria-describedby="card-mentions-text" DefaultChecked="@(true)" />
+        </div>
+        <Separator />
+        <div class="flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+                <Label for="card-weekly">Weekly summary</Label>
+                <p id="card-weekly-text" class="text-sm text-muted-foreground">An email every Monday.</p>
+            </div>
+            <Switch id="card-weekly" aria-describedby="card-weekly-text" />
+        </div>
+        <Separator />
+        <div class="flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+                <Label for="card-security">Security</Label>
+                <p id="card-security-text" class="text-sm text-muted-foreground">Sign-ins from new places.</p>
+            </div>
+            <Switch id="card-security" aria-describedby="card-security-text" DefaultChecked="@(true)" />
+        </div>
+    </CardContent>
+</Card>

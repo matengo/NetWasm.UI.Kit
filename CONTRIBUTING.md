@@ -59,6 +59,21 @@ Read [docs/components.md](docs/components.md) first. In short:
 - Add a page to the showcase and tests for anything with behaviour or variants. New pages must pass
   the axe scan; add the path to `AccessibilityTests.Pages`.
 
+## Adding a theme
+
+A theme is one file, `themes/<name>.json`. No code is needed:
+
+1. Put it together in the [theme composer](https://matengo.github.io/NetWasm.UI.Kit/themes) and press
+   "Share it as a pull request". GitHub then opens with the file filled in. Or copy one of the
+   [themes](themes) and change it.
+2. Give it a `name` (the file's name), a `title`, your GitHub name as `author` and a `description` of one line.
+3. If the choices are not enough, set single colours under `light` and `dark`, as [`candy`](themes/candy.json) and
+   others do. The values are `oklch(…)`.
+4. Open the pull request. The tests check the file, and that text has a contrast of at least 4.5:1 (WCAG AA) in light and
+   dark.
+
+Once it is merged the theme is in the list on the site, and in the next release `nwui apply <name>` has it.
+
 ## WebAssembly size
 
 Code that runs in the browser should avoid APIs that pull in the Unicode tables (about 100 KB):

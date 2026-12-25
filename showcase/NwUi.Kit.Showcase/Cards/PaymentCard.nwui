@@ -1,0 +1,67 @@
+<Card>
+    <CardHeader>
+        <CardTitle><h2>Payment method</h2></CardTitle>
+        <CardDescription>Add a card to your account.</CardDescription>
+    </CardHeader>
+    <CardContent>
+        <form novalidate class="flex flex-col gap-5" @onsubmit="@(() => form.Submit(Save))">
+            <FormItem For="@name">
+                <FormLabel>Name on the card</FormLabel>
+                <Input Field="@name" autocomplete="off" placeholder="Ada Lovelace" />
+                <FormMessage />
+            </FormItem>
+            <FormItem For="@number">
+                <FormLabel>Card number</FormLabel>
+                <Input Field="@number" inputmode="numeric" autocomplete="off" placeholder="1234 5678 9012 3456" />
+                <FormMessage />
+            </FormItem>
+            <div class="grid grid-cols-2 gap-4">
+                <Select DefaultValue="03">
+                    <SelectTrigger aria-label="Month" class="w-full"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                        @foreach (var month in Months) {
+                            <SelectItem @key="month.Value" Value="@month.Value" TextValue="@month.Name">@month.Name</SelectItem>
+                        }
+                    </SelectContent>
+                </Select>
+                <Select DefaultValue="2028">
+                    <SelectTrigger aria-label="Year" class="w-full"><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                        <SelectItem Value="2026" />
+                        <SelectItem Value="2027" />
+                        <SelectItem Value="2028" />
+                        <SelectItem Value="2029" />
+                        <SelectItem Value="2030" />
+                    </SelectContent>
+                </Select>
+            </div>
+            <Button type="submit">Add the card</Button>
+        </form>
+    </CardContent>
+</Card>
+
+@code {
+    private static readonly (string Value, string Name)[] Months =
+    [
+        ("01", "January"), ("02", "February"), ("03", "March"), ("04", "April"), ("05", "May"), ("06", "June"),
+        ("07", "July"), ("08", "August"), ("09", "September"), ("10", "October"), ("11", "November"), ("12", "December"),
+    ];
+
+    private readonly Form form = new();
+
+    private Field<string> name = null!;
+
+    private Field<string> number = null!;
+
+    partial void OnInit()
+    {
+        name = form.Field("", Validators.Required("Enter the name on the card."));
+        number = form.Field("", Validators.Required("Enter the card's number."));
+    }
+
+    private static Task Save()
+    {
+        Toasts.Default.Success("Card added", "This is only an example, so nothing was sent.");
+        return Task.CompletedTask;
+    }
+}

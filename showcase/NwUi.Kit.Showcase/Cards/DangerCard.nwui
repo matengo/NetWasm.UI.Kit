@@ -1,0 +1,21 @@
+<Card>
+    <CardHeader>
+        <CardTitle><h2>Delete the project</h2></CardTitle>
+        <CardDescription>With all its files, for everyone.</CardDescription>
+    </CardHeader>
+    <CardContent>
+        <AlertDialog>
+            <AlertDialogTrigger Variant="destructive">Delete the project</AlertDialogTrigger>
+            <AlertDialogContent>
+                <AlertDialogHeader>
+                    <AlertDialogTitle>Delete the project?</AlertDialogTitle>
+                    <AlertDialogDescription>This can not be undone. Well, here it can: it is only an example.</AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                    <AlertDialogCancel>Keep it</AlertDialogCancel>
+                    <AlertDialogAction @onclick="@(() => Toasts.Default.Show("Project deleted", "Not really."))">Delete</AlertDialogAction>
+                </AlertDialogFooter>
+            </AlertDialogContent>
+        </AlertDialog>
+    </CardContent>
+</Card>

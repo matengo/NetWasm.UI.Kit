@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/theme.schema.json",
+  "name": "midnight",
+  "title": "Midnight",
+  "author": "matengo",
+  "description": "Made for dark mode: ice blue on navy.",
+  "theme": "slate-h255c16-r10-geometric",
+  "dark": {
+    "--background": "oklch(0.165 0.045 265)",
+    "--card": "oklch(0.21 0.052 265)",
+    "--popover": "oklch(0.21 0.052 265)",
+    "--muted": "oklch(0.275 0.056 265)",
+    "--secondary": "oklch(0.275 0.056 265)",
+    "--accent": "oklch(0.3 0.065 265)",
+    "--muted-foreground": "oklch(0.735 0.045 260)"
+  }
+}

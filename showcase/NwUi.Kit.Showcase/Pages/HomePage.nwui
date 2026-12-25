@@ -1,66 +1,37 @@
+@using NwUi.Icons
+@using NwUi.Kit.Showcase.Cards
 @using NwUi.Kit.Showcase.Shared
-<DocPage Title="Getting started" Description="Styled, accessible components for NetWasm.UI, inspired by shadcn/ui. Add the ones you need to your app and make them yours.">
-    <section class="flex flex-col gap-3">
-        <h2 class="text-lg font-semibold">A taste</h2>
-        <Card class="w-full max-w-sm">
-            <CardHeader>
-                <CardTitle>Create project</CardTitle>
-                <CardDescription>Deploy your new project in one click.</CardDescription>
-            </CardHeader>
-            <CardContent class="flex flex-col gap-2">
-                <Label for="home-name">Name</Label>
-                <Input id="home-name" placeholder="Name of your project" />
-            </CardContent>
-            <CardFooter class="flex justify-between">
-                <Button Variant="outline">Cancel</Button>
-                <Button>Deploy</Button>
-            </CardFooter>
-        </Card>
+<div class="flex flex-col gap-10">
+    <section class="mx-auto flex max-w-3xl flex-col items-center gap-6 py-6 text-center md:py-12">
+        <h1 class="text-4xl font-semibold tracking-tight text-balance md:text-5xl">Components for NetWasm.UI that are yours to change</h1>
+        <p class="text-lg text-balance text-muted-foreground">Accessible, themed and written in C#. Add the ones you need, and their source is in your app: no package to wait for, no JavaScript to write.</p>
+        <div class="flex flex-wrap justify-center gap-3">
+            <Link href="/docs" class="inline-flex h-10 items-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow-xs outline-none hover:bg-primary/90 focus-visible:ring-[3px] focus-visible:ring-ring/50">Get started</Link>
+            <Link href="/components" class="inline-flex h-10 items-center rounded-md border bg-background px-6 text-sm font-medium shadow-xs outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50">See the components</Link>
+        </div>
+        <ThemeDots />
     </section>
-    <section class="flex flex-col gap-3 text-sm leading-relaxed">
-        <h2 class="text-lg font-semibold">1. Create an app</h2>
-        <p>You need the .NET SDK 10.0.303 or later. Skip this step if you already have a NetWasm.UI app.</p>
-        <CodeBlock Label="Create an app" Source="@CreateApp" />
-    </section>
-    <section class="flex flex-col gap-3 text-sm leading-relaxed">
-        <h2 class="text-lg font-semibold">2. Set up the Kit</h2>
-        <p>Run this in the app's folder. It adds Tailwind CSS as a build step, the design tokens in <code class="rounded bg-muted px-1 py-0.5">styles/kit.css</code>, and <code class="rounded bg-muted px-1 py-0.5">nwui.json</code>, which records what is installed.</p>
-        <CodeBlock Label="Set up the Kit" Source="@SetUp" />
-    </section>
-    <section class="flex flex-col gap-3 text-sm leading-relaxed">
-        <h2 class="text-lg font-semibold">3. Add components</h2>
-        <p>The source lands in <code class="rounded bg-muted px-1 py-0.5">Components/UI</code>, together with the components it builds on. <code class="rounded bg-muted px-1 py-0.5">dotnet nwui list</code> shows them all.</p>
-        <CodeBlock Label="Add components" Source="dotnet nwui add dialog button" />
-    </section>
-    <section class="flex flex-col gap-3 text-sm leading-relaxed">
-        <h2 class="text-lg font-semibold">4. Use them</h2>
-        <p>For example in <code class="rounded bg-muted px-1 py-0.5">Pages/Home.nwui</code>. Then start the dev server with <code class="rounded bg-muted px-1 py-0.5">dotnet nwui-dev</code>.</p>
-        <CodeBlock Label="Use the components" Source="@UseThem" />
-    </section>
-    <section class="flex flex-col gap-3 text-sm leading-relaxed">
-        <h2 class="text-lg font-semibold">The code is yours</h2>
-        <p>Each component is a few <code class="rounded bg-muted px-1 py-0.5">.nwui</code> or <code class="rounded bg-muted px-1 py-0.5">.cs</code> files with its Tailwind classes inside. Change classes, add variants, remove what you do not need. Running <code class="rounded bg-muted px-1 py-0.5">add</code> again never overwrites a file you have changed, unless you ask for it.</p>
-        <p>Colours, radius and dark mode come from the CSS variables in <code class="rounded bg-muted px-1 py-0.5">kit.css</code>, so a theme is a set of variables, not a set of classes. Make your own on <Link href="/themes" class="underline underline-offset-4">the themes page</Link> and add it with <code class="rounded bg-muted px-1 py-0.5">dotnet nwui apply</code>.</p>
-        <p>When a newer version of the Kit is out, <code class="rounded bg-muted px-1 py-0.5">dotnet nwui diff</code> shows what differs from your copy, and <code class="rounded bg-muted px-1 py-0.5">dotnet nwui remove</code> takes out what you no longer use.</p>
-        <p>There is no Node and no component JavaScript: behaviour is C# compiled to WebAssembly, and Tailwind runs at build time.</p>
-    </section>
-</DocPage>
-
-@code {
-    private const string CreateApp = "dotnet new install NwUi.Templates\ndotnet new netwasm-ui -o MyApp\ncd MyApp";
-
-    private const string SetUp = "dotnet tool install NwUi.Cli\ndotnet nwui init";
-
-    private const string UseThem = """
-        @using MyApp.Components.UI
-        <Dialog>
-            <DialogTrigger>Open</DialogTrigger>
-            <DialogContent>
-                <DialogHeader>
-                    <DialogTitle>Hello</DialogTitle>
-                    <DialogDescription>A dialog you own.</DialogDescription>
-                </DialogHeader>
-            </DialogContent>
-        </Dialog>
-        """;
-}
+    <div class="grid items-start gap-6 md:grid-cols-2 xl:grid-cols-4" data-testid="cards">
+        <div class="flex min-w-0 flex-col gap-6">
+            <RevenueCard />
+            <PaymentCard />
+            <TeamCard />
+        </div>
+        <div class="flex min-w-0 flex-col gap-6">
+            <GoalsCard />
+            <ChatCard />
+            <NotificationsCard />
+        </div>
+        <div class="flex min-w-0 flex-col gap-6">
+            <VisitorsCard />
+            <PlanCard />
+            <UploadCard />
+        </div>
+        <div class="flex min-w-0 flex-col gap-6">
+            <ActivityCard />
+            <ReviewersCard />
+            <TodayCard />
+            <DangerCard />
+        </div>
+    </div>
+</div>

@@ -2,7 +2,8 @@
   "$schema": "../../../../schemas/component.schema.json",
   "name": "toast",
   "title": "Toast",
-  "description": "Short messages in a corner of the screen, shown from anywhere in the app.",
+  "description": "Short messages in a corner of the screen, stacked in the manner of Sonner and shown from anywhere in the app.",
+  "keywords": ["sonner", "notification", "snackbar", "message", "alert", "undo", "loading"],
   "files": [
     "Toast.cs"
   ],

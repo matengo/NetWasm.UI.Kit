@@ -1,0 +1,10 @@
+@namespace NwUi.Kit.Showcase.Shared
+@* The ready-made themes as a row of dots, to try them on what is on the page. *@
+<div role="group" aria-label="Try a theme" class="flex flex-wrap items-center justify-center gap-1">
+    @foreach (var item in ShowcaseData.Themes) {
+        <button @key="item.Title" type="button" title="@item.Title" aria-label="@item.Title" aria-pressed="@(SiteTheme.Current.Value.Code == item.Theme.Code ? "true" : "false")" class="rounded-full border-2 border-transparent p-1 outline-none hover:border-border focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-pressed:border-foreground" @onclick="@(() => SiteTheme.Use(item.Theme))">
+            <span class="block size-5 rounded-full border" style="@("background:linear-gradient(135deg," + SiteTheme.Color(item.Theme, "--primary") + " 50%," + SiteTheme.Color(item.Theme, "--chart-3") + " 50%)")"></span>
+        </button>
+    }
+    <Link href="/themes" class="ms-2 text-sm underline underline-offset-4">All themes</Link>
+</div>

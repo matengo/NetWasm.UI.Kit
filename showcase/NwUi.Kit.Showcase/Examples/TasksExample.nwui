@@ -1,3 +1,4 @@
+@* A task list to add to, filter and tick off, where removing can be undone. *@
 @using System
 @using NwUi.Icons
 <div class="mx-auto flex max-w-xl flex-col gap-4">

@@ -84,6 +84,9 @@ try {
     foreach ($example in Get-ChildItem (Join-Path $repo 'showcase/NwUi.Kit.Showcase/Examples') -Filter *.nwui) {
         "@using SmokeApp.Components.UI`n" + (Get-Content $example -Raw) | Set-Content (Join-Path $app "Examples/$($example.Name)")
     }
+    # What the skill tells agents to write has to build.
+    $skill = Get-Content (Join-Path $repo 'skills/netwasm-ui-kit/SKILL.md') -Raw
+    [regex]::Match($skill, '(?s)```razor\r?\n(.*?)```').Groups[1].Value.Replace('MyApp', 'SmokeApp') | Set-Content (Join-Path $app 'Examples/Newsletter.nwui')
     Invoke-Dotnet publish -c Release -nologo -warnaserror
     $css = Get-ChildItem (Join-Path $app 'bin/Release') -Recurse -Filter app.css | Where-Object FullName -Match 'publish' | Select-Object -First 1
     if (-not $css -or (Get-Content $css -Raw) -notmatch '\.bg-primary') { throw 'The published app.css does not have the components'' classes.' }

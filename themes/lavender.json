@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/theme.schema.json",
+  "name": "lavender",
+  "title": "Lavender",
+  "author": "matengo",
+  "description": "Soft violet with generous corners.",
+  "theme": "zinc-h300c15-r16",
+  "light": {
+    "--muted": "oklch(0.968 0.012 300)",
+    "--secondary": "oklch(0.968 0.012 300)",
+    "--accent": "oklch(0.955 0.02 300)"
+  },
+  "dark": {
+    "--background": "oklch(0.17 0.02 300)",
+    "--card": "oklch(0.22 0.026 300)",
+    "--popover": "oklch(0.22 0.026 300)",
+    "--muted": "oklch(0.28 0.03 300)",
+    "--secondary": "oklch(0.28 0.03 300)",
+    "--accent": "oklch(0.3 0.04 300)"
+  }
+}

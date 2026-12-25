@@ -162,8 +162,8 @@ public sealed class OverlayTests(ShowcaseFixture app) : PageTest(app)
     public async Task Select_picks_with_the_keyboard_and_is_as_wide_as_its_trigger()
     {
         await OpenAsync("/select");
-        var trigger = Page.Locator("[data-slot=select-trigger]").First;
-        var list = Page.Locator("[role=listbox]").First;
+        var trigger = Page.Locator("main [data-slot=select-trigger]").First;
+        var list = Page.Locator("main [role=listbox]").First;
 
         await trigger.FocusAsync();
         await Page.Keyboard.PressAsync("ArrowDown");

@@ -1,15 +1,32 @@
 @namespace NwUi.Kit.Showcase.Shared
-@* One live example: a heading, a preview area and its source. Attributes go to the preview area. *@
-<section class="flex flex-col gap-3">
-    <h2 class="text-lg font-semibold">@(Title)</h2>
-    <div class="flex min-h-32 flex-wrap items-center justify-center gap-4 rounded-lg border p-8" @attributes="Attributes">@render(ChildContent)</div>
-    <CodeBlock Label="@(Title + " source")" Source="@(source)" />
+@* One live example: a heading, a preview area and its source. Attributes go to the preview area. Compact makes it a card with the source folded away, for galleries. *@
+<section class="@(Compact ? "flex min-w-0 flex-col gap-4 rounded-xl border bg-card p-6 text-card-foreground shadow-sm" : "flex flex-col gap-3")">
+    @if (Compact) {
+        <h3 class="text-sm font-semibold">@(Title)</h3>
+    }
+    else {
+        <h2 class="text-lg font-semibold">@(Title)</h2>
+    }
+    <div class="@(Compact ? "flex min-w-0 flex-1 flex-wrap items-center justify-center text-sm" : "flex min-h-32 flex-wrap items-center justify-center gap-4 rounded-lg border p-8")" @attributes="Attributes">@render(ChildContent)</div>
+    @if (Compact) {
+        <Collapsible @bind-Open="open">
+            <template slot="Trigger">@(open.Value ? "Hide the code" : "Show the code")<span class="sr-only">: @(Title)</span></template>
+            <CodeBlock Label="@(Title + " source")" Source="@(source)" />
+        </Collapsible>
+    }
+    else {
+        <CodeBlock Label="@(Title + " source")" Source="@(source)" />
+    }
 </section>
 
 @code {
+    private readonly Signal<bool> open = new(false);
+
     private string source = "";
 
     public string Title { get; set; } = "";
+
+    public bool Compact { get; set; }
 
     public Slot? ChildContent { get; set; }
 

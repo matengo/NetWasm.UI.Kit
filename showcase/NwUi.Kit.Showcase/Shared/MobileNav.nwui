@@ -1,7 +1,7 @@
 @namespace NwUi.Kit.Showcase.Shared
 @using NwUi.Icons
-@* The sidebar's links in a sheet, for screens too narrow for the sidebar. *@
-<div class="md:hidden">
+@* The sidebar's links in a sheet, for screens too narrow for the menu. *@
+<div class="lg:hidden">
     <Button Variant="ghost" Size="icon" aria-label="Menu" aria-haspopup="dialog" data-testid="mobile-nav" @onclick="@(() => open.Value = true)">
         <Icon Of="@Lucide.Menu" />
     </Button>

@@ -3,6 +3,7 @@
   "name": "tooltip",
   "title": "Tooltip",
   "description": "A short description of a button on hover and keyboard focus.",
+  "keywords": ["hint", "help", "hover"],
   "files": [
     "Tooltip.cs"
   ],

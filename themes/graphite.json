@@ -1,0 +1,8 @@
+{
+  "$schema": "../schemas/theme.schema.json",
+  "name": "graphite",
+  "title": "Graphite",
+  "author": "matengo",
+  "description": "Black on white, compact and without shadows, for dense tools.",
+  "theme": "zinc-r4-flat-compact"
+}

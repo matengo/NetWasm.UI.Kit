@@ -3,6 +3,7 @@
   "name": "label",
   "title": "Label",
   "description": "A form label.",
+  "keywords": ["caption"],
   "files": [
     "Label.nwui"
   ],

@@ -3,6 +3,7 @@
   "name": "switch",
   "title": "Switch",
   "description": "An on/off switch built on a native checkbox with role=\"switch\".",
+  "keywords": ["toggle", "setting"],
   "files": [
     "Switch.cs"
   ],

@@ -3,6 +3,7 @@
   "name": "dropdownmenu",
   "title": "DropdownMenu",
   "description": "A menu of actions behind a button: items, checkbox and radio items, labels, separators, shortcuts.",
+  "keywords": ["menu", "action", "context", "option"],
   "files": [
     "DropdownMenu.cs"
   ],

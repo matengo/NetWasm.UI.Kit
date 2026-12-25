@@ -3,6 +3,7 @@
   "name": "card",
   "title": "Card",
   "description": "A bordered surface with header, title, description, action, content and footer parts.",
+  "keywords": ["panel", "box", "tile"],
   "files": [
     "Card.nwui",
     "CardAction.nwui",

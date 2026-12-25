@@ -1,0 +1,13 @@
+<Card>
+    <CardHeader>
+        <CardTitle><h2>Activity</h2></CardTitle>
+        <CardDescription>Percent of today's goals.</CardDescription>
+    </CardHeader>
+    <CardContent>
+        <RadialChart Label="Percent of today's goals" Slices="@Goals" Max="@(100)" class="h-56" />
+    </CardContent>
+</Card>
+
+@code {
+    private static readonly ChartSlice[] Goals = [new("Move", 84), new("Exercise", 62), new("Stand", 45)];
+}

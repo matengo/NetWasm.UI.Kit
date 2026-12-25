@@ -1,0 +1,30 @@
+@namespace NwUi.Kit.Showcase.Shared
+@using NwUi.Themes
+@* The ready-made themes, each shown in itself. *@
+<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    @foreach (var item in All) {
+        <li @key="item.Title" class="flex flex-col gap-4 rounded-lg border bg-background p-4 font-sans text-foreground" style="@(SiteTheme.StyleOfPart(item.Theme))">
+            <div class="flex h-12 items-end gap-1.5" aria-hidden="true">
+                <span class="h-1/2 flex-1 rounded-sm bg-chart-1"></span>
+                <span class="h-4/5 flex-1 rounded-sm bg-chart-2"></span>
+                <span class="h-3/5 flex-1 rounded-sm bg-chart-3"></span>
+                <span class="h-full flex-1 rounded-sm bg-chart-4"></span>
+                <span class="h-2/3 flex-1 rounded-sm bg-chart-5"></span>
+            </div>
+            <div class="flex flex-1 flex-col gap-1">
+                <h3 class="font-medium">@item.Title</h3>
+                <p class="text-sm text-muted-foreground">@item.Description</p>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+                <a href="@("https://github.com/" + item.Author)" class="truncate text-xs text-muted-foreground hover:underline" aria-label="@(item.Title + " by " + item.Author)">@("by " + item.Author)</a>
+                <Button Size="sm" aria-label="@((IsPicked(item) ? "In use: " : "Use ") + item.Title)" @onclick="@(() => SiteTheme.Use(item.Theme))">@(IsPicked(item) ? "In use" : "Use")</Button>
+            </div>
+        </li>
+    }
+</ul>
+
+@code {
+    private static readonly ThemeInfo[] All = [new("Default", "matengo", "The Kit as it comes: greys, and black or white for what matters.", SiteTheme.Neutral), .. ShowcaseData.Themes];
+
+    private static bool IsPicked(ThemeInfo info) => SiteTheme.Current.Value.Code == info.Theme.Code;
+}

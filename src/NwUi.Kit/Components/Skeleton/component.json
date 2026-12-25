@@ -3,6 +3,7 @@
   "name": "skeleton",
   "title": "Skeleton",
   "description": "A pulsing placeholder shown while content loads.",
+  "keywords": ["loading", "placeholder", "shimmer"],
   "files": [
     "Skeleton.nwui"
   ],

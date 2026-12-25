@@ -1,0 +1,8 @@
+{
+  "$schema": "../schemas/theme.schema.json",
+  "name": "forest",
+  "title": "Forest",
+  "author": "matengo",
+  "description": "Pine green on warm grey, with tight corners.",
+  "theme": "stone-h155c11-r6"
+}

@@ -1,0 +1,23 @@
+@using System
+<Card>
+    <CardHeader>
+        <CardDescription>Revenue this year</CardDescription>
+        <CardTitle class="text-3xl"><h2>€48,290</h2></CardTitle>
+        <CardAction><Badge Variant="secondary">+18%</Badge></CardAction>
+    </CardHeader>
+    <CardContent>
+        <Chart Label="Revenue per month, this year and last" Labels="@Months" Series="@Revenue" Type="@ChartType.Area" ShowLegend="@(true)" Format="@Thousands" class="h-56" />
+    </CardContent>
+</Card>
+
+@code {
+    private static readonly string[] Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"];
+
+    private static readonly ChartSeries[] Revenue =
+    [
+        new("This year", new double[] { 4.1, 4.6, 5.2, 5.0, 6.1, 6.9, 7.8, 8.6 }),
+        new("Last year", new double[] { 3.8, 3.9, 4.4, 4.9, 4.7, 5.6, 6.0, 6.4 }),
+    ];
+
+    private static readonly Func<double, string> Thousands = x => "€" + x.ToString() + "k";
+}

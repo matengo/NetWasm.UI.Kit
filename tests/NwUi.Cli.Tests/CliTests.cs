@@ -262,6 +262,26 @@ public sealed class CliTests : IDisposable
     }
 
     [Fact]
+    public void Apply_takes_a_ready_made_theme_or_a_file_of_your_own()
+    {
+        Run("init");
+
+        Assert.Equal(0, Run("apply", "Ocean").ExitCode);
+        Assert.Contains("\"theme\": \"ocean\"", Read("nwui.json"));
+
+        Write("themes/mine.json", """{ "name": "mine", "title": "Mine", "author": "me", "description": "Mine.", "theme": "rose", "dark": { "--card": "oklch(0.2 0.05 15)" } }""");
+        Assert.Equal(0, Run("apply", Full("themes/mine.json")).ExitCode);
+        Assert.Contains("--card: oklch(0.2 0.05 15);", Read("styles/theme.css"));
+        Assert.Contains("\"theme\": \"themes/mine.json\"", Read("nwui.json"));
+
+        // init and diff follow the file.
+        Write("themes/mine.json", Read("themes/mine.json").Replace("rose", "rose-r4"));
+        Assert.Contains("styles/theme.css", Run("diff").Output);
+        Assert.Equal(0, Run("init").ExitCode);
+        Assert.Contains("--radius: 0.25rem;", Read("styles/theme.css"));
+    }
+
+    [Fact]
     public void Apply_writes_a_theme_that_init_keeps_up_to_date()
     {
         Run("init");

@@ -3,6 +3,7 @@
   "name": "checkbox",
   "title": "Checkbox",
   "description": "A styled native checkbox.",
+  "keywords": ["tick", "check", "todo"],
   "files": [
     "Checkbox.cs"
   ],

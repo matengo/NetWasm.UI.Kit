@@ -1,8 +1,7 @@
 using System.Net;
 using System.Text.RegularExpressions;
-using NwUi.Cli;
 
-namespace NwUi.Kit.SiteData;
+namespace NwUi.Cli;
 
 internal sealed record ApiPart(string Name, string Summary, IReadOnlyList<ApiParameter> Parameters);
 
@@ -41,12 +40,10 @@ internal static partial class ComponentApi
         ["Decorative"] = "Hides it from assistive technology. Set it to false when it separates content semantically.",
     };
 
+    /// <summary>The parts of one of the Kit's components. Fails if one has no summary.</summary>
     public static IReadOnlyList<ApiPart> Read(RegistryItem item)
     {
-        var parts = item.Files
-            .SelectMany(f => f.Path.EndsWith(".nwui", StringComparison.Ordinal) ? [Template(f)] : CSharp(f.Content))
-            .OrderBy(p => p.Name == item.Manifest.Title ? 0 : 1)
-            .ToList();
+        var parts = Read(item.Manifest.Title, item.Files);
         var missing = parts.Where(p => p.Summary.Length == 0).Select(p => p.Name)
             .Concat(parts.SelectMany(p => p.Parameters.Where(a => a.Summary.Length == 0).Select(a => p.Name + "." + a.Name)))
             .ToList();
@@ -54,6 +51,14 @@ internal static partial class ComponentApi
             ? parts
             : throw new InvalidDataException("No summary for " + string.Join(", ", missing) + ".");
     }
+
+    /// <summary>The parts of any component, the one with the component's name first.</summary>
+    public static IReadOnlyList<ApiPart> Read(string title, IReadOnlyList<RegistryFile> files) =>
+    [
+        .. files
+            .SelectMany(f => f.Path.EndsWith(".nwui", StringComparison.Ordinal) ? [Template(f)] : CSharp(f.Content))
+            .OrderBy(p => p.Name == title ? 0 : 1),
+    ];
 
     private static ApiPart Template(RegistryFile file) => new(
         Path.GetFileNameWithoutExtension(file.Path),

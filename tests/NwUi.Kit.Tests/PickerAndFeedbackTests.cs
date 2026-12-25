@@ -1,4 +1,5 @@
 using NetWasm.UI;
+using NetWasm.UI.Dom;
 using NetWasm.UI.Forms;
 using NetWasm.UI.Reactive;
 using NetWasm.UI.Testing;
@@ -242,5 +243,69 @@ public class PickerAndFeedbackTests
         toasts.Show("Two");
 
         Assert.Equal(["Failed", "Two"], r.FindAll("[data-slot=toast-title]").Select(e => e.Text));
+    }
+
+    [Fact]
+    public void Toasts_are_stacked_and_spread_out_under_the_pointer()
+    {
+        var toasts = new Toasts();
+        using var r = TestRenderer.Render(new Toaster { Toasts = toasts });
+        toasts.Show("One");
+        toasts.Show("Two");
+        foreach (var body in r.FindAll("[data-slot=toast-body]"))
+        {
+            r.SetRect(body, new Rect(0, 0, 300, 50));
+        }
+
+        Assert.Equal(["", null], r.FindAll("[data-slot=toast]").Select(e => e.GetAttribute("data-behind")));
+        Assert.Contains("--y:-12px;--scale:95%", r.Find("[data-slot=toast]").GetAttribute("style"));
+
+        r.Dispatch(r.Find("[data-slot=toaster]"), new DomEvent("pointerenter"));
+        Assert.Contains("--y:-58px;--scale:100%", r.Find("[data-slot=toast]").GetAttribute("style"));
+        Assert.All(r.FindAll("[data-slot=toast]"), e => Assert.Null(e.GetAttribute("data-behind")));
+    }
+
+    [Fact]
+    public async Task A_followed_task_turns_its_toast_into_how_it_went()
+    {
+        var toasts = new Toasts();
+        using var r = TestRenderer.Render(new Toaster { Toasts = toasts });
+        var upload = new TaskCompletionSource<int>();
+
+        var tracked = toasts.Track(upload.Task, "Uploading", n => n + " photos uploaded");
+        r.AdvanceTime(60_000);
+        Assert.Equal("loading", r.Find("[data-slot=toast]").GetAttribute("data-variant"));
+
+        upload.SetResult(3);
+        Assert.True(await tracked);
+        var toast = Assert.Single(r.FindAll("[data-slot=toast]"));
+        Assert.Equal("success", toast.GetAttribute("data-variant"));
+        Assert.Equal("3 photos uploaded", r.Find("[data-slot=toast-title]").Text);
+        r.AdvanceTime(5000);
+        Assert.Empty(r.FindAll("[data-slot=toast]"));
+
+        Assert.False(await toasts.Track(Task.FromException(new InvalidOperationException("Too big")), "Uploading", "Uploaded"));
+        Assert.Equal("Too big", r.Find("[role=alert]").Text);
+    }
+
+    [Fact]
+    public void A_toast_is_swiped_away_by_touch()
+    {
+        var toasts = new Toasts();
+        using var r = TestRenderer.Render(new Toaster { Toasts = toasts });
+        toasts.Error("Failed");
+
+        Swipe(30);
+        Assert.Single(r.FindAll("[data-slot=toast]"));
+        Swipe(-90);
+        Assert.Empty(r.FindAll("[data-slot=toast]"));
+
+        void Swipe(int distance)
+        {
+            var toast = r.Find("[data-slot=toast]");
+            r.Dispatch(toast, new DomEvent("pointerdown", clientX: 100) { PointerType = "touch" });
+            r.Dispatch(toast, new DomEvent("pointermove", clientX: 100 + distance) { PointerType = "touch" });
+            r.Dispatch(toast, new DomEvent("pointerup", clientX: 100 + distance) { PointerType = "touch" });
+        }
     }
 }

@@ -22,6 +22,16 @@ internal sealed class Theme
     private const int MaxRadius = 32;
     private const int MaxChroma = 25;
 
+    private const int DefaultChartHue = 260;
+    private const int DefaultChartChroma = 180;
+
+    // Offsets from the accent's hue, lightness in thousandths and percent of the accent's chroma. Every one is at
+    // least 3:1 on a card, in every hue.
+    private static readonly int[] ChartHues = [0, 280, 140, 50, 100];
+    private static readonly int[] ChartLight = [540, 640, 600, 450, 580];
+    private static readonly int[] ChartDark = [660, 780, 740, 600, 700];
+    private static readonly int[] ChartChroma = [100, 65, 90, 100, 100];
+
     /// <summary>
     /// The base greys. They share kit.css's lightness and differ in tint: a hue, and the chroma of dark, middle and
     /// light tones in thousandths.
@@ -102,11 +112,25 @@ internal sealed class Theme
 
     public string Font { get; init; } = "sans";
 
-    /// <summary>The choices that are not the default, joined with dashes, or "neutral" when all are.</summary>
+    /// <summary>The name of a ready-made theme (themes/*.json); null for one that is only its choices.</summary>
+    public string? Name { get; init; }
+
+    /// <summary>Light mode's colours that a ready-made theme sets itself, instead of what the choices give.</summary>
+    public (string Name, string Value)[] Light { get; init; } = [];
+
+    /// <summary>The same for dark mode.</summary>
+    public (string Name, string Value)[] Dark { get; init; } = [];
+
+    /// <summary>A ready-made theme's name. Otherwise the choices that are not the default, joined with dashes, or "neutral" when all are.</summary>
     public string Code
     {
         get
         {
+            if (Name is not null)
+            {
+                return Name;
+            }
+
             var code = new StringBuilder();
             Append(Base, "neutral");
             Append(Accent, "mono");
@@ -211,7 +235,7 @@ internal sealed class Theme
         var mono = accent.Chroma < 0;
         var primary = mono ? Tone(dark ? 922 : 205) : dark ? Primary(DarkPrimary, 75) : Primary(LightPrimary, 100);
         var onPrimary = dark ? Tone(205) : Tone(985);
-        return
+        List<(string Name, string Value)> colors =
         [
             ("--background", background),
             ("--foreground", foreground),
@@ -232,6 +256,24 @@ internal sealed class Theme
             ("--input", dark ? "oklch(1 0 0 / 15%)" : Tone(922)),
             ("--ring", mono ? Tone(dark ? 556 : 708) : primary),
         ];
+
+        // Five hues that start at the accent's, each with its own lightness so that they also differ without colour.
+        for (var i = 0; i < ChartHues.Length; i++)
+        {
+            var chroma = mono ? DefaultChartChroma : Math.Clamp(accent.Chroma * 10, 40, 200);
+            colors.Add(("--chart-" + (i + 1).ToString(), Oklch(
+                (dark ? ChartDark : ChartLight)[i],
+                chroma * ChartChroma[i] / 100,
+                ((mono ? DefaultChartHue : accent.Hue) + ChartHues[i]) % 360)));
+        }
+
+        foreach (var (name, value) in dark ? Dark : Light)
+        {
+            var index = colors.FindIndex(c => c.Name == name);
+            colors[index] = (name, value);
+        }
+
+        return colors;
     }
 
     /// <summary>The variables that are the same in both modes. Only the ones that differ from kit.css.</summary>

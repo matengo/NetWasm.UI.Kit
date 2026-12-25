@@ -1,0 +1,14 @@
+{
+  "$schema": "../schemas/theme.schema.json",
+  "name": "sunset",
+  "title": "Sunset",
+  "author": "matengo",
+  "description": "Burnt orange, round and raised.",
+  "theme": "stone-h40c17-r14-raised-rounded",
+  "light": {
+    "--background": "oklch(0.99 0.008 60)",
+    "--muted": "oklch(0.965 0.016 60)",
+    "--secondary": "oklch(0.965 0.016 60)",
+    "--accent": "oklch(0.955 0.024 60)"
+  }
+}

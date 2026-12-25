@@ -3,6 +3,7 @@
   "name": "alertdialog",
   "title": "AlertDialog",
   "description": "A modal dialog that asks for a decision: action and cancel, no closing by a click outside.",
+  "keywords": ["confirm", "confirmation", "modal", "delete"],
   "files": [
     "AlertDialog.cs"
   ],

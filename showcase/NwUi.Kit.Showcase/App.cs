@@ -14,7 +14,7 @@ namespace NwUi.Kit.Showcase;
 // Inside namespace NwUi.Kit, the Kit's Button, Label and Input types hide Html.Button and friends,
 // so this file calls them as Html.Button etc.
 
-/// <summary>The showcase shell: a sidebar with every component, the routed page, and light/dark and LTR/RTL toggles.</summary>
+/// <summary>The showcase shell: the menu, a sidebar on the pages about using the Kit, the routed page, and light/dark and LTR/RTL toggles.</summary>
 public sealed class App : Component
 {
     private static readonly (string Path, string Title, Func<Node> Page)[] Pages =
@@ -25,6 +25,7 @@ public sealed class App : Component
         ("/badge", "Badge", () => new BadgePage().Render()),
         ("/button", "Button", () => new ButtonPage().Render()),
         ("/card", "Card", () => new CardPage().Render()),
+        ("/chart", "Chart", () => new ChartPage().Render()),
         ("/checkbox", "Checkbox", () => new CheckboxPage().Render()),
         ("/collapsible", "Collapsible", () => new CollapsiblePage().Render()),
         ("/combobox", "Combobox", () => new ComboboxPage().Render()),
@@ -58,7 +59,18 @@ public sealed class App : Component
         ("tasks", "Tasks", "A list to add to, filter and tick off, where removing can be undone.", () => new TasksExample()),
     ];
 
+    private static readonly (string Path, string Title)[] TopPages =
+    [
+        ("/docs", "Docs"),
+        ("/components", "Components"),
+        ("/examples", "Examples"),
+        ("/themes", "Themes"),
+        ("/charts", "Charts"),
+    ];
+
     private const string LinkClasses = "rounded-md px-3 py-1.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground ";
+
+    private const string Repository = "https://github.com/matengo/NetWasm.UI.Kit";
 
     private readonly Signal<bool> rtl = new(false);
 
@@ -72,12 +84,17 @@ public sealed class App : Component
             Div(
                 Class("min-h-screen bg-background text-foreground"),
                 Header(
-                    Class("sticky top-0 z-10 flex h-14 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur md:gap-4 md:px-6"),
-                    new MobileNav { ChildContent = new Slot(() => Spread(SideLinks())) },
+                    Class("sticky top-0 z-10 flex h-14 items-center gap-1 border-b bg-background/95 px-4 backdrop-blur sm:gap-2 md:px-6"),
+                    new MobileNav { ChildContent = new Slot(() => Spread(MobileLinks())) },
                     Link("/", Class("font-semibold whitespace-nowrap"), "NetWasm.UI Kit"),
-                    Span(Class("hidden text-xs text-muted-foreground sm:inline"), ShowcaseData.Version),
+                    Span(Class("hidden text-xs text-muted-foreground xl:inline"), ShowcaseData.Version),
+                    Nav(
+                        Attr("aria-label", "Main"),
+                        Class("ms-4 hidden items-center gap-1 lg:flex"),
+                        Spread(TopLinks())),
                     Div(Class("flex-1")),
-                    A(Href("https://github.com/matengo/NetWasm.UI.Kit"), Class("text-sm text-muted-foreground hover:text-foreground"), "GitHub"),
+                    new ThemePicker(),
+                    A(Href(Repository), Class("hidden px-2 text-sm text-muted-foreground hover:text-foreground lg:inline"), "GitHub"),
                     new Button
                     {
                         Variant = "ghost",
@@ -108,11 +125,11 @@ public sealed class App : Component
                         ],
                     }),
                 Div(
-                    Class("mx-auto flex max-w-6xl gap-10 px-4 md:px-6"),
+                    Attr("class", () => "mx-auto flex gap-10 px-4 md:px-6 " + (Path == "/" ? "max-w-[100rem]" : "max-w-6xl")),
                     El("aside",
-                        Class("sticky top-14 hidden h-[calc(100vh-3.5rem)] w-48 shrink-0 overflow-y-auto py-8 md:block"),
+                        Attr("class", () => HasSidebar(Path) ? "sticky top-14 hidden h-[calc(100vh-3.5rem)] w-48 shrink-0 overflow-y-auto py-8 lg:block" : "hidden"),
                         Nav(
-                            Attr("aria-label", "Components"),
+                            Attr("aria-label", "Docs"),
                             Class("flex flex-col gap-1"),
                             Spread(SideLinks()))),
                     Main(
@@ -124,7 +141,7 @@ public sealed class App : Component
                             // Floating panels read the direction when they are built, so the page is rebuilt for a new one.
                             ChildContent = new Slot(() => DynamicComponent(() => rtl.Value ? RightToLeft : LeftToRight)),
                         }))),
-            new Toaster());
+            new Toaster { Position = new Prop<string>(() => SiteTheme.ToastPosition.Value ?? "bottom-end") });
     }
 
     private static readonly Func<Component> LeftToRight = () => new PageRoutes();
@@ -138,7 +155,12 @@ public sealed class App : Component
             var routes = new List<Route>
             {
                 Route("/", () => new HomePage().Render(), title: "NetWasm.UI Kit"),
+                Route("/docs", () => new DocsPage().Render(), title: "Getting started - NetWasm.UI Kit"),
+                Route("/docs/agents", () => new AgentsPage().Render(), title: "AI agents - NetWasm.UI Kit"),
+                Route("/components", () => new ComponentsPage { Items = ComponentItems() }.Render(), title: "Components - NetWasm.UI Kit"),
+                Route("/examples", () => new ExamplesPage { Items = ExampleItems() }.Render(), title: "Examples - NetWasm.UI Kit"),
                 Route("/themes", () => new ThemesPage().Render(), title: "Themes - NetWasm.UI Kit"),
+                Route("/charts", () => new ChartsPage().Render(), title: "Charts - NetWasm.UI Kit"),
                 Route("/icons", () => new IconsPage().Render(), title: "Icons - NetWasm.UI Kit"),
             };
             foreach (var (key, title, description, view) in Examples)
@@ -158,21 +180,51 @@ public sealed class App : Component
         }
     }
 
-    private static Content[] SideLinks()
+    private static string Path => Router.Current?.PathName ?? "/";
+
+    // The front page, the examples, the themes and the charts use the whole width.
+    private static bool HasSidebar(string path) =>
+        path != "/" && path != "/themes" && path != "/charts" && path != "/examples" && !path.StartsWith("/examples/", StringComparison.Ordinal);
+
+    private static bool IsComponentPage(string path) => Array.Exists(Pages, p => p.Path == path);
+
+    private static (string Path, string Title, string Description)[] ComponentItems() =>
+        Array.ConvertAll(Pages, p => (p.Path, p.Title, ShowcaseData.Component(p.Path[1..])?.Description ?? ""));
+
+    private static (string Path, string Title, string Description, Func<Component> View)[] ExampleItems() =>
+        Array.ConvertAll(Examples, e => ("/examples/" + e.Key, e.Title, e.Description, e.View));
+
+    private static Content[] TopLinks() => Array.ConvertAll(TopPages, p => (Content)TopLink(p.Path, p.Title));
+
+    private static Content[] MobileLinks()
     {
-        var links = new List<Content>
+        var links = new List<Content>();
+        foreach (var (path, title) in TopPages)
         {
-            SideLink("/", "Getting started"),
-            SideLink("/themes", "Themes"),
-            SideLink("/icons", "Icons"),
-            SideHeading("Examples"),
-        };
+            links.Add(SideLink(path, title));
+        }
+
+        links.Add(A(Href(Repository), Class(LinkClasses + "text-muted-foreground"), "GitHub"));
+        links.Add(SideHeading("Examples"));
         foreach (var (key, title, _, _) in Examples)
         {
             links.Add(SideLink("/examples/" + key, title));
         }
 
-        links.Add(SideHeading("Components"));
+        links.AddRange(SideLinks());
+        return [.. links];
+    }
+
+    private static Content[] SideLinks()
+    {
+        var links = new List<Content>
+        {
+            SideHeading("Guide"),
+            SideLink("/docs", "Getting started"),
+            SideLink("/docs/agents", "AI agents"),
+            SideLink("/icons", "Icons"),
+            SideHeading("Components"),
+        };
         foreach (var (path, title, _) in Pages)
         {
             links.Add(SideLink(path, title));
@@ -181,13 +233,23 @@ public sealed class App : Component
         return [.. links];
     }
 
+    private static Element TopLink(string path, string title)
+    {
+        Func<bool> active = () => Router.Current is { } r && (r.IsActive(path) || (path == "/components" && IsComponentPage(r.PathName)));
+        return Link(
+            path,
+            Attr("class", () => LinkClasses + (active() ? "font-medium text-foreground" : "text-muted-foreground")),
+            Attr("aria-current", () => !active() ? null : Path == path ? "page" : "true"),
+            title);
+    }
+
     private static Element SideHeading(string text) =>
         P(Class("mt-4 mb-1 px-3 text-xs font-medium text-muted-foreground"), text);
 
     // Not Html.NavLink: its active class would be replaced by a Class(...) passed next to it.
     private static Element SideLink(string path, string title)
     {
-        Func<bool> active = () => Router.Current is { } r && r.IsActive(path);
+        Func<bool> active = () => Router.Current is { } r && r.IsActive(path, exact: true);
         return Link(
             path,
             Attr("class", () => LinkClasses + (active() ? "bg-accent font-medium text-accent-foreground" : "text-muted-foreground")),
@@ -200,5 +262,5 @@ public sealed class App : Component
             Class("flex flex-col gap-2"),
             H1(Class("text-2xl font-semibold"), "Not found"),
             P(Class("text-muted-foreground"), "Nothing lives at ", Code(Text(() => Router.Current!.PathName)), "."),
-            Link("/", Class("underline"), "Go to getting started"));
+            Link("/", Class("underline"), "Go to the first page"));
 }

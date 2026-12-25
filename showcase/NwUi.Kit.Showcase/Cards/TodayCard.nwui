@@ -1,0 +1,31 @@
+@using System
+<Card>
+    <CardHeader>
+        <CardTitle><h2>Today</h2></CardTitle>
+        <CardDescription><span role="status">@(Left == 0 ? "All done. Go outside." : Left.ToString() + " left to do.")</span></CardDescription>
+    </CardHeader>
+    <CardContent class="flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+            <Checkbox id="today-plan" @bind-Checked="plan" />
+            <Label for="today-plan">Plan the launch</Label>
+        </div>
+        <div class="flex items-center gap-3">
+            <Checkbox id="today-write" @bind-Checked="write" />
+            <Label for="today-write">Write the release notes</Label>
+        </div>
+        <div class="flex items-center gap-3">
+            <Checkbox id="today-cake" @bind-Checked="cake" />
+            <Label for="today-cake">Order a cake</Label>
+        </div>
+    </CardContent>
+</Card>
+
+@code {
+    private readonly Signal<bool> plan = new(true);
+
+    private readonly Signal<bool> write = new(false);
+
+    private readonly Signal<bool> cake = new(false);
+
+    private int Left => (plan.Value ? 0 : 1) + (write.Value ? 0 : 1) + (cake.Value ? 0 : 1);
+}
