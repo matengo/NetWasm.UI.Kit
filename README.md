@@ -5,7 +5,7 @@ Styled, accessible components for [NetWasm.UI](https://github.com/matengo/NetWas
 See them live in the [documentation](https://matengo.github.io/NetWasm.UI.Kit/).
 
 ```sh
-dotnet tool install NwUi.Cli --prerelease
+dotnet tool install NwUi.Cli
 dotnet nwui init
 dotnet nwui add dialog button
 ```
@@ -20,7 +20,7 @@ dotnet nwui add dialog button
 - **No component JavaScript.** Behaviour is C# compiled to WebAssembly; interactive parts build on
   the headless [`NwUi.Primitives`](https://github.com/matengo/NetWasm.UI/blob/main/docs/headless-libraries.md).
 
-> **Status: preview.** The components and APIs may change. See the [changelog](CHANGELOG.md).
+> **0.x:** a new minor version may change components and APIs. See the [changelog](CHANGELOG.md).
 
 ## Components
 
@@ -76,7 +76,7 @@ cd MyApp
    tokens in `styles/kit.css`, and `nwui.json`, which records what is installed:
 
    ```sh
-   dotnet tool install NwUi.Cli --prerelease
+   dotnet tool install NwUi.Cli
    dotnet nwui init
    ```
 
@@ -114,7 +114,7 @@ it with `dotnet nwui apply slate-violet-r8`. Dark mode: put the `dark` class on 
 
 | Kit | NwUi, NwUi.Primitives | NetWasm.Sdk | .NET SDK | Tailwind CSS | Browsers |
 |---|---|---|---|---|---|
-| 0.1 (preview) | `[0.23.0, 0.24.0)` | 0.17.1 | 10.0.303 | 4.3.5 | Chrome 137, Firefox 131, Safari 18.4 |
+| 0.1 | `[0.23.0, 0.24.0)` | 0.17.1 | 10.0.303 | 4.3.5 | Chrome 137, Firefox 131, Safari 18.4 |
 
 The NwUi range is capped because a new NetWasm.UI minor version may change the APIs the components
 use. To try the NetWasm.UI preview feed, build with `-p:NwUiVersion="*-*"` (see `nuget.config`).

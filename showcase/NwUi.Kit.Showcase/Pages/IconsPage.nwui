@@ -5,7 +5,7 @@
     <section class="flex flex-col gap-3">
         <h2 class="text-lg font-semibold">Set up</h2>
         <p class="text-sm">Components that show icons bring the package along. For icons of your own choice:</p>
-        <CodeBlock Label="Add the icons" Source="dotnet add package NwUi.Icons --prerelease" />
+        <CodeBlock Label="Add the icons" Source="dotnet add package NwUi.Icons" />
         <CodeBlock Label="Use an icon" Source="@UseIcon" />
         <p class="text-sm">An icon is decoration, hidden from screen readers. Give it a <code class="rounded bg-muted px-1 py-0.5">Label</code> when it stands alone and means something.</p>
     </section>

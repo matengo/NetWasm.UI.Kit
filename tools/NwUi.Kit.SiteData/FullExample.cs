@@ -16,7 +16,7 @@ internal sealed partial record FullExample(string Name, string Source, string Co
         var command = "dotnet nwui add " + string.Join(' ', used);
         if (tags.Contains("Icon"))
         {
-            command += "\ndotnet add package NwUi.Icons --prerelease";
+            command += "\ndotnet add package NwUi.Icons";
         }
 
         // In the showcase the components are in a namespace around the page's; in an app they are not.

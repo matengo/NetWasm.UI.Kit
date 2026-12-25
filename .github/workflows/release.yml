@@ -1,6 +1,6 @@
 name: Release
 
-# Push a tag such as v0.1.0-preview.1 to publish NwUi.Cli, NwUi.Icons and NwUi.Tailwind to nuget.org and create
+# Push a tag such as v0.1.0 to publish NwUi.Cli, NwUi.Icons and NwUi.Tailwind to nuget.org and create
 # a GitHub release from CHANGELOG.md. See "Releasing" in CONTRIBUTING.md.
 on:
   push:

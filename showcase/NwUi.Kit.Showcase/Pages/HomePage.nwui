@@ -49,7 +49,7 @@
 @code {
     private const string CreateApp = "dotnet new install NwUi.Templates\ndotnet new netwasm-ui -o MyApp\ncd MyApp";
 
-    private const string SetUp = "dotnet tool install NwUi.Cli --prerelease\ndotnet nwui init";
+    private const string SetUp = "dotnet tool install NwUi.Cli\ndotnet nwui init";
 
     private const string UseThem = """
         @using MyApp.Components.UI

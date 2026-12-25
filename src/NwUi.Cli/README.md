@@ -6,7 +6,7 @@ yours to change.
 
 ```sh
 dotnet new netwasm-ui -o MyApp && cd MyApp
-dotnet tool install NwUi.Cli --prerelease
+dotnet tool install NwUi.Cli
 
 dotnet nwui init
 dotnet nwui add button dialog

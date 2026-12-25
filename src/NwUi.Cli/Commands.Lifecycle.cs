@@ -316,7 +316,7 @@ internal sealed partial class Commands
         var manifest = Path.Combine(folder, ".config", "dotnet-tools.json");
         if (host.Dotnet(["tool", "install", "NwUi.Cli", "--version", registry.Version, "--tool-manifest", manifest]) != 0)
         {
-            output.WriteLine("Could not add nwui to the app. Do it there with: dotnet tool install NwUi.Cli --prerelease");
+            output.WriteLine("Could not add nwui to the app. Do it there with: dotnet tool install NwUi.Cli");
         }
 
         output.WriteLine();

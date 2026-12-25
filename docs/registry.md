@@ -9,7 +9,7 @@ dotnet nwui remove card       # deletes components
 dotnet nwui apply slate-blue  # uses a theme
 ```
 
-To start from nothing, `dnx --prerelease NwUi.Cli new MyApp dialog --theme slate-blue` creates a
+To start from nothing, `dnx NwUi.Cli new MyApp dialog --theme slate-blue` creates a
 NetWasm.UI app and runs `init`, `apply` and `add` in it.
 
 The registry is bundled in the `NwUi.Cli` package, so the CLI works offline and the components always
@@ -45,7 +45,7 @@ All commands take `--project <path>` when the current folder is not the app's.
 ### Updating
 
 ```sh
-dotnet tool update NwUi.Cli --prerelease
+dotnet tool update NwUi.Cli
 dotnet nwui diff                     # "update" is safe to take; "by you, and by this version" needs a look
 dotnet nwui init && dotnet nwui add button card
 ```

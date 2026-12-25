@@ -1,6 +1,6 @@
 # Security policy
 
-NetWasm.UI Kit is in preview. Security fixes go into the latest 0.x release.
+Security fixes go into the latest 0.x release.
 
 Please report vulnerabilities privately through
 [GitHub security advisories](https://github.com/matengo/NetWasm.UI.Kit/security/advisories/new), not

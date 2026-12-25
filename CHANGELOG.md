@@ -5,6 +5,11 @@ are part of `NwUi.Cli`. The format follows [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+## [0.1.0]
+
+The first stable release. It needs NetWasm.UI 0.23 and the .NET SDK 10.0.303. Until 1.0, a new minor
+version may change components and APIs.
+
 ### Added
 
 - **`NwUi.Icons`**, all 2,212 [Lucide](https://lucide.dev) icons as C#. A published app only contains the
