@@ -22,6 +22,7 @@
     <EmbeddedResource Include="..\..\LICENSE" LogicalName="registry/LICENSE" />
     <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="registry/THIRD-PARTY-NOTICES.md" />
     <AssemblyMetadata Include="NwUiVersion" Value="$(NwUiVersion)" />
+    <AssemblyMetadata Include="NwUiToolsVersion" Value="$(NwUiToolsVersion)" />
     <None Include="README.md" Pack="true" PackagePath="\" />
     <None Include="..\..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" />
     <InternalsVisibleTo Include="NwUi.Cli.Tests" />

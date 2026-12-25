@@ -25,13 +25,42 @@ components use Tailwind utilities that read them (`bg-primary`, `text-muted-fore
 | `--border`, `--input`, `--ring` | borders, form control borders, focus rings |
 | `--chart-1` … `--chart-5` | charts |
 | `--radius` | the base corner radius; `rounded-sm/md/lg/xl` derive from it |
+| `--elevation-xs` … `--elevation-lg` | shadows: `shadow-xs` on controls, up to `shadow-lg` on dialogs |
+
+`--spacing` and `--font-sans` are Tailwind's own: every size and gap is a multiple of the first.
 
 Each `--x` is exposed to Tailwind as `--color-x` through `@theme inline`, which keeps the `var()`
 reference, so utilities follow the variable when it changes at runtime.
 
 ## Your own theme
 
-Override variables after the import. The values are [OKLCH](https://oklch.com), as in shadcn/ui, but
+Put one together in the [theme composer](https://matengo.github.io/NetWasm.UI.Kit/themes): a base grey, an
+accent colour (also one of your own), radius, shadows, density and font. The whole site shows the
+result. Then apply its code:
+
+```sh
+dotnet nwui apply slate-violet-r8-flat
+```
+
+This writes the variables to `styles/theme.css`, imported after `kit.css`. Applying another theme
+replaces the file, unless you changed it. The words of the code, in any order; leave out what should
+stay as in `kit.css`:
+
+| Choice | Words |
+|---|---|
+| Base grey | `neutral`, `zinc`, `slate`, `stone` |
+| Accent | `mono`, `blue`, `violet`, `green`, `orange`, `rose`, or a hue and chroma such as `h210c14` |
+| Radius | `r0` to `r32`, in sixteenths of a rem; `kit.css` has `r10` |
+| Shadows | `soft`, `flat`, `raised` |
+| Density | `regular`, `compact`, `roomy` |
+| Font | `sans`, `humanist`, `geometric`, `rounded`, `serif`, `code`, all from the operating system |
+
+Text has a contrast of at least 4.5:1 (WCAG AA) in every combination, in light and dark. A test checks
+that.
+
+### By hand
+
+Override variables after the import, or edit `styles/theme.css`. The values are [OKLCH](https://oklch.com), as in shadcn/ui, but
 any CSS colour works:
 
 ```css

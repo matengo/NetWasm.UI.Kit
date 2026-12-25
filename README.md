@@ -103,9 +103,11 @@ cd MyApp
    ```
 
 `dotnet nwui list` shows all components. `add` never overwrites a file you changed unless you pass
-`--overwrite`. See [docs/registry.md](docs/registry.md).
+`--overwrite`; `diff` shows what a newer version changes, and `remove` deletes components. Components can
+also come from [other registries](docs/registry.md#components-from-elsewhere). See [docs/registry.md](docs/registry.md).
 
-Dark mode: put the `dark` class on any ancestor. Right-to-left: wrap the app in
+Themes: put one together in the [theme composer](https://matengo.github.io/NetWasm.UI.Kit/themes) and use
+it with `dotnet nwui apply slate-violet-r8`. Dark mode: put the `dark` class on any ancestor. Right-to-left: wrap the app in
 `<DirectionProvider Dir="rtl">` (`dotnet nwui add direction`). See [docs/theming.md](docs/theming.md).
 
 ## Compatibility

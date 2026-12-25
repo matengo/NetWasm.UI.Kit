@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace NwUi.Cli;
 
@@ -25,6 +26,7 @@ internal sealed class KitState
     private static readonly JsonSerializerOptions Json = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
         WriteIndented = true,
         NewLine = "\n",
     };
@@ -36,6 +38,15 @@ internal sealed class KitState
 
     /// <summary>The components' folder, relative to the project, with forward slashes.</summary>
     public string Directory { get; set; } = "";
+
+    /// <summary>The code of the theme in styles/theme.css, if the app has one.</summary>
+    public string? Theme { get; set; }
+
+    /// <summary>Third-party registries: the name after the @, and the address.</summary>
+    public SortedDictionary<string, string>? Registries { get; set; }
+
+    /// <summary>The third-party components the app has, and the components each uses.</summary>
+    public SortedDictionary<string, string[]>? Components { get; set; }
 
     /// <summary>Written files (relative to the project, forward slashes) and the SHA-256 of what was written.</summary>
     public SortedDictionary<string, string> Files { get; set; } = new(StringComparer.Ordinal);
@@ -72,6 +83,9 @@ internal sealed class KitState
         var path = Path.Combine(projectDirectory, file);
         return File.Exists(path) && Files.TryGetValue(file, out var hash) && Hash(File.ReadAllText(path)) == hash;
     }
+
+    /// <summary>Whether this is what the tool last wrote to the file.</summary>
+    public bool Wrote(string file, string content) => Files.TryGetValue(file, out var hash) && Hash(content) == hash;
 
     public WriteResult Write(string projectDirectory, string file, string content, bool overwrite)
     {
