@@ -358,7 +358,13 @@ public sealed class CliTests : IDisposable
 
         Assert.Equal("", error);
         Assert.Equal(0, exitCode);
-        Assert.Equal([$"new install NwUi.Templates@{Registry.Instance.NwUiToolsVersion} --force", $"new netwasm-ui -o {folder}"], calls);
+        Assert.Equal(
+            [
+                $"new install NwUi.Templates@{Registry.Instance.NwUiToolsVersion} --force",
+                $"new netwasm-ui -o {folder}",
+                $"tool install NwUi.Cli --version {Registry.Instance.Version} --tool-manifest {Path.Combine(folder, ".config", "dotnet-tools.json")}",
+            ],
+            calls);
         Assert.True(Directory.Exists(Full("Shop/Components/UI/Badge")));
         Assert.Contains("The theme slate,", Read("Shop/styles/theme.css"));
 

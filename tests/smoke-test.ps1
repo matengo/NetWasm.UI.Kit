@@ -2,6 +2,7 @@
 .SYNOPSIS
   Does what the README tells users to do, with packages packed from this checkout: creates an app from the
   NetWasm.UI template, installs the CLI, runs init and add, builds, publishes and (-Browser) tries the dialog.
+  Then the rest of the CLI: diff, apply, remove and new.
 .PARAMETER Feed
   A folder with NwUi.Cli, NwUi.Icons and NwUi.Tailwind packages. Packed from this checkout when omitted.
 .PARAMETER Browser
@@ -59,7 +60,7 @@ try {
     <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
   </packageSources>
 </configuration>
-"@ | Set-Content (Join-Path $app 'nuget.config')
+"@ | Set-Content (Join-Path $work 'nuget.config')
 
     Invoke-Dotnet tool install NwUi.Cli --version $Version
     Invoke-Dotnet nwui init
@@ -77,8 +78,12 @@ try {
 "@ | Set-Content (Join-Path $app 'Pages/HomePage.nwui')
     Invoke-Dotnet build -nologo -warnaserror
 
-    # Every component builds in the app's namespace too.
+    # Every component builds in the app's namespace too, and so do the site's examples.
     Invoke-Dotnet nwui add --all
+    New-Item -ItemType Directory (Join-Path $app 'Examples') | Out-Null
+    foreach ($example in Get-ChildItem (Join-Path $repo 'showcase/NwUi.Kit.Showcase/Examples') -Filter *.nwui) {
+        "@using SmokeApp.Components.UI`n" + (Get-Content $example -Raw) | Set-Content (Join-Path $app "Examples/$($example.Name)")
+    }
     Invoke-Dotnet publish -c Release -nologo -warnaserror
     $css = Get-ChildItem (Join-Path $app 'bin/Release') -Recurse -Filter app.css | Where-Object FullName -Match 'publish' | Select-Object -First 1
     if (-not $css -or (Get-Content $css -Raw) -notmatch '\.bg-primary') { throw 'The published app.css does not have the components'' classes.' }
@@ -88,6 +93,21 @@ try {
         Set-Location $repo
         Invoke-Dotnet test tests/NwUi.Kit.E2E --no-build -nologo --filter FullyQualifiedName~InstalledAppTests
     }
+
+    Set-Location $app
+    $diff = Invoke-Dotnet nwui diff | Out-String
+    if ($diff -match '(?m)^[-+] ') { throw "nwui diff finds differences in an unchanged app:`n$diff" }
+    Invoke-Dotnet nwui apply zinc-violet-r4
+    Remove-Item (Join-Path $app 'Examples') -Recurse
+    Invoke-Dotnet nwui remove toast command combobox
+    Invoke-Dotnet build -nologo -warnaserror
+    if ((Get-Content (Join-Path $app 'styles/theme.css') -Raw) -notmatch 'zinc-violet-r4') { throw 'nwui apply did not write the theme.' }
+
+    $new = Join-Path $work 'NewApp'
+    Invoke-Dotnet nwui new $new button --theme slate-blue
+    Set-Location $new
+    Invoke-Dotnet nwui add badge
+    Invoke-Dotnet build -nologo -warnaserror
 
     Write-Host "Smoke test passed ($Version)." -ForegroundColor Green
 }

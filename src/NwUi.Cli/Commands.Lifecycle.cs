@@ -311,6 +311,14 @@ internal sealed partial class Commands
             Add(folder, names, all, overwrite: false);
         }
 
+        // This may run from a tool the app does not know, through dnx or installed elsewhere.
+        output.WriteLine();
+        var manifest = Path.Combine(folder, ".config", "dotnet-tools.json");
+        if (host.Dotnet(["tool", "install", "NwUi.Cli", "--version", registry.Version, "--tool-manifest", manifest]) != 0)
+        {
+            output.WriteLine("Could not add nwui to the app. Do it there with: dotnet tool install NwUi.Cli --prerelease");
+        }
+
         output.WriteLine();
         output.WriteLine($"Your app is in {folder}. Start it there with: dotnet run");
         return 0;
