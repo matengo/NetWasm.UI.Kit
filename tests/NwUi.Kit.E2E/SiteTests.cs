@@ -69,6 +69,14 @@ public sealed class SiteTests(ShowcaseFixture app) : PageTest(app)
     }
 
     [Fact]
+    public async Task Home_page_links_to_the_themes_page()
+    {
+        await OpenAsync("/");
+        await Page.GetByRole(AriaRole.Link, new() { Name = "the themes page" }).ClickAsync();
+        await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Themes", Level = 1 })).ToBeVisibleAsync();
+    }
+
+    [Fact]
     public async Task Themes_page_changes_the_whole_site_and_says_how_to_use_the_theme()
     {
         await OpenAsync("/themes");
