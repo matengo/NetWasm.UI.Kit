@@ -1,0 +1,28 @@
+<Card>
+    <CardHeader>
+        <CardTitle><h2>Savings goals</h2></CardTitle>
+        <CardDescription>€11,340 put aside so far.</CardDescription>
+    </CardHeader>
+    <CardContent class="flex flex-col gap-5">
+        @foreach (var goal in Goals) {
+            <div @key="goal.Name" class="flex flex-col gap-2">
+                <div class="flex justify-between gap-2 text-sm">
+                    <span class="font-medium">@goal.Name</span>
+                    <span class="text-muted-foreground">@goal.Amount</span>
+                </div>
+                <div role="progressbar" aria-label="@goal.Name" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@goal.Percent" class="h-2 overflow-hidden rounded-full bg-muted">
+                    <div class="h-full rounded-full bg-primary" style="@("width:" + goal.Percent + "%")"></div>
+                </div>
+            </div>
+        }
+    </CardContent>
+</Card>
+
+@code {
+    private static readonly (string Name, string Amount, string Percent)[] Goals =
+    [
+        ("A boat", "€7,200 of €12,000", "60"),
+        ("New roof", "€3,300 of €15,000", "22"),
+        ("Rainy day", "€840 of €1,000", "84"),
+    ];
+}

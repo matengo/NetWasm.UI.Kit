@@ -35,8 +35,8 @@ public class ChartTests
         using var r = TestRenderer.Render(new Chart { Label = "Visitors", Labels = Months, Series = Two });
 
         Assert.Equal("Visitors", r.Find("caption").Text);
-        Assert.Equal(["Desktop", "Mobile"], r.FindAll("thead th").Skip(1).Select(c => c.Text));
-        Assert.Equal(["10", "5", "20", "–", "30", "15"], r.FindAll("td").Select(c => c.Text));
+        Assert.Equal(["Desktop", "Mobile"], r.FindAll("thead th").Select(c => c.Text));
+        Assert.Equal(["10", "5", "20", "–", "30", "15"], r.FindAll("tbody td").Select(c => c.Text));
     }
 
     [Fact]
@@ -98,7 +98,7 @@ public class ChartTests
         labels.Value = ["Apr"];
 
         Assert.Empty(r.FindAll("[data-slot=chart-tooltip]"));
-        Assert.Equal(["7"], r.FindAll("td").Select(c => c.Text));
+        Assert.Equal(["7"], r.FindAll("tbody td").Select(c => c.Text));
         Assert.Empty(r.FindAll("[data-slot=chart-legend]"));
     }
 

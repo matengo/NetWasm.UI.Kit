@@ -1,0 +1,28 @@
+<Card>
+    <CardHeader>
+        <CardTitle><h2>Visitors</h2></CardTitle>
+        <CardDescription>The last seven days.</CardDescription>
+    </CardHeader>
+    <CardContent>
+        <Tabs DefaultValue="days">
+            <TabsList aria-label="Visitors" class="w-full">
+                <TabsTrigger Value="days">By day</TabsTrigger>
+                <TabsTrigger Value="devices">By device</TabsTrigger>
+            </TabsList>
+            <TabsContent Value="days"><Chart Label="Visitors per day" Labels="@Days" Series="@Visitors" Type="@ChartType.Bar" Stacked="@(true)" ShowAxis="@(false)" ShowLegend="@(true)" class="h-56" /></TabsContent>
+            <TabsContent Value="devices"><PieChart Label="Visitors by device" Slices="@Devices" InnerRadius="@(0.6)" class="h-56" /></TabsContent>
+        </Tabs>
+    </CardContent>
+</Card>
+
+@code {
+    private static readonly string[] Days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+    private static readonly ChartSeries[] Visitors =
+    [
+        new("New", new double[] { 186, 205, 237, 173, 209, 114, 98 }),
+        new("Returning", new double[] { 80, 120, 110, 130, 90, 60, 72 }),
+    ];
+
+    private static readonly ChartSlice[] Devices = [new("Phone", 912), new("Computer", 731), new("Tablet", 241)];
+}

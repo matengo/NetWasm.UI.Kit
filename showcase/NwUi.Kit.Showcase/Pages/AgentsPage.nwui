@@ -1,0 +1,56 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Title="AI agents" Description="Tell an agent what you want to build. It finds the components and how to use them by itself.">
+    <section class="flex flex-col gap-3 text-sm leading-relaxed">
+        <h2 class="text-lg font-semibold">Start here</h2>
+        <p>Set up the Kit, and every agent that works in the app knows about it: <code class="rounded bg-muted px-1 py-0.5">init</code> adds a section to the app's <code class="rounded bg-muted px-1 py-0.5">AGENTS.md</code>.</p>
+        <CodeBlock Label="Set up the Kit" Source="@SetUp" />
+        <p>Then ask for something, for example:</p>
+        <CodeBlock Label="Something to ask for" Source="@Ask" />
+    </section>
+    <section class="flex flex-col gap-3 text-sm leading-relaxed">
+        <h2 class="text-lg font-semibold">On the command line</h2>
+        <p>An agent with a terminal looks things up offline, for the version that the app uses. So can you.</p>
+        <CodeBlock Label="Look things up" Source="@LookUp" />
+    </section>
+    <section class="flex flex-col gap-3 text-sm leading-relaxed">
+        <h2 class="text-lg font-semibold">MCP server</h2>
+        <p>The same as tools: search, view, add, apply a theme and set up an app. Put this in the app:</p>
+        <Tabs DefaultValue="vscode">
+            <TabsList aria-label="Editor or agent">
+                <TabsTrigger Value="vscode">VS Code</TabsTrigger>
+                <TabsTrigger Value="claude">Claude Code</TabsTrigger>
+                <TabsTrigger Value="cursor">Cursor</TabsTrigger>
+            </TabsList>
+            <TabsContent Value="vscode"><CodeBlock Label=".vscode/mcp.json" Source="@(Servers("servers"))" /></TabsContent>
+            <TabsContent Value="claude"><CodeBlock Label=".mcp.json" Source="@(Servers("mcpServers"))" /></TabsContent>
+            <TabsContent Value="cursor"><CodeBlock Label=".cursor/mcp.json" Source="@(Servers("mcpServers"))" /></TabsContent>
+        </Tabs>
+        <p>In VS Code the file is <code class="rounded bg-muted px-1 py-0.5">.vscode/mcp.json</code>, for Claude Code <code class="rounded bg-muted px-1 py-0.5">.mcp.json</code> and for Cursor <code class="rounded bg-muted px-1 py-0.5">.cursor/mcp.json</code>.</p>
+    </section>
+    <section class="flex flex-col gap-3 text-sm leading-relaxed">
+        <h2 class="text-lg font-semibold">Skill</h2>
+        <p>A skill is a guide that the agent reads when it needs to: how to work, what a page looks like, and what to avoid. This copies it into the app:</p>
+        <CodeBlock Label="Add the skill" Source="npx skills add matengo/NetWasm.UI.Kit" />
+        <p>Or copy <a href="https://github.com/matengo/NetWasm.UI.Kit/tree/main/skills/netwasm-ui-kit" class="underline underline-offset-4">its folder</a> to <code class="rounded bg-muted px-1 py-0.5">.github/skills</code> or <code class="rounded bg-muted px-1 py-0.5">.claude/skills</code>.</p>
+    </section>
+    <section class="flex flex-col gap-3 text-sm leading-relaxed">
+        <h2 class="text-lg font-semibold">Only the web</h2>
+        <p>This site is also Markdown, for an agent in a chat. Give it one of these addresses:</p>
+        <ul class="flex list-disc flex-col gap-1 ps-5">
+            <li><a href="llms.txt" target="_blank" class="underline underline-offset-4">llms.txt</a>: a list of everything there is.</li>
+            <li><a href="llms-full.txt" target="_blank" class="underline underline-offset-4">llms-full.txt</a>: all of it in one file.</li>
+            <li><a href="dialog.md" target="_blank" class="underline underline-offset-4">dialog.md</a>: one component. Every component's page has one, at the same address with <code class="rounded bg-muted px-1 py-0.5">.md</code> after it.</li>
+        </ul>
+    </section>
+</DocPage>
+
+@code {
+    private const string SetUp = "dotnet tool install NwUi.Cli\ndotnet nwui init";
+
+    private const string Ask = "Build a page where I see this month's sales in a chart, and a table of customers\nthat I can search. Clicking a customer opens a sheet to edit them.\nUse the NetWasm.UI Kit and its ocean theme.";
+
+    private const string LookUp = "dotnet nwui search modal\ndotnet nwui view dialog\ndotnet nwui view dashboard";
+
+    private static string Servers(string key) =>
+        "{\n  \"" + key + "\": {\n    \"nwui\": { \"command\": \"dotnet\", \"args\": [\"nwui\", \"mcp\"] }\n  }\n}";
+}

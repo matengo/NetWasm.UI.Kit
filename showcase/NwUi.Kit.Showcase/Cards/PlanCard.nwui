@@ -1,0 +1,37 @@
+<Card>
+    <CardHeader>
+        <CardTitle><h2>Choose a plan</h2></CardTitle>
+        <CardDescription>Change it whenever you like.</CardDescription>
+    </CardHeader>
+    <CardContent class="flex flex-col gap-6">
+        <RadioGroup aria-label="Plan" @bind-Value="plan">
+            <Label for="plan-starter" class="flex cursor-pointer items-start gap-3 rounded-lg border p-3 has-data-[state=checked]:border-primary has-data-[state=checked]:bg-muted">
+                <RadioGroupItem Value="starter" id="plan-starter" />
+                <span class="flex flex-col gap-1"><span class="text-sm font-medium">Starter</span><span class="text-sm font-normal text-muted-foreground">€8 per person. For small teams.</span></span>
+            </Label>
+            <Label for="plan-pro" class="flex cursor-pointer items-start gap-3 rounded-lg border p-3 has-data-[state=checked]:border-primary has-data-[state=checked]:bg-muted">
+                <RadioGroupItem Value="pro" id="plan-pro" />
+                <span class="flex flex-col gap-1"><span class="text-sm font-medium">Pro</span><span class="text-sm font-normal text-muted-foreground">€15 per person. More of everything.</span></span>
+            </Label>
+        </RadioGroup>
+        <div class="flex flex-col gap-2">
+            <div class="flex justify-between text-sm">
+                <Label for="plan-people">People</Label>
+                <span aria-hidden="true">@(people.Value.ToString())</span>
+            </div>
+            <input id="plan-people" type="range" min="1" max="50" class="w-full accent-primary" value="@(people.Value.ToString())" @oninput="@(e => people.Value = int.Parse(e.Value!))" />
+        </div>
+    </CardContent>
+    <CardFooter class="flex items-center justify-between gap-4 border-t">
+        <p class="text-sm" role="status"><span class="text-2xl font-semibold" data-testid="plan-price">€@Price</span> per month</p>
+        <Button @onclick="@(() => Toasts.Default.Success("Plan chosen", "€" + Price + " per month."))">Continue</Button>
+    </CardFooter>
+</Card>
+
+@code {
+    private readonly Signal<string> plan = new("pro");
+
+    private readonly Signal<int> people = new(8);
+
+    private string Price => ((plan.Value == "pro" ? 15 : 8) * people.Value).ToString();
+}

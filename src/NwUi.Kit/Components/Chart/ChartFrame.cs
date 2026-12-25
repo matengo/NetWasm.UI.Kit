@@ -281,7 +281,9 @@ internal sealed class ChartFrame : Component
             var cells = new Content[row.Length];
             for (var i = 0; i < row.Length; i++)
             {
-                cells[i] = i == 0 || scope == "col" ? El("th", Attr("scope", scope), Text(row[i])) : El("td", Text(row[i]));
+                // The corner over the row headings says nothing, and an empty heading would be read as one.
+                var heading = (i == 0 || scope == "col") && row[i].Length > 0;
+                cells[i] = heading ? El("th", Attr("scope", scope), Text(row[i])) : El("td", Text(row[i]));
             }
 
             return El("tr", cells);

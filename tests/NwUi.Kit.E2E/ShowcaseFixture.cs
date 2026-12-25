@@ -242,10 +242,10 @@ public abstract class PageTest : IAsyncLifetime
         Assert.True(errors.Count == 0, "Browser errors:\n" + string.Join("\n", errors));
     }
 
-    /// <summary>Navigates and waits until the Wasm app has rendered the sidebar.</summary>
+    /// <summary>Navigates and waits until the Wasm app has rendered the page.</summary>
     protected async Task OpenAsync(string path)
     {
         await Page.GotoAsync(path);
-        await Page.Locator("nav[aria-label=Components] a").First.WaitForAsync();
+        await Page.Locator("main h1").First.WaitForAsync();
     }
 }

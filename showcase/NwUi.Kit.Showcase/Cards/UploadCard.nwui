@@ -1,0 +1,44 @@
+@using NwUi.Icons
+<Card>
+    <CardHeader>
+        <CardTitle><h2>Receipts</h2></CardTitle>
+        <CardDescription>They stay in your browser.</CardDescription>
+    </CardHeader>
+    <CardContent class="flex flex-col gap-4">
+        <DropZone aria-label="Add receipts" Accept="image/*,.pdf" MaxFiles="@(5)" OnFiles="@Add" />
+        <ul class="flex flex-col gap-2 empty:hidden" aria-label="Receipts">
+            @foreach (var file in files.Value) {
+                <li @key="file" class="flex items-center gap-2 rounded-md border px-3 py-2 text-sm">
+                    <Icon Of="@Lucide.File" class="size-4 shrink-0 text-muted-foreground" />
+                    <span class="min-w-0 flex-1 truncate">@file</span>
+                    <Button Variant="ghost" Size="icon" class="-my-1 shrink-0" aria-label="@("Remove " + file)" @onclick="@(() => Remove(file))"><Icon Of="@Lucide.X" /></Button>
+                </li>
+            }
+        </ul>
+    </CardContent>
+</Card>
+
+@code {
+    private readonly Signal<string[]> files = new(["train-to-paris.pdf"]);
+
+    private void Add(IReadOnlyList<BrowserFile> added)
+    {
+        var all = new List<string>(files.Peek());
+        foreach (var file in added)
+        {
+            if (!all.Contains(file.Name))
+            {
+                all.Add(file.Name);
+            }
+        }
+
+        files.Value = [.. all];
+    }
+
+    private void Remove(string name)
+    {
+        var all = new List<string>(files.Peek());
+        all.Remove(name);
+        files.Value = [.. all];
+    }
+}
