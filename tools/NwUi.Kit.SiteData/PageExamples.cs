@@ -53,7 +53,7 @@ internal static partial class PageExamples
     [GeneratedRegex("""\n@code \{\n(?<body>.*)\n\}""", RegexOptions.Singleline)]
     private static partial Regex Code();
 
-    [GeneratedRegex("""(?<name>\w+)(\(.*?\))? =""")]
+    [GeneratedRegex("""(?<name>\w+)(\(.*?\))? =|(?<name>\w+)\(.*?\)\n""")]
     private static partial Regex MemberName();
 
     [GeneratedRegex("""\sdata-testid="[^"]*"(?=[\s>/])""")]

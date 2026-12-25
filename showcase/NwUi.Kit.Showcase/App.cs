@@ -125,7 +125,7 @@ public sealed class App : Component
                             // Floating panels read the direction when they are built, so the page is rebuilt for a new one.
                             ChildContent = new Slot(() => DynamicComponent(() => rtl.Value ? RightToLeft : LeftToRight)),
                         }))),
-            new Toaster());
+            new Toaster { Position = new Prop<string>(() => SiteTheme.ToastPosition.Value ?? "bottom-end") });
     }
 
     private static readonly Func<Component> LeftToRight = () => new PageRoutes();

@@ -9,6 +9,9 @@ internal static class SiteTheme
 {
     public static Signal<bool> Dark { get; } = new(SiteJs.IsDark());
 
+    /// <summary>Where the toasts are, for the toast page to change.</summary>
+    public static Signal<string?> ToastPosition { get; } = new("bottom-end");
+
     public static Signal<Theme> Current { get; } = new(Theme.Parse(SiteJs.KitTheme(), out _) ?? new Theme());
 
     public static void Use(Theme theme)
