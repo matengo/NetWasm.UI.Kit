@@ -3,6 +3,7 @@
   "name": "sheet",
   "title": "Sheet",
   "description": "A dialog that slides in from an edge of the screen: end, start, top or bottom.",
+  "keywords": ["drawer", "sidebar", "panel", "modal"],
   "files": [
     "Sheet.cs"
   ],

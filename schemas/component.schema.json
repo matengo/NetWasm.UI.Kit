@@ -11,6 +11,12 @@
     "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "Registry name: the folder name in lower case." },
     "title": { "type": "string", "description": "Display name; the folder name." },
     "description": { "type": "string" },
+    "keywords": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+      "description": "Other words people look for it by, in the singular, such as modal for a dialog."
+    },
     "files": {
       "type": "array",
       "minItems": 1,

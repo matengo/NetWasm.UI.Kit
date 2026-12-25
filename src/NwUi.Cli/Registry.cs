@@ -12,7 +12,8 @@ internal sealed record ComponentManifest(
     string Description,
     string[] Files,
     ComponentDependencies Dependencies,
-    string[] RegistryDependencies);
+    string[] RegistryDependencies,
+    string[]? Keywords = null);
 
 internal sealed record ComponentDependencies(string[] Nuget);
 

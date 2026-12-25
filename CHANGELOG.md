@@ -5,6 +5,22 @@ are part of `NwUi.Cli`. The format follows [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added
+
+- **Charts**: `Chart` for lines, areas, bars and combinations, `ScatterChart`, `PieChart`, `RadarChart`, `RadialChart` and
+  `Sparkline`. They follow the theme, animate, work with the keyboard and have a table for screen readers.
+- **Ready-made themes**: `nwui themes` lists them and `nwui apply ocean` uses one. Add your own with a
+  [pull request](CONTRIBUTING.md#adding-a-theme), or `nwui apply` a file. The site has a list to pick from on every page.
+- **For AI agents**: `nwui search`, `nwui view` and `nwui info`, the MCP server `nwui mcp`, a section in the app's `AGENTS.md`
+  from `init`, a skill, and `llms.txt` with Markdown for every component. See [docs/agents.md](docs/agents.md).
+- `Toasts` has `Success`, `Info`, `Warning`, `Error`, `Loading`, `Update` and `Track`, which follows a task.
+- The site has a menu with Docs, Components, Examples, Themes and Charts, and examples on its first page.
+
+### Changed
+
+- Toasts stack in the manner of Sonner, spread out while the pointer or focus is on them, and can be swiped away.
+- The accent's hue also gives the chart colours, `--chart-1` to `--chart-5`.
+
 ## [0.1.0]
 
 The first stable release. It needs NetWasm.UI 0.23 and the .NET SDK 10.0.303. Until 1.0, a new minor

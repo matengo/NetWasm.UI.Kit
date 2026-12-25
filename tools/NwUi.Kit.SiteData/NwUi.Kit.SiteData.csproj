@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    Runs before the showcase compiles: writes the examples' source and the parameter tables as C#, and the
-    registry as JSON for the site's /r/ folder.
+    Runs before the showcase compiles: writes the examples' source, the parameter tables and the themes as C#,
+    the registry as JSON for the site's /r/ folder, and llms.txt with Markdown for AI agents.
   -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>

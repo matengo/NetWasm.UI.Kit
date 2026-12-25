@@ -8,7 +8,7 @@ internal sealed partial class Commands(Registry registry, Host host, TextWriter 
     private const string KitCss = "styles/kit.css";
     private const string ThemeCss = "styles/theme.css";
 
-    public int Init(string? projectPath, string? ns, string? directory, bool overwrite)
+    public int Init(string? projectPath, string? ns, string? directory, bool overwrite, bool agents = true)
     {
         var project = AppProject.Open(projectPath);
         project.CheckNwUi(registry.NwUiRange);
@@ -40,6 +40,11 @@ internal sealed partial class Commands(Registry registry, Host host, TextWriter 
         {
             project.AddPackage("NwUi.Tailwind", registry.Version, privateAssets: true);
             output.WriteLine($"  added    NwUi.Tailwind {registry.Version} to {Path.GetFileName(project.FilePath)}");
+        }
+
+        if (agents)
+        {
+            AddAgentInstructions(project, state);
         }
 
         state.Version = registry.Version;
@@ -252,6 +257,19 @@ internal sealed partial class Commands(Registry registry, Host host, TextWriter 
         var href = html.Contains("<base ", StringComparison.OrdinalIgnoreCase) ? "app.css" : "/app.css";
         File.WriteAllText(index, html.Insert(head, $"  <link rel=\"stylesheet\" href=\"{href}\" />\n"));
         Report(WriteResult.Updated, "wwwroot/index.html");
+    }
+
+    /// <summary>Tells AI coding agents about the Kit. The file is the app's own, so it is not in nwui.json.</summary>
+    private void AddAgentInstructions(AppProject project, KitState state)
+    {
+        var path = Path.Combine(project.Directory, AgentInstructions.FileName);
+        var before = File.Exists(path) ? File.ReadAllText(path) : null;
+        var after = AgentInstructions.Update(before, state);
+        if (after != before)
+        {
+            File.WriteAllText(path, after);
+            Report(before is null ? WriteResult.Created : WriteResult.Updated, AgentInstructions.FileName);
+        }
     }
 
     private void Report(WriteResult result, string file) => output.WriteLine(result switch

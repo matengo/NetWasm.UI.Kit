@@ -3,6 +3,7 @@
   "name": "select",
   "title": "Select",
   "description": "Picks one value from a list: trigger, value, content, items, groups.",
+  "keywords": ["dropdown", "picker", "option", "choice"],
   "files": [
     "Select.cs"
   ],

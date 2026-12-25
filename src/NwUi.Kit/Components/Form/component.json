@@ -3,6 +3,7 @@
   "name": "form",
   "title": "Form",
   "description": "The parts of a form field: label, control, description and error message, tied together.",
+  "keywords": ["validation", "field", "error"],
   "files": [
     "Form.cs"
   ],

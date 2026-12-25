@@ -1,3 +1,4 @@
+@* A dashboard with key figures, a chart and a table with a menu on every row. *@
 @using System
 @using NwUi.Icons
 <div class="flex flex-col gap-6">

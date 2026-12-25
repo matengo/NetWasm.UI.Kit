@@ -9,6 +9,8 @@ on:
       - "showcase/**"
       - "src/**"
       - "tools/**"
+      - "themes/**"
+      - "skills/**"
       - "*.props"
       - "global.json"
       - ".github/workflows/pages.yml"

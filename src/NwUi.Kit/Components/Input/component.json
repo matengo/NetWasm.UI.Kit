@@ -3,6 +3,7 @@
   "name": "input",
   "title": "Input",
   "description": "A text input that binds to a Signal or a Field.",
+  "keywords": ["text", "textbox", "field", "email", "password", "search"],
   "files": [
     "Input.cs"
   ],

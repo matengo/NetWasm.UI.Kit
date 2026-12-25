@@ -3,6 +3,7 @@
   "name": "radiogroup",
   "title": "RadioGroup",
   "description": "Native radio buttons, controlled or uncontrolled.",
+  "keywords": ["radio", "option", "choice"],
   "files": [
     "RadioGroup.cs"
   ],

@@ -3,6 +3,7 @@
   "name": "dialog",
   "title": "Dialog",
   "description": "A modal dialog on the native dialog element: trigger, content, header, footer, title, description, close.",
+  "keywords": ["modal", "popup", "window", "overlay"],
   "files": [
     "Dialog.cs"
   ],

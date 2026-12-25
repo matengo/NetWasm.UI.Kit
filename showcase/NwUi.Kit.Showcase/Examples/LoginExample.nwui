@@ -1,3 +1,4 @@
+@* A sign-in form with validation, an answer from the server, and a link to get a new password. *@
 @using System
 <div class="mx-auto flex max-w-sm flex-col gap-6">
     <Card>

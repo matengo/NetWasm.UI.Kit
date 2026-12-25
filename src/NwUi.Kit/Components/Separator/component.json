@@ -3,6 +3,7 @@
   "name": "separator",
   "title": "Separator",
   "description": "A horizontal or vertical dividing line.",
+  "keywords": ["divider", "line", "hr"],
   "files": [
     "Separator.nwui"
   ],

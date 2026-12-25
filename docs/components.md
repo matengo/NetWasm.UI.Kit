@@ -104,9 +104,11 @@ focus, keyboard, placement and dismissal; the Kit adds classes and `data-slot`.
 
 ## Checklist
 
-1. The component folder with its sources and a `component.json` (a test checks that it matches).
+1. The component folder with its sources and a `component.json` (a test checks that it matches). Its `keywords` are other
+   words for the component, such as `modal` for Dialog; `nwui search` finds it by them.
 2. A `/// <summary>` on every component and parameter: the site shows them, and its build fails without.
-3. A page in `showcase/NwUi.Kit.Showcase/Pages/` and an entry in `App.cs`'s `Pages`.
+3. A page in `showcase/NwUi.Kit.Showcase/Pages/` and an entry in `App.cs`'s `Pages`. `nwui view` shows its examples too, each
+   with the members of `@code` that it mentions.
 4. Tests in `tests/NwUi.Kit.Tests` for variants, attribute pass-through and behaviour.
 5. The path in `AccessibilityTests.Pages`, and a browser test for keyboard and focus.
 6. A row in the README's component table.

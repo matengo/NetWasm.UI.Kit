@@ -11,12 +11,23 @@ internal static class CommandLine
             --namespace <name>   The components' namespace (default: <app>.Components.UI)
             --dir <folder>       The components' folder (default: Components/UI)
             --overwrite          Replace styles/kit.css even if you changed it
+            --no-agents          Do not write about the Kit in AGENTS.md, for AI agents
+
+          search [words]       Find components, whole-page examples and themes, such as: search modal
+            --json               For programs
+
+          view <name>          Show a component's examples and parameters, a whole-page example or a theme
+            --source             And the component's source
+            --json               For programs
 
           add <component...>   Copy components, and what they need, into the app
             --all                Every component
             --overwrite          Replace the named components even if you changed them
 
           list [@registry]     Show the components, and which ones the app has
+
+          info                 Show how the Kit is set up in the app
+            --json               For programs
 
           diff [component...]  Show which files differ from this version of the Kit, or, with components
                                (or kit.css), what taking this version's files would change
@@ -43,6 +54,8 @@ internal static class CommandLine
           registry list
           registry build <folder> <output>
                                Make a registry of your own components
+
+          mcp                  Serve the commands to an AI agent (Model Context Protocol)
 
         The commands work on the project in this folder. Use --project <path> for another.
         --version shows the version.
@@ -78,12 +91,43 @@ internal static class CommandLine
 
             case "init":
             {
-                var (values, flags, _) = Parse(args, ["--project", "--namespace", "--dir"], ["--overwrite"], takesNames: false);
+                var (values, flags, _) = Parse(args, ["--project", "--namespace", "--dir"], ["--overwrite", "--no-agents"], takesNames: false);
                 return commands.Init(
                     values.GetValueOrDefault("--project"),
                     values.GetValueOrDefault("--namespace"),
                     values.GetValueOrDefault("--dir"),
-                    flags.Contains("--overwrite"));
+                    flags.Contains("--overwrite"),
+                    agents: !flags.Contains("--no-agents"));
+            }
+
+            case "search":
+            {
+                var (_, flags, words) = Parse(args, ["--project"], ["--json"], takesNames: true);
+                return commands.Search(words, flags.Contains("--json"));
+            }
+
+            case "view":
+            {
+                var (values, flags, names) = Parse(args, ["--project"], ["--json", "--source"], takesNames: true);
+                return names is [var name]
+                    ? commands.View(values.GetValueOrDefault("--project"), name, flags.Contains("--json"), flags.Contains("--source"))
+                    : throw new CliException("Usage: dotnet nwui view <name>, such as dialog");
+            }
+
+            case "info":
+            {
+                var (values, flags, _) = Parse(args, ["--project"], ["--json"], takesNames: false);
+                return commands.Info(values.GetValueOrDefault("--project"), flags.Contains("--json"));
+            }
+
+            case "mcp":
+            {
+                Parse(args, [], [], takesNames: false);
+
+                // The protocol is UTF-8 whatever the console is.
+                using var questions = new StreamReader(Console.OpenStandardInput());
+                using var answers = new StreamWriter(Console.OpenStandardOutput());
+                return new McpServer(host).Run(questions, answers);
             }
 
             case "add":

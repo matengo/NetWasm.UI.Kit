@@ -3,6 +3,7 @@
   "name": "badge",
   "title": "Badge",
   "description": "A small label with variants (default, secondary, destructive, outline).",
+  "keywords": ["tag", "chip", "pill", "status"],
   "files": [
     "Badge.nwui"
   ],
