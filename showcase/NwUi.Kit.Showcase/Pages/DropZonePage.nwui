@@ -1,0 +1,53 @@
+@using System
+@using FileValidators = NetWasm.UI.Primitives.FileValidators
+@using NwUi.Icons
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="dropzone" Title="Drop Zone" Description="An area to drop files on, with a button that opens the file picker.">
+    <Example Title="A list of files" class="flex-col">
+        <DropZone Accept="image/*,.pdf" MaxFiles="@(5)" OnFiles="@Add" class="max-w-md" />
+        <ul class="flex w-full max-w-md flex-col gap-2" data-testid="files">
+            @foreach (var item in files.Value) {
+                <li @key="item.File" class="flex items-center gap-3 rounded-md border px-3 py-2 text-sm">
+                    <Icon Of="@Lucide.File" class="size-4 shrink-0 text-muted-foreground" />
+                    <span class="min-w-0 flex-1 truncate">@item.File.Name</span>
+                    <span class="@(item.Error is null ? "text-muted-foreground" : "text-destructive")">@(item.Error ?? Size(item.File))</span>
+                </li>
+            }
+        </ul>
+    </Example>
+    <Example Title="One file, own text">
+        <DropZone Multiple="@(false)" class="max-w-md">
+            <template slot="Browse">Choose a picture</template>
+            <Icon Of="@Lucide.Image" class="size-6" />
+            <p>Drop your profile picture here</p>
+        </DropZone>
+    </Example>
+    <Example Title="Disabled">
+        <DropZone Disabled="@(true)" class="max-w-md" />
+    </Example>
+</DocPage>
+
+@code {
+    private sealed record Item(BrowserFile File, string? Error);
+
+    private static readonly Validator<BrowserFile?>[] Checks =
+    [
+        FileValidators.Accept("image/*,.pdf", "Not an image or PDF"),
+        FileValidators.MaxFileSize(5_000_000, "Larger than 5 MB"),
+    ];
+
+    private readonly Signal<IReadOnlyList<Item>> files = new(Array.Empty<Item>());
+
+    private void Add(IReadOnlyList<BrowserFile> added)
+    {
+        var items = new List<Item>(files.Peek());
+        foreach (var file in added)
+        {
+            items.Add(new Item(file, Checks[0](file) ?? Checks[1](file)));
+        }
+
+        files.Value = items;
+    }
+
+    private static string Size(BrowserFile file) => (file.Size + 1023) / 1024 + " KB";
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "command",
+  "title": "Command",
+  "description": "A searchable list of commands, on the page or as a command palette in a dialog.",
+  "files": [
+    "Command.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Icons",
+      "NwUi.Primitives"
+    ]
+  },
+  "registryDependencies": []
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "form",
+  "title": "Form",
+  "description": "The parts of a form field: label, control, description and error message, tied together.",
+  "files": [
+    "Form.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi"
+    ]
+  },
+  "registryDependencies": [
+    "label"
+  ]
+}

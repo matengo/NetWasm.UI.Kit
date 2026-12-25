@@ -1,0 +1,63 @@
+@using NetWasm.UI.Dom
+@using NwUi.Icons
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="command" Title="Command" Description="A searchable list of commands, on the page or as a command palette in a dialog.">
+    <Example Title="On the page" class="flex-col">
+        <Command Label="Commands" class="max-w-md border shadow-sm">
+            <CommandInput placeholder="Type a command or search" />
+            <CommandList>
+                <CommandEmpty>No command matches.</CommandEmpty>
+                <CommandGroup Heading="Suggestions">
+                    <CommandItem Value="Calendar" Keywords="@(["date", "meeting"])" OnSelect="@Run"><Icon Of="@Lucide.Calendar" />Calendar</CommandItem>
+                    <CommandItem Value="Calculator" OnSelect="@Run"><Icon Of="@Lucide.Calculator" />Calculator</CommandItem>
+                    <CommandItem Value="Rocket launch" Disabled="@(true)"><Icon Of="@Lucide.Rocket" />Rocket launch</CommandItem>
+                </CommandGroup>
+                <CommandSeparator />
+                <CommandGroup Heading="Settings">
+                    <CommandItem Value="Profile" OnSelect="@Run"><Icon Of="@Lucide.User" />Profile<CommandShortcut>⌘P</CommandShortcut></CommandItem>
+                    <CommandItem Value="Billing" OnSelect="@Run"><Icon Of="@Lucide.CreditCard" />Billing<CommandShortcut>⌘B</CommandShortcut></CommandItem>
+                </CommandGroup>
+            </CommandList>
+        </Command>
+        <p class="text-sm text-muted-foreground" data-testid="command-state">@(ran.Value)</p>
+    </Example>
+    <Example Title="Command palette">
+        <Button Variant="outline" data-testid="open-palette" @onclick="@(() => open.Value = true)">
+            Open the palette <kbd class="rounded border bg-muted px-1.5 font-mono text-xs text-muted-foreground">Ctrl K</kbd>
+        </Button>
+        <CommandDialog @bind-Open="open" Label="Command palette">
+            <CommandInput placeholder="Where to?" />
+            <CommandList>
+                <CommandEmpty>Nothing by that name.</CommandEmpty>
+                <CommandItem Value="Getting started" OnSelect="@(_ => Go("/"))" />
+                <CommandItem Value="Button" OnSelect="@(_ => Go("/button"))" />
+                <CommandItem Value="Combobox" OnSelect="@(_ => Go("/combobox"))" />
+            </CommandList>
+        </CommandDialog>
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<string> ran = new("Pick a command.");
+
+    private readonly Signal<bool> open = new(false);
+
+    private void Run(string name) => ran.Value = "Ran: " + name;
+
+    private void Go(string path)
+    {
+        open.Value = false;
+        Router.Current?.Navigate(path);
+    }
+
+    partial void OnInit() =>
+        OnMount(() => OnDocument("keydown", OnKey, ListenerFlags.PreventDefaultKeys, null, "Ctrl+K Meta+K"));
+
+    private void OnKey(DomEvent e)
+    {
+        if (e.Key is "k" or "K" && (e.Ctrl || e.Meta))
+        {
+            open.Value = !open.Peek();
+        }
+    }
+}

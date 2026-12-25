@@ -1,7 +1,19 @@
 # Changelog
 
-`NwUi.Cli` and `NwUi.Tailwind` are released together, with one version. The components are part of
-`NwUi.Cli`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+`NwUi.Cli`, `NwUi.Icons` and `NwUi.Tailwind` are released together, with one version. The components
+are part of `NwUi.Cli`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+
+- **`NwUi.Icons`**, all 2,212 [Lucide](https://lucide.dev) icons as C#. A published app only contains the
+  ones it uses. The components use it too, and `add` adds the package.
+- **5 components**: Combobox (with MultiCombobox), Command, Drop Zone, Form and Toast.
+
+### Changed
+
+- `--muted-foreground` is slightly darker in light mode, so that text on `--muted` meets WCAG AA.
 
 ## [0.1.0-preview.1]
 

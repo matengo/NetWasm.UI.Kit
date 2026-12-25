@@ -14,8 +14,8 @@ public sealed class AccessibilityTests(ShowcaseFixture app) : PageTest(app)
     private static readonly string[] Pages =
     [
         "/", "/accordion", "/alert", "/alertdialog", "/badge", "/button", "/card", "/checkbox", "/collapsible",
-        "/dialog", "/direction", "/dropdownmenu", "/input", "/label", "/popover", "/radiogroup", "/select", "/separator",
-        "/sheet", "/skeleton", "/switch", "/tabs", "/textarea", "/tooltip",
+        "/combobox", "/command", "/dialog", "/direction", "/dropdownmenu", "/dropzone", "/form", "/input", "/label", "/popover", "/radiogroup", "/select", "/separator",
+        "/sheet", "/skeleton", "/switch", "/tabs", "/textarea", "/toast", "/tooltip",
     ];
 
     // ToHaveClassAsync with a string compares the whole class attribute; this matches the token only.
@@ -67,11 +67,15 @@ public sealed class AccessibilityTests(ShowcaseFixture app) : PageTest(app)
 
     [Theory]
     [InlineData("/alertdialog", "[data-slot=alert-dialog-trigger]", "[role=alertdialog]")]
+    [InlineData("/combobox", "[data-slot=combobox-input]", "[role=listbox]")]
+    [InlineData("/combobox", "[data-slot=multi-combobox-input]", "[data-slot=multi-combobox-content]")]
+    [InlineData("/command", "[data-testid=open-palette]", "dialog[open]")]
     [InlineData("/dialog", "[data-slot=dialog-trigger]", "dialog[open]")]
     [InlineData("/dropdownmenu", "[data-slot=dropdown-menu-trigger]", "[role=menu]")]
     [InlineData("/popover", "[data-slot=popover-trigger]", "[data-slot=popover-content]")]
     [InlineData("/select", "[data-slot=select-trigger]", "[role=listbox]")]
     [InlineData("/sheet", "[data-slot=sheet-trigger]", "dialog[open]")]
+    [InlineData("/toast", "main button:has-text('Message')", "[data-slot=toast]")]
     [InlineData("/tooltip", "[data-slot=tooltip-trigger]", "[role=tooltip]")]
     public async Task Open_overlay_has_no_axe_violations(string path, string trigger, string panel)
     {
@@ -89,7 +93,7 @@ public sealed class AccessibilityTests(ShowcaseFixture app) : PageTest(app)
             await first.FocusAsync();
             if (path != "/tooltip")
             {
-                await Page.Keyboard.PressAsync("Enter");
+                await Page.Keyboard.PressAsync(path == "/combobox" ? "ArrowDown" : "Enter");
             }
 
             await Assertions.Expect(Page.Locator(panel).First).ToBeVisibleAsync();

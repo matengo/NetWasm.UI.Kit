@@ -2,6 +2,7 @@ using System;
 using NetWasm.UI;
 using NetWasm.UI.Reactive;
 using NetWasm.UI.Routing;
+using NwUi.Icons;
 using NwUi.Kit.Showcase.Pages;
 using NwUi.Kit.Showcase.Shared;
 using static NetWasm.UI.Html;
@@ -24,9 +25,13 @@ public sealed class App : Component
         ("/card", "Card", () => new CardPage().Render()),
         ("/checkbox", "Checkbox", () => new CheckboxPage().Render()),
         ("/collapsible", "Collapsible", () => new CollapsiblePage().Render()),
+        ("/combobox", "Combobox", () => new ComboboxPage().Render()),
+        ("/command", "Command", () => new CommandPage().Render()),
         ("/dialog", "Dialog", () => new DialogPage().Render()),
         ("/direction", "Direction Provider", () => new DirectionPage().Render()),
         ("/dropdownmenu", "Dropdown Menu", () => new DropdownMenuPage().Render()),
+        ("/dropzone", "Drop Zone", () => new DropZonePage().Render()),
+        ("/form", "Form", () => new FormPage().Render()),
         ("/input", "Input", () => new InputPage().Render()),
         ("/label", "Label", () => new LabelPage().Render()),
         ("/popover", "Popover", () => new PopoverPage().Render()),
@@ -38,6 +43,7 @@ public sealed class App : Component
         ("/switch", "Switch", () => new SwitchPage().Render()),
         ("/tabs", "Tabs", () => new TabsPage().Render()),
         ("/textarea", "Textarea", () => new TextareaPage().Render()),
+        ("/toast", "Toast", () => new ToastPage().Render()),
         ("/tooltip", "Tooltip", () => new TooltipPage().Render()),
     ];
 
@@ -78,7 +84,7 @@ public sealed class App : Component
                     {
                         Variant = "ghost",
                         Size = "icon",
-                        ChildContent = new Slot(() => Span(Text(() => dark.Value ? "☀" : "☾"))),
+                        ChildContent = new Slot(() => new Icon { Of = new Prop<IconData>(() => dark.Value ? Lucide.Sun : Lucide.Moon) }),
                         Attributes =
                         [
                             Attr("data-testid", "theme-toggle"),
@@ -106,7 +112,8 @@ public sealed class App : Component
 
                             // Floating panels read the direction when they are built, so the page is rebuilt for a new one.
                             ChildContent = new Slot(() => DynamicComponent(() => rtl.Value ? RightToLeft : LeftToRight)),
-                        }))));
+                        }))),
+            new Toaster());
     }
 
     private static readonly Func<Component> LeftToRight = () => new PageRoutes();

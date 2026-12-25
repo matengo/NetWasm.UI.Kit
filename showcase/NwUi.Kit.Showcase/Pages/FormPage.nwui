@@ -1,0 +1,80 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="form" Title="Form" Description="The parts of a form field: label, control, description and error message, tied together.">
+    <Example Title="Sign up" class="flex-col">
+        <form novalidate class="flex w-full max-w-sm flex-col gap-6" @onsubmit="@(() => form.Submit(Save))">
+            <FormItem For="@email">
+                <FormLabel>Email</FormLabel>
+                <Input Field="@email" type="email" autocomplete="email" />
+                <FormDescription>We only use it to sign you in.</FormDescription>
+                <FormMessage />
+            </FormItem>
+            <FormItem For="@bio">
+                <FormLabel>About you</FormLabel>
+                <Textarea Field="@bio" rows="3" />
+                <FormMessage />
+            </FormItem>
+            <FormItem For="@terms">
+                <div class="flex items-center gap-2">
+                    <Checkbox Field="@terms" />
+                    <FormLabel>I accept the terms</FormLabel>
+                </div>
+                <FormMessage />
+            </FormItem>
+            <Button type="submit" class="self-start">Sign up</Button>
+        </form>
+        <p class="text-sm text-muted-foreground" role="status" data-testid="form-state">@(saved.Value)</p>
+    </Example>
+    <Example Title="With a select">
+        <form novalidate class="flex w-full max-w-sm flex-col gap-6" @onsubmit="@(() => order.Submit(Order))">
+            <FormItem For="@size">
+                <FormLabel>Size</FormLabel>
+                <Select @bind-Value="picked" OnValueChange="@Pick">
+                    <SelectTrigger class="w-full" @attributes="FieldAttributes(size)"><SelectValue Placeholder="Pick a size" /></SelectTrigger>
+                    <SelectContent aria-label="Size">
+                        <SelectItem Value="s" TextValue="Small" />
+                        <SelectItem Value="m" TextValue="Medium" />
+                        <SelectItem Value="l" TextValue="Large" />
+                    </SelectContent>
+                </Select>
+                <FormMessage />
+            </FormItem>
+            <Button type="submit" class="self-start">Order</Button>
+        </form>
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Form form = new();
+
+    private Field<string> email = null!;
+
+    private Field<string> bio = null!;
+
+    private Field<bool> terms = null!;
+
+    private readonly Signal<string> saved = new("");
+
+    private readonly Form order = new();
+
+    private Field<string> size = null!;
+
+    private readonly Signal<string?> picked = new(null);
+
+    partial void OnInit()
+    {
+        email = form.Field("", Validators.Required("Enter your email."), Validators.Email("That is not an email address."));
+        bio = form.Field("", Validators.MaxLength(200, "Keep it under 200 characters."));
+        terms = form.Field(false, Validators.MustBeChecked("You need to accept the terms."));
+        size = order.Field("", Validators.Required("Pick a size."));
+    }
+
+    private void Save() => saved.Value = "Signed up as " + email.Value + ".";
+
+    private void Pick(string value)
+    {
+        size.Value = value;
+        size.MarkTouched();
+    }
+
+    private void Order() => Toasts.Default.Success("Ordered", "Size " + size.Value + " is on its way.");
+}
