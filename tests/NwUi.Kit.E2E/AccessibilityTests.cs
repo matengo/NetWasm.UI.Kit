@@ -13,7 +13,7 @@ public sealed class AccessibilityTests(ShowcaseFixture app) : PageTest(app)
 {
     private static readonly string[] Pages =
     [
-        "/", "/accordion", "/alert", "/alertdialog", "/badge", "/button", "/card", "/checkbox", "/collapsible",
+        "/", "/accordion", "/alert", "/alertdialog", "/badge", "/button", "/card", "/chart", "/charts", "/checkbox", "/collapsible",
         "/combobox", "/command", "/dialog", "/direction", "/dropdownmenu", "/dropzone", "/form", "/input", "/label", "/popover", "/radiogroup", "/select", "/separator",
         "/sheet", "/skeleton", "/switch", "/tabs", "/textarea", "/toast", "/tooltip",
         "/themes", "/icons", "/examples/login", "/examples/dashboard", "/examples/settings", "/examples/tasks",

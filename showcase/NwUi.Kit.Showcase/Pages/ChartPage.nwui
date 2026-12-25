@@ -1,0 +1,66 @@
+@using System
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="chart" Title="Chart" Description="Line, area, bar, scatter, pie, radar and radial charts, and sparklines, drawn as SVG in the theme's colours.">
+    <section class="flex flex-col gap-3 text-sm leading-relaxed">
+        <p>Point at a chart, or focus it and press the arrow keys, to read its values. Click a name in the legend to hide it. Screen readers get the same numbers as a table. There is no chart library and no JavaScript in it. <Link href="/charts" class="underline underline-offset-4">The charts page</Link> has many more.</p>
+    </section>
+    <Example Title="Line">
+        <Chart Label="Visitors per month" Labels="@Months" Series="@Visitors" class="h-64" />
+    </Example>
+    <Example Title="Bars with a line">
+        <Chart Label="Sales and target" Labels="@Months" Series="@Sales" Type="@ChartType.Bar" Format="@Euro" class="h-64" />
+    </Example>
+    <Example Title="New values">
+        <Chart Label="Requests per second" Labels="@Hours" Series="@(new Prop<ChartSeries[]>(() => requests.Value))" Type="@ChartType.Area" Max="@Most" class="h-64" />
+        <Button Variant="outline" @onclick="Measure">Measure again</Button>
+    </Example>
+    <Example Title="Pie">
+        <PieChart Label="Visitors by browser" Slices="@Browsers" />
+    </Example>
+    <Example Title="Sparkline">
+        <div class="flex w-48 flex-col gap-1">
+            <p class="text-sm text-muted-foreground">Signed in now</p>
+            <p class="text-2xl font-semibold tabular-nums">1,284</p>
+            <Sparkline Label="Signed in, the last ten hours: rising" Values="@SignedIn" />
+        </div>
+    </Example>
+</DocPage>
+
+@code {
+    private static readonly string[] Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+
+    private static readonly ChartSeries[] Visitors =
+    [
+        new("Desktop", new double[] { 186, 305, 237, 173, 309, 414 }),
+        new("Mobile", new double[] { 80, 200, 120, 190, 130, 240 }),
+    ];
+
+    private static readonly ChartSeries[] Sales =
+    [
+        new("Sales", new double[] { 4200, 5100, 4800, 6300, 5900, 7200 }),
+        new("Target", new double[] { 4500, 4800, 5200, 5600, 6000, 6400 }) { Type = ChartType.Line },
+    ];
+
+    private static readonly Func<double, string> Euro = v => "€" + v.ToString();
+
+    private static readonly string[] Hours = ["08", "09", "10", "11", "12", "13", "14", "15"];
+
+    private static readonly double? Most = 100;
+
+    private readonly Signal<ChartSeries[]> requests = new([new("Requests", new double[] { 24, 41, 62, 58, 47, 66, 81, 72 })]);
+
+    private void Measure() => requests.Value = [new("Requests", Random8())];
+
+    private static double[] Random8() => [Random.Shared.Next(10, 95), Random.Shared.Next(10, 95), Random.Shared.Next(10, 95), Random.Shared.Next(10, 95), Random.Shared.Next(10, 95), Random.Shared.Next(10, 95), Random.Shared.Next(10, 95), Random.Shared.Next(10, 95)];
+
+    private static readonly ChartSlice[] Browsers =
+    [
+        new("Chrome", 275),
+        new("Safari", 200),
+        new("Firefox", 187),
+        new("Edge", 173),
+        new("Other", 90),
+    ];
+
+    private static readonly double[] SignedIn = [820, 790, 860, 910, 900, 1020, 1100, 1060, 1190, 1284];
+}

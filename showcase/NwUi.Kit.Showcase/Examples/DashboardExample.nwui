@@ -39,17 +39,7 @@
             <CardTitle>Orders per @(Month ? "week" : "day")</CardTitle>
         </CardHeader>
         <CardContent>
-            <ul class="flex h-48 items-end gap-2">
-                @foreach (var bar in bars.Value) {
-                    <li @key="bar.Label" class="flex h-full min-w-0 flex-1 flex-col items-center gap-2 text-xs">
-                        <span class="tabular-nums">@(bar.Orders)</span>
-                        <div class="flex min-h-0 w-full flex-1 items-end">
-                            <div class="w-full rounded-md bg-primary" style="@("height:" + bar.Percent + "%")"></div>
-                        </div>
-                        <span class="text-muted-foreground">@(bar.Label)</span>
-                    </li>
-                }
-            </ul>
+            <Chart Label="@("Orders per " + (Month ? "week" : "day"))" Labels="@(new Prop<string[]>(() => Month ? Weeks : Days))" Series="@(new Prop<ChartSeries[]>(() => Month ? PerWeek : PerDay))" Type="@ChartType.Bar" ShowValues="@(true)" ShowAxis="@(false)" class="h-56" />
         </CardContent>
     </Card>
     <Card>
@@ -104,38 +94,21 @@
         new("Katherine Johnson", "€36.20"),
     ]);
 
-    private Computed<Bar[]> bars = null!;
+    private static readonly string[] Days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+    private static readonly ChartSeries[] PerDay = [new("Orders", new double[] { 38, 45, 41, 52, 61, 33, 17 })];
+
+    private static readonly string[] Weeks = ["Week 1", "Week 2", "Week 3", "Week 4"];
+
+    private static readonly ChartSeries[] PerWeek = [new("Orders", new double[] { 268, 311, 338, 287 })];
 
     private bool Month => period.Value == "month";
-
-    partial void OnInit() => bars = new(() => Month
-        ? Bars(["Week 1", "Week 2", "Week 3", "Week 4"], [268, 311, 338, 287])
-        : Bars(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], [38, 45, 41, 52, 61, 33, 17]));
-
-    private static Bar[] Bars(string[] labels, int[] counts)
-    {
-        var most = 0;
-        foreach (var count in counts)
-        {
-            most = Math.Max(most, count);
-        }
-
-        var result = new Bar[counts.Length];
-        for (var i = 0; i < counts.Length; i++)
-        {
-            result[i] = new Bar(labels[i], counts[i], counts[i] * 100 / most);
-        }
-
-        return result;
-    }
 
     private void Cancel(Order order)
     {
         orders.Value = orders.Value.FindAll(o => o != order);
         Toasts.Default.Show("Order cancelled", order.Customer + " gets an email.");
     }
-
-    private sealed record Bar(string Label, int Orders, int Percent);
 
     private sealed class Order(string customer, string total)
     {

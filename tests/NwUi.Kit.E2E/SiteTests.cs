@@ -173,12 +173,12 @@ public sealed class SiteTests(ShowcaseFixture app) : PageTest(app)
         var example = Page.GetByTestId("example");
         await example.GetByRole(AriaRole.Combobox, new() { Name = "Period" }).ClickAsync();
         await Page.GetByRole(AriaRole.Option, new() { Name = "This month" }).ClickAsync();
-        await Expect(example.GetByText("Orders per week")).ToBeVisibleAsync();
-        await Expect(example.GetByText("Week 4")).ToBeVisibleAsync();
+        await Expect(example.Locator("[data-slot=card-title]", new() { HasText = "Orders per week" })).ToBeVisibleAsync();
+        await Expect(example.Locator("svg text", new() { HasText = "Week 4" })).ToBeVisibleAsync();
 
         await example.GetByRole(AriaRole.Button, new() { Name = "Actions for Grace Hopper" }).ClickAsync();
         await Page.GetByRole(AriaRole.Menuitem, new() { Name = "Cancel the order" }).ClickAsync();
-        await Expect(example.GetByRole(AriaRole.Row)).ToHaveCountAsync(4);
+        await Expect(example.GetByRole(AriaRole.Region, new() { Name = "Latest orders" }).GetByRole(AriaRole.Row)).ToHaveCountAsync(4);
     }
 
     [Fact]

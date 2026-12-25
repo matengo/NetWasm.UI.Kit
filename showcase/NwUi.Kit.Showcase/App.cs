@@ -25,6 +25,7 @@ public sealed class App : Component
         ("/badge", "Badge", () => new BadgePage().Render()),
         ("/button", "Button", () => new ButtonPage().Render()),
         ("/card", "Card", () => new CardPage().Render()),
+        ("/chart", "Chart", () => new ChartPage().Render()),
         ("/checkbox", "Checkbox", () => new CheckboxPage().Render()),
         ("/collapsible", "Collapsible", () => new CollapsiblePage().Render()),
         ("/combobox", "Combobox", () => new ComboboxPage().Render()),
@@ -139,6 +140,7 @@ public sealed class App : Component
             {
                 Route("/", () => new HomePage().Render(), title: "NetWasm.UI Kit"),
                 Route("/themes", () => new ThemesPage().Render(), title: "Themes - NetWasm.UI Kit"),
+                Route("/charts", () => new ChartsPage().Render(), title: "Charts - NetWasm.UI Kit"),
                 Route("/icons", () => new IconsPage().Render(), title: "Icons - NetWasm.UI Kit"),
             };
             foreach (var (key, title, description, view) in Examples)

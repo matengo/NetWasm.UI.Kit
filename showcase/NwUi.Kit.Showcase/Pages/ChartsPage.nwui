@@ -1,0 +1,195 @@
+@using System
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="charts" Title="Charts" Description="Charts to copy into your app. They follow the theme, work with the keyboard and screen readers, and need no JavaScript.">
+    <section class="flex flex-col gap-3 text-sm leading-relaxed">
+        <p>They are all in one component. <Link href="/chart" class="underline underline-offset-4">Its page</Link> has every parameter.</p>
+        <CodeBlock Label="Command" Source="dotnet nwui add chart" />
+    </section>
+    <section class="flex flex-col gap-4">
+        <h2 class="text-xl font-semibold">Area</h2>
+        <div class="grid gap-6 lg:grid-cols-2">
+            <Example Title="Area" Compact="@(true)">
+                <Chart Label="Visitors per month" Labels="@Months" Series="@Desktop" Type="@ChartType.Area" />
+            </Example>
+            <Example Title="Stacked area" Compact="@(true)">
+                <Chart Label="Visitors per month and device" Labels="@Months" Series="@Devices" Type="@ChartType.Area" Stacked="@(true)" />
+            </Example>
+            <Example Title="Area in steps" Compact="@(true)">
+                <Chart Label="Visitors per month" Labels="@Months" Series="@Desktop" Type="@ChartType.Area" Curve="@ChartCurve.Step" />
+            </Example>
+            <Example Title="Area without axis" Compact="@(true)">
+                <Chart Label="Visitors per month and device" Labels="@Months" Series="@Devices" Type="@ChartType.Area" ShowAxis="@(false)" ShowGrid="@(false)" />
+            </Example>
+        </div>
+    </section>
+    <section class="flex flex-col gap-4">
+        <h2 class="text-xl font-semibold">Bar</h2>
+        <div class="grid gap-6 lg:grid-cols-2">
+            <Example Title="Bars side by side" Compact="@(true)">
+                <Chart Label="Visitors per month and device" Labels="@Months" Series="@Devices" Type="@ChartType.Bar" />
+            </Example>
+            <Example Title="Stacked bars" Compact="@(true)">
+                <Chart Label="Visitors per month and device" Labels="@Months" Series="@Devices" Type="@ChartType.Bar" Stacked="@(true)" />
+            </Example>
+            <Example Title="Horizontal bars" Compact="@(true)">
+                <Chart Label="Visitors by source" Labels="@Sources" Series="@FromSources" Horizontal="@(true)" ShowValues="@(true)" ShowAxis="@(false)" ShowGrid="@(false)" />
+            </Example>
+            <Example Title="Above and below zero" Compact="@(true)">
+                <Chart Label="Result per month" Labels="@Months" Series="@Result" Type="@ChartType.Bar" ShowValues="@(true)" />
+            </Example>
+        </div>
+    </section>
+    <section class="flex flex-col gap-4">
+        <h2 class="text-xl font-semibold">Line</h2>
+        <div class="grid gap-6 lg:grid-cols-2">
+            <Example Title="Lines" Compact="@(true)">
+                <Chart Label="Visitors per month and device" Labels="@Months" Series="@Devices" />
+            </Example>
+            <Example Title="Straight with dots" Compact="@(true)">
+                <Chart Label="Visitors per month" Labels="@Months" Series="@Desktop" Curve="@ChartCurve.Straight" ShowDots="@(true)" ShowValues="@(true)" />
+            </Example>
+            <Example Title="Line over bars" Compact="@(true)">
+                <Chart Label="Sales and target" Labels="@Months" Series="@Target" Type="@ChartType.Bar" />
+            </Example>
+            <Example Title="A gap in the line" Compact="@(true)">
+                <Chart Label="Temperature per month" Labels="@Months" Series="@Temperature" Format="@Celsius" />
+            </Example>
+        </div>
+    </section>
+    <section class="flex flex-col gap-4">
+        <h2 class="text-xl font-semibold">Pie</h2>
+        <div class="grid gap-6 lg:grid-cols-2">
+            <Example Title="Pie" Compact="@(true)">
+                <PieChart Label="Visitors by browser" Slices="@Browsers" />
+            </Example>
+            <Example Title="Donut with a total" Compact="@(true)">
+                <PieChart Label="Visitors by browser" Slices="@Browsers" InnerRadius="@(0.65)" ShowValues="@(true)">
+                    <span class="text-3xl font-semibold tabular-nums">925</span>
+                    <span class="text-muted-foreground">Visitors</span>
+                </PieChart>
+            </Example>
+        </div>
+    </section>
+    <section class="flex flex-col gap-4">
+        <h2 class="text-xl font-semibold">Radar and radial</h2>
+        <div class="grid gap-6 lg:grid-cols-2">
+            <Example Title="Radar" Compact="@(true)">
+                <RadarChart Label="Skills per team" Labels="@Skills" Series="@Teams" />
+            </Example>
+            <Example Title="Radar in outline" Compact="@(true)">
+                <RadarChart Label="Skills per team" Labels="@Skills" Series="@Teams" Filled="@(false)" />
+            </Example>
+            <Example Title="Rings" Compact="@(true)">
+                <RadialChart Label="Goals today" Slices="@Goals" Format="@Percent" ShowValues="@(true)" />
+            </Example>
+            <Example Title="Gauge" Compact="@(true)">
+                <RadialChart Label="Storage used" Slices="@Storage" Format="@Percent">
+                    <span class="text-3xl font-semibold tabular-nums">72%</span>
+                    <span class="text-muted-foreground">of 100 GB</span>
+                </RadialChart>
+            </Example>
+        </div>
+    </section>
+    <section class="flex flex-col gap-4">
+        <h2 class="text-xl font-semibold">Scatter</h2>
+        <div class="grid gap-6 lg:grid-cols-2">
+            <Example Title="Scatter" Compact="@(true)">
+                <ScatterChart Label="Height and weight" XLabel="Height" YLabel="Weight" Points="@Dogs" FormatX="@Centimetres" FormatY="@Kilograms" />
+            </Example>
+            <Example Title="Bubbles" Compact="@(true)">
+                <ScatterChart Label="Price and rating, by sales" XLabel="Price" YLabel="Rating" Points="@Products" />
+            </Example>
+        </div>
+    </section>
+    <section class="flex flex-col gap-4">
+        <h2 class="text-xl font-semibold">Sparkline</h2>
+        <div class="grid gap-6 lg:grid-cols-2">
+            <Example Title="Next to a number" Compact="@(true)">
+                <div class="flex w-full items-end justify-between gap-6">
+                    <div>
+                        <p class="text-muted-foreground">Revenue</p>
+                        <p class="text-2xl font-semibold tabular-nums">€48,120</p>
+                    </div>
+                    <Sparkline Values="@Trend" class="max-w-40" />
+                </div>
+            </Example>
+            <Example Title="Sparkline bars" Compact="@(true)">
+                <div class="flex w-full items-end justify-between gap-6">
+                    <div>
+                        <p class="text-muted-foreground">Orders</p>
+                        <p class="text-2xl font-semibold tabular-nums">1,204</p>
+                    </div>
+                    <Sparkline Values="@Trend" Type="@ChartType.Bar" Color="var(--chart-2)" class="max-w-40" />
+                </div>
+            </Example>
+        </div>
+    </section>
+</DocPage>
+
+@code {
+    private static readonly string[] Months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+
+    private static readonly ChartSeries[] Desktop = [new("Desktop", new double[] { 186, 305, 237, 173, 309, 414 })];
+
+    private static readonly ChartSeries[] Devices =
+    [
+        new("Desktop", new double[] { 186, 305, 237, 173, 309, 414 }),
+        new("Mobile", new double[] { 80, 200, 120, 190, 130, 240 }),
+    ];
+
+    private static readonly string[] Sources = ["Search", "Newsletter", "Direct", "Social media", "Partners"];
+
+    private static readonly ChartSeries[] FromSources = [new("Visitors", new double[] { 420, 310, 265, 180, 95 })];
+
+    private static readonly ChartSeries[] Result = [new("Result", new double[] { 120, -45, 80, 160, -90, 210 })];
+
+    private static readonly ChartSeries[] Target =
+    [
+        new("Sales", new double[] { 42, 51, 48, 63, 59, 72 }),
+        new("Target", new double[] { 45, 48, 52, 56, 60, 64 }) { Type = ChartType.Line, Color = "var(--chart-3)" },
+    ];
+
+    private static readonly ChartSeries[] Temperature = [new("Outdoors", new double[] { -4, -2, 3, double.NaN, 14, 18 })];
+
+    private static readonly Func<double, string> Celsius = v => ((int)v).ToString() + " °C";
+
+    private static readonly ChartSlice[] Browsers =
+    [
+        new("Chrome", 275),
+        new("Safari", 200),
+        new("Firefox", 187),
+        new("Edge", 173),
+        new("Other", 90),
+    ];
+
+    private static readonly string[] Skills = ["Design", "Code", "Test", "Docs", "Support", "Sales"];
+
+    private static readonly ChartSeries[] Teams =
+    [
+        new("Red", new double[] { 80, 60, 45, 70, 90, 55 }),
+        new("Blue", new double[] { 50, 95, 80, 40, 60, 35 }),
+    ];
+
+    private static readonly ChartSlice[] Goals = [new("Move", 86), new("Exercise", 60), new("Stand", 42)];
+
+    private static readonly ChartSlice[] Storage = [new("Used", 72)];
+
+    private static readonly Func<double, string> Percent = v => ((int)v).ToString() + "%";
+
+    private static readonly ChartPoints[] Dogs =
+    [
+        new("Small", new ChartPoint[] { new(23, 6), new(28, 9), new(30, 8), new(35, 12), new(38, 14), new(26, 7) }),
+        new("Large", new ChartPoint[] { new(55, 27), new(60, 32), new(63, 30), new(68, 41), new(72, 48), new(58, 25) }),
+    ];
+
+    private static readonly Func<double, string> Centimetres = v => ((int)v).ToString() + " cm";
+
+    private static readonly Func<double, string> Kilograms = v => ((int)v).ToString() + " kg";
+
+    private static readonly ChartPoints[] Products =
+    [
+        new("Products", new ChartPoint[] { new(12, 3.9, "Mug", 14), new(25, 4.4, "Lamp", 9), new(38, 4.1, "Chair", 18), new(47, 4.8, "Desk", 7), new(60, 3.6, "Shelf", 11) }),
+    ];
+
+    private static readonly double[] Trend = [12, 14, 13, 17, 16, 21, 19, 24, 23, 29];
+}

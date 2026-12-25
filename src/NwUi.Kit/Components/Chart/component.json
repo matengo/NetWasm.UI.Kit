@@ -1,0 +1,25 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "chart",
+  "title": "Chart",
+  "description": "Line, area, bar, scatter, pie, radar and radial charts, and sparklines, in the theme's colours.",
+  "files": [
+    "Chart.cs",
+    "ChartData.cs",
+    "ChartFrame.cs",
+    "ChartMath.cs",
+    "PieChart.cs",
+    "RadarChart.cs",
+    "RadialChart.cs",
+    "ScatterChart.cs",
+    "Sparkline.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi"
+    ]
+  },
+  "registryDependencies": [
+    "direction"
+  ]
+}
