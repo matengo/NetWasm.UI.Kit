@@ -42,7 +42,8 @@ public sealed partial class ThemeTests
                 var charts = Enumerable.Range(1, 5).Select(i => ($"--chart-{i}", "--card", 3.0));
                 foreach (var (text, background, least) in Pairs.Select(p => (p.Text, p.Background, 4.5)).Concat(charts))
                 {
-                    var contrast = Contrast(colors[text], colors[background]);
+                    var color = dark && text == "--primary" ? AsLinkInDarkMode(colors[text]) : colors[text];
+                    var contrast = Contrast(color, colors[background]);
                     if (contrast < least)
                     {
                         failures.Add($"{theme.Code} {(dark ? "dark" : "light")}: {text} on {background} is {contrast:0.00}");
@@ -136,6 +137,13 @@ public sealed partial class ThemeTests
           "light": { "--background": "oklch(0.98 0.01 85)" }
         }
         """;
+
+    /// <summary>The colour of the link button (ButtonStyles) in dark mode: the primary, with a lightness of at least 0.65.</summary>
+    private static string AsLinkInDarkMode(string primary)
+    {
+        var n = Number().Matches(primary);
+        return double.Parse(n[0].Value, CultureInfo.InvariantCulture) < 0.65 ? $"oklch(0.65 {n[1].Value} {n[2].Value})" : primary;
+    }
 
     private static double Contrast(string a, string b)
     {

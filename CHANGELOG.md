@@ -3,6 +3,17 @@
 `NwUi.Cli`, `NwUi.Icons` and `NwUi.Tailwind` are released together, with one version. The components
 are part of `NwUi.Cli`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- The ready-made theme `nova`, after the Nova palette of [Blaizio](https://blaiz.io): `nwui apply nova`. In an app that already
+  has Button, update it too (`nwui diff` shows the change), so that link buttons are light enough in dark mode.
+
+### Changed
+
+- The link variant of Button is never darker than a lightness of 0.65 in dark mode. The other ready-made themes look the same.
+
 ## [0.2.0]
 
 Charts, ready-made themes and tools for AI agents. It needs NetWasm.UI 0.23, like 0.1.0.
