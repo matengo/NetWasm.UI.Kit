@@ -4,6 +4,8 @@ Styled, accessible components for [NetWasm.UI](https://github.com/matengo/NetWas
 [shadcn/ui](https://ui.shadcn.com). You add the components you need to your app and own the code.
 See them live in the [documentation](https://matengo.github.io/NetWasm.UI.Kit/).
 
+[![Front page of NetWasm.UI Kit with a theme picker and example cards showing charts, savings goals and activity rings.](showcase/NwUi.Kit.Showcase/wwwroot/social.png)](https://matengo.github.io/NetWasm.UI.Kit/)
+
 ```sh
 dotnet tool install NwUi.Cli
 dotnet nwui init
