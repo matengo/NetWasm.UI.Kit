@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "togglegroup",
+  "title": "ToggleGroup",
+  "description": "Toggles in a row, of which one or several are on.",
+  "keywords": ["segmented", "toolbar", "button group", "choice"],
+  "files": [
+    "ToggleGroup.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Primitives"
+    ]
+  },
+  "registryDependencies": [
+    "direction",
+    "toggle"
+  ]
+}

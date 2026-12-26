@@ -1,0 +1,7 @@
+@namespace NwUi.Kit
+@* The buttons or links. *@
+<div data-slot="empty-content" class="flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-sm" @attributes="Attributes">@render(ChildContent)</div>
+
+@code {
+    public Slot? ChildContent { get; set; }
+}

@@ -1,0 +1,7 @@
+@namespace NwUi.Kit
+@* Shown where there is nothing yet: what is missing, why, and what to do. Compose it from EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription and EmptyContent. *@
+<div data-slot="empty" class="flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-lg border-dashed p-6 text-center text-balance md:p-12" @attributes="Attributes">@render(ChildContent)</div>
+
+@code {
+    public Slot? ChildContent { get; set; }
+}

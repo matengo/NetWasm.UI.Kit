@@ -3,7 +3,7 @@
 <section class="flex flex-col gap-6">
     <div class="flex flex-col gap-2">
         <h2 class="text-lg font-semibold">Parameters</h2>
-        <p class="text-sm text-muted-foreground">Other attributes on a tag, such as class, id and aria-*, go to its element. Your classes win over the component's own.</p>
+        <p class="text-sm text-muted-foreground">Other attributes on a tag, such as class, id and aria-*, go to its element. Classes are added to the component's own.</p>
     </div>
     @foreach (var part in Info.Parts) {
         <div class="flex flex-col gap-2">

@@ -1,0 +1,39 @@
+@using System
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="calendar" Title="Calendar" Description="A month to pick a day or a period from, with the keyboard too.">
+    <Example Title="Pick a day" class="flex-col items-start">
+        <Calendar @bind-Value="day" class="rounded-md border" />
+        <p class="text-sm text-muted-foreground" data-testid="calendar-state">@(day.Value is { } d ? "Picked: " + d.ToString("yyyy-MM-dd") : "Nothing picked.")</p>
+    </Example>
+    <Example Title="Pick a period" class="flex-col items-start">
+        <RangeCalendar @bind-Value="stay" class="rounded-md border" />
+        <p class="text-sm text-muted-foreground" data-testid="range-state">@(stay.Value is { } s ? s.Days + " days" : "Click the first day, then the last.")</p>
+    </Example>
+    <Example Title="Limits and disabled days">
+        <Calendar Min="@(CalendarClock.Today())" Max="@(CalendarClock.Today().AddMonths(2))" IsDisabled="@(d => d.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday)" class="rounded-md border" />
+    </Example>
+    <Example Title="Lists for month and year">
+        <Calendar Dropdowns="@(true)" DefaultValue="@(new DateTime(1990, 5, 17))" Max="@(CalendarClock.Today())" class="rounded-md border" />
+    </Example>
+    <Example Title="Another language, with week numbers">
+        <Calendar Language="@Swedish" ShowWeekNumbers="@(true)" class="rounded-md border" />
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<DateTime?> day = new(null);
+
+    private readonly Signal<DateRange?> stay = new(null);
+
+    // Set CalendarLanguage.Default to it when the app starts, and every calendar uses it.
+    private static readonly CalendarLanguage Swedish = new()
+    {
+        Months = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"],
+        Weekdays = ["söndag", "måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag"],
+        FirstDayOfWeek = DayOfWeek.Monday,
+        PreviousMonth = "Föregående månad",
+        NextMonth = "Nästa månad",
+        Week = "Vecka",
+        DayFormat = (language, d) => language.Weekdays[(int)d.DayOfWeek] + " " + d.Day + " " + language.Months[d.Month - 1] + " " + d.Year,
+    };
+}

@@ -1,0 +1,135 @@
+@* An app with a sidebar, and a table of customers to sort, search and filter by date. *@
+@using System
+@using NwUi.Icons
+<SidebarLayout class="overflow-hidden rounded-xl border [--sidebar-height:44rem] [--sidebar-width:13rem]">
+    <Sidebar Label="Northwind">
+        <SidebarHeader>
+            <SidebarMenu>
+                <SidebarMenuItem>
+                    <SidebarMenuButton Size="lg" Tooltip="Northwind">
+                        <Avatar><AvatarFallback class="bg-primary text-primary-foreground">N</AvatarFallback></Avatar>
+                        <span class="font-semibold">Northwind</span>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+            </SidebarMenu>
+        </SidebarHeader>
+        <SidebarContent Label="Northwind pages">
+            <SidebarGroup>
+                <SidebarGroupLabel>Sales</SidebarGroupLabel>
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton Href="/examples/dashboard" Tooltip="Overview"><Icon Of="@Lucide.LayoutDashboard" /><span>Overview</span></SidebarMenuButton>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton Href="/examples/customers" Tooltip="Customers"><Icon Of="@Lucide.Users" /><span>Customers</span></SidebarMenuButton>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton Href="/examples/tasks" Tooltip="Tasks"><Icon Of="@Lucide.ListChecks" /><span>Tasks</span></SidebarMenuButton>
+                    </SidebarMenuItem>
+                </SidebarMenu>
+            </SidebarGroup>
+        </SidebarContent>
+        <SidebarFooter>
+            <SidebarMenu>
+                <SidebarMenuItem>
+                    <SidebarMenuButton Href="/examples/settings" Tooltip="Settings"><Icon Of="@Lucide.Settings" /><span>Settings</span></SidebarMenuButton>
+                </SidebarMenuItem>
+            </SidebarMenu>
+        </SidebarFooter>
+    </Sidebar>
+    <SidebarInset class="gap-4 p-4">
+        <div class="flex items-center gap-2">
+            <SidebarTrigger />
+            <Breadcrumb>
+                <BreadcrumbItem><BreadcrumbLink Href="/examples/dashboard">Sales</BreadcrumbLink></BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem><BreadcrumbPage>Customers</BreadcrumbPage></BreadcrumbItem>
+            </Breadcrumb>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-2xl font-semibold tracking-tight">Customers</h2>
+            <DateRangePicker aria-label="Customer since" Placeholder="Customer since" @bind-Value="since" Clearable="@(true)" />
+        </div>
+        <DataTable Label="Customers" Columns="@Columns" Rows="@shown" Selected="@selected" ShowSearch="@(true)" SearchLabel="Search customers" PageSize="@(6)" EmptyText="No customers match." RowActionsLabel="Actions">
+            <template slot="Toolbar">
+                <Button Variant="outline" hidden="@(selected.Value.Count == 0)" @onclick="Archive"><Icon Of="@Lucide.Archive" /> Archive @(selected.Value.Count)</Button>
+            </template>
+            <template slot="RowActions" context="customer">
+                <DropdownMenu>
+                    <DropdownMenuTrigger Variant="ghost" Size="icon" aria-label="@("Actions for " + customer.Name)"><Icon Of="@Lucide.Ellipsis" /></DropdownMenuTrigger>
+                    <DropdownMenuContent Align="end">
+                        <DropdownMenuItem TextValue="Send an email" OnSelect="@(_ => Toasts.Default.Show("Email sent", customer.Email))">Send an email</DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            </template>
+        </DataTable>
+    </SidebarInset>
+</SidebarLayout>
+
+@code {
+    private static readonly DataColumn<Customer>[] Columns =
+    [
+        new("Name", c => c.Name),
+        new("Email", c => c.Email),
+        new("Plan", c => c.Plan) { Cell = c => new Badge { Variant = c.Plan == "Free" ? "outline" : "secondary", ChildContent = new Slot(c.Plan) }.Render() },
+        new("Since", c => c.Since.ToString("yyyy-MM-dd")) { SortBy = c => c.Since.Ticks },
+        new("Orders", c => c.Orders.ToString()) { Align = "end", SortBy = c => c.Orders, Searchable = false },
+    ];
+
+    private readonly Signal<IReadOnlyList<Customer>> customers = new(
+    [
+        new("Ada Lovelace", "ada@example.com", "Team", new DateTime(2024, 12, 10), 42),
+        new("Alan Turing", "alan@example.com", "Free", new DateTime(2025, 6, 23), 3),
+        new("Barbara Liskov", "barbara@example.com", "Team", new DateTime(2025, 11, 7), 18),
+        new("Edsger Dijkstra", "edsger@example.com", "Pro", new DateTime(2025, 5, 11), 27),
+        new("Grace Hopper", "grace@example.com", "Pro", new DateTime(2024, 12, 9), 64),
+        new("Hedy Lamarr", "hedy@example.com", "Free", new DateTime(2025, 11, 9), 1),
+        new("Katherine Johnson", "katherine@example.com", "Team", new DateTime(2025, 8, 26), 35),
+        new("Margaret Hamilton", "margaret@example.com", "Pro", new DateTime(2025, 8, 17), 51),
+        new("Radia Perlman", "radia@example.com", "Free", new DateTime(2026, 1, 1), 6),
+    ]);
+
+    private readonly Signal<IReadOnlyList<Customer>> selected = new([]);
+
+    private readonly Signal<DateRange?> since = new(null);
+
+    private Computed<IReadOnlyList<Customer>> shown = null!;
+
+    partial void OnInit()
+    {
+        shown = new(() =>
+        {
+            var period = since.Value;
+            var rows = new List<Customer>();
+            foreach (var customer in customers.Value)
+            {
+                if (period is null || period.Value.Contains(customer.Since))
+                {
+                    rows.Add(customer);
+                }
+            }
+
+            return rows;
+        });
+    }
+
+    private void Archive()
+    {
+        var before = customers.Peek();
+        var archived = selected.Peek();
+        var rest = new List<Customer>();
+        foreach (var customer in before)
+        {
+            if (!new List<Customer>(archived).Contains(customer))
+            {
+                rest.Add(customer);
+            }
+        }
+
+        customers.Value = rest;
+        selected.Value = [];
+        Toasts.Default.Show(archived.Count + " archived", action: "Undo", onAction: () => customers.Value = before);
+    }
+
+    private sealed record Customer(string Name, string Email, string Plan, DateTime Since, int Orders);
+}

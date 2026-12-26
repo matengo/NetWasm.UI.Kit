@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "calendar",
+  "title": "Calendar",
+  "description": "A month to pick a day or a period from, with the keyboard too.",
+  "keywords": ["date", "month", "day", "range", "schedule"],
+  "files": [
+    "Calendar.cs",
+    "CalendarClock.cs",
+    "CalendarGrid.cs",
+    "CalendarLanguage.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Icons"
+    ]
+  },
+  "registryDependencies": [
+    "direction"
+  ]
+}

@@ -28,6 +28,11 @@ export function saveKitTheme(code) {
   save("kit-theme", code);
 }
 
+// The app has no time zone of its own.
+export function minutesFromUtc() {
+  return -new Date().getTimezoneOffset();
+}
+
 export async function loadText(url) {
   const response = await fetch(url);
   if (!response.ok) {

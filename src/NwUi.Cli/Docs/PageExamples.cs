@@ -8,11 +8,12 @@ internal static partial class PageExamples
     private const string Prefix = "registry/pages/";
     private const string Suffix = "Page.nwui";
 
-    /// <summary>The examples of every page, by the page's name in lower case.</summary>
+    /// <summary>The examples of every page, by its <c>DocPage</c>'s name, or its file's in lower case.</summary>
     public static IReadOnlyDictionary<string, IReadOnlyList<DocExample>> All { get; } = typeof(PageExamples).Assembly.GetManifestResourceNames()
         .Where(n => n.StartsWith(Prefix, StringComparison.Ordinal))
         .Order(StringComparer.Ordinal)
-        .ToDictionary(n => n[Prefix.Length..^Suffix.Length].ToLowerInvariant(), n => Read(Registry.Read(n)));
+        .Select(n => (File: n[Prefix.Length..^Suffix.Length], Source: Registry.Read(n)))
+        .ToDictionary(p => DocPageName().Match(p.Source) is { Success: true } match ? match.Groups[1].Value : p.File.ToLowerInvariant(), p => Read(p.Source));
 
     public static IReadOnlyList<DocExample> Read(string page)
     {
@@ -75,6 +76,9 @@ internal static partial class PageExamples
         var indent = lines.Where(l => l.Trim().Length > 0).Min(l => l.Length - l.TrimStart().Length);
         return string.Join('\n', lines.Select(l => l.Length >= indent ? l[indent..] : ""));
     }
+
+    [GeneratedRegex("""<DocPage Name="([a-z]+)[^a-z]""")]
+    private static partial Regex DocPageName();
 
     [GeneratedRegex("""<Example Title="(?<title>[^"]+)"[^>]*>\n(?<body>.*?)\n[ ]*</Example>""", RegexOptions.Singleline)]
     private static partial Regex Example();

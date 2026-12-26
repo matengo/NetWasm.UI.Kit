@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "datatable",
+  "title": "DataTable",
+  "description": "A table made from a list, with sorting, searching, pages and rows to select.",
+  "keywords": ["grid", "table", "sort", "filter", "search", "paging", "selection"],
+  "files": [
+    "DataTable.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Icons"
+    ]
+  },
+  "registryDependencies": [
+    "checkbox",
+    "input",
+    "pagination",
+    "table"
+  ]
+}

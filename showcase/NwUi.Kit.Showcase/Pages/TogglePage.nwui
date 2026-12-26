@@ -1,0 +1,19 @@
+@using NwUi.Icons
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="toggle" Title="Toggle" Description="A button that is on or off.">
+    <Example Title="Icon and text">
+        <Toggle @bind-Pressed="italic" aria-label="Italic"><Icon Of="@Lucide.Italic" /></Toggle>
+        <Toggle Variant="outline" DefaultPressed="@(true)"><Icon Of="@Lucide.Star" /> Favourite</Toggle>
+        <Toggle Disabled="@(true)">Not available</Toggle>
+        <p class="text-sm text-muted-foreground" data-testid="toggle-state">@(italic.Value ? "Italic" : "Not italic")</p>
+    </Example>
+    <Example Title="Sizes">
+        <Toggle Variant="outline" Size="sm">Small</Toggle>
+        <Toggle Variant="outline">Default</Toggle>
+        <Toggle Variant="outline" Size="lg">Large</Toggle>
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<bool> italic = new(false);
+}

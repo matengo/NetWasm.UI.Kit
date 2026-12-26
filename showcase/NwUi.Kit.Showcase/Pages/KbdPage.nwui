@@ -1,0 +1,11 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="kbd" Title="Kbd" Description="A key on the keyboard, or several pressed together.">
+    <Example Title="Keys">
+        <Kbd>Esc</Kbd>
+        <KbdGroup><Kbd>Ctrl</Kbd><Kbd>K</Kbd></KbdGroup>
+    </Example>
+    <Example Title="In a text and a button">
+        <p class="text-sm text-muted-foreground">Press <KbdGroup><Kbd>Ctrl</Kbd><Kbd>S</Kbd></KbdGroup> to save.</p>
+        <Button Variant="outline">Search <Kbd>/</Kbd></Button>
+    </Example>
+</DocPage>

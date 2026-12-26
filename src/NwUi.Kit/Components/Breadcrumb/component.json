@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "breadcrumb",
+  "title": "Breadcrumb",
+  "description": "Where the page is in the app, with links to the pages above it.",
+  "keywords": ["navigation", "path", "trail"],
+  "files": [
+    "Breadcrumb.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Icons"
+    ]
+  },
+  "registryDependencies": []
+}

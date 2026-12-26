@@ -1,0 +1,73 @@
+@using System
+@using NwUi.Icons
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="datatable" Title="Data Table" Description="A table made from a list, with sorting, searching, pages and rows to select.">
+    <Example Title="Sort, search, page and select" class="flex-col items-stretch">
+        <DataTable Label="Planets" Columns="@Columns" Rows="@planets" Selected="@selected" ShowSearch="@(true)" SearchLabel="Search planets" PageSize="@(5)" RowActionsLabel="Actions">
+            <template slot="RowActions" context="planet">
+                <DropdownMenu>
+                    <DropdownMenuTrigger Variant="ghost" Size="icon" aria-label="@("Actions for " + planet.Name)"><Icon Of="@Lucide.Ellipsis" /></DropdownMenuTrigger>
+                    <DropdownMenuContent Align="end">
+                        <DropdownMenuItem Variant="destructive" TextValue="Remove" OnSelect="@(_ => Remove(planet))">Remove</DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            </template>
+        </DataTable>
+    </Example>
+    <Example Title="Only a list" class="flex-col items-stretch">
+        <DataTable Label="Planets with moons" Columns="@FewColumns" Rows="@Moons" PageSize="@(0)" />
+    </Example>
+    <Example Title="No rows" class="flex-col items-stretch">
+        <DataTable Label="Dwarf planets" Columns="@FewColumns" Rows="@None" EmptyText="No planets here." />
+    </Example>
+</DocPage>
+
+@code {
+    private sealed record Planet(string Name, string Kind, double Diameter, int Moons, DateTime? Found);
+
+    // SortBy is a number: 2 comes before 10, which it doesn't as text. A date sorts by its Ticks.
+    private static readonly DataColumn<Planet>[] Columns =
+    [
+        new("Name", p => p.Name),
+        new("Kind", p => p.Kind) { Cell = p => new Badge { Variant = "secondary", ChildContent = new Slot(p.Kind) }.Render() },
+        new("Found", p => p.Found is { } f ? f.ToString("yyyy-MM-dd") : "Always known") { SortBy = p => p.Found?.Ticks ?? 0 },
+        new("Diameter", p => p.Diameter + " km") { Align = "end", SortBy = p => p.Diameter, Searchable = false },
+    ];
+
+    private static readonly DataColumn<Planet>[] FewColumns =
+    [
+        new("Name", p => p.Name) { Sortable = false },
+        new("Moons", p => p.Moons.ToString()) { Align = "end", Sortable = false },
+    ];
+
+    private static readonly Planet[] All =
+    [
+        new("Mercury", "Rock", 4879, 0, null),
+        new("Venus", "Rock", 12104, 0, null),
+        new("Earth", "Rock", 12756, 1, null),
+        new("Mars", "Rock", 6792, 2, null),
+        new("Jupiter", "Gas", 142984, 95, null),
+        new("Saturn", "Gas", 120536, 146, null),
+        new("Uranus", "Ice", 51118, 28, new DateTime(1781, 3, 13)),
+        new("Neptune", "Ice", 49528, 16, new DateTime(1846, 9, 23)),
+    ];
+
+    private static readonly IReadOnlyList<Planet> Moons = [All[2], All[3], All[4]];
+
+    private static readonly IReadOnlyList<Planet> None = [];
+
+    private readonly Signal<IReadOnlyList<Planet>> planets = new(All);
+
+    private readonly Signal<IReadOnlyList<Planet>> selected = new([]);
+
+    private void Remove(Planet planet)
+    {
+        var rest = new List<Planet>(planets.Peek());
+        rest.Remove(planet);
+        planets.Value = rest;
+
+        var stillSelected = new List<Planet>(selected.Peek());
+        stillSelected.Remove(planet);
+        selected.Value = stillSelected;
+    }
+}

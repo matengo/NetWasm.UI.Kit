@@ -15,7 +15,14 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="NwUi.Browser" Version="$(NwUiToolsVersion)" />
-    <ProjectReference Include="..\..\src\NwUi.Kit\NwUi.Kit.csproj" />
+    <PackageReference Include="NwUi.Primitives" Version="$(NwUiVersion)" />
+    <ProjectReference Include="..\..\src\NwUi.Icons\NwUi.Icons.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- As in an app, the components are part of the project. A tag of a generic one, such as DataTable, needs it:
+         the template generator doesn't find those in a referenced project. -->
+    <Compile Include="..\..\src\NwUi.Kit\Components\**\*.cs" LinkBase="Kit" />
+    <AdditionalFiles Include="..\..\src\NwUi.Kit\Components\**\*.nwui" LinkBase="Kit" />
   </ItemGroup>
   <ItemGroup>
     <!-- The theme composer makes the same themes as nwui apply. -->

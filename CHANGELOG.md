@@ -3,6 +3,17 @@
 `NwUi.Cli`, `NwUi.Icons` and `NwUi.Tailwind` are released together, with one version. The components
 are part of `NwUi.Cli`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- **14 components**: Avatar, Breadcrumb, Calendar (with `RangeCalendar`), DataTable, DatePicker (with `DateRangePicker`),
+  Empty, Kbd, Pagination, Progress, Sidebar, Spinner, Table, Toggle and ToggleGroup.
+- `Checkbox` has `Indeterminate`, for one that stands for others of which only some are checked.
+- `CalendarClock.Today` tells the calendars what day it is where the user is. An app has to set it, since NetWasm has no time
+  zone. See [docs/dates.md](docs/dates.md).
+- The site has an example page for customers, with a sidebar and a data table.
+
 ## [0.2.0]
 
 Charts, ready-made themes and tools for AI agents. It needs NetWasm.UI 0.23, like 0.1.0.

@@ -17,10 +17,30 @@
             <Label for="locked" class="opacity-50">Not available</Label>
         </div>
     </Example>
+    <Example Title="Some of them" class="flex-col items-start">
+        <div class="flex items-center gap-3">
+            <Checkbox id="all" Checked="@all" Indeterminate="@(new Prop<bool>(() => mail.Value != sms.Value))" OnCheckedChange="@(on => mail.Value = sms.Value = on)" />
+            <Label for="all">All notifications</Label>
+        </div>
+        <div class="flex items-center gap-3 ps-7">
+            <Checkbox id="mail" @bind-Checked="mail" OnCheckedChange="@(_ => all.Value = mail.Value && sms.Value)" />
+            <Label for="mail">Email</Label>
+        </div>
+        <div class="flex items-center gap-3 ps-7">
+            <Checkbox id="sms" @bind-Checked="sms" OnCheckedChange="@(_ => all.Value = mail.Value && sms.Value)" />
+            <Label for="sms">Text message</Label>
+        </div>
+    </Example>
 </DocPage>
 
 @code {
     private readonly Signal<bool> accepted = new(false);
+
+    private readonly Signal<bool> all = new(false);
+
+    private readonly Signal<bool> mail = new(true);
+
+    private readonly Signal<bool> sms = new(false);
 
     private string State() => accepted.Value ? "Accepted." : "Not accepted yet.";
 }

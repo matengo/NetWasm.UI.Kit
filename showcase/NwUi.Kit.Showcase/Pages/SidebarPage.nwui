@@ -1,0 +1,63 @@
+@using NwUi.Icons
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="sidebar" Title="Sidebar" Description="Navigation at the side of an app. It collapses to icons, and is a sheet on a phone.">
+    <Example Title="Collapses to icons" class="block">
+        <SidebarLayout class="overflow-hidden rounded-md border [--sidebar-height:26rem] [--sidebar-width:14rem]">
+            <Sidebar Label="Acme">
+                <SidebarHeader>
+                    <SidebarMenu>
+                        <SidebarMenuItem>
+                            <SidebarMenuButton Size="lg" Tooltip="Acme">
+                                <Avatar><AvatarFallback class="bg-primary text-primary-foreground">A</AvatarFallback></Avatar>
+                                <span class="font-semibold">Acme</span>
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                    </SidebarMenu>
+                </SidebarHeader>
+                <SidebarContent Label="Acme pages">
+                    <SidebarGroup>
+                        <SidebarGroupLabel>Work</SidebarGroupLabel>
+                        <SidebarMenu>
+                            <SidebarMenuItem>
+                                <SidebarMenuButton Href="/sidebar" Tooltip="Inbox"><Icon Of="@Lucide.Inbox" /><span>Inbox</span></SidebarMenuButton>
+                                <SidebarMenuBadge aria-hidden="true">4</SidebarMenuBadge>
+                            </SidebarMenuItem>
+                            <SidebarMenuItem>
+                                <SidebarMenuButton Href="/calendar" Tooltip="Calendar"><Icon Of="@Lucide.Calendar" /><span>Calendar</span></SidebarMenuButton>
+                            </SidebarMenuItem>
+                            <SidebarMenuItem>
+                                <SidebarMenuButton Href="/datatable" Tooltip="Customers"><Icon Of="@Lucide.Users" /><span>Customers</span></SidebarMenuButton>
+                                <SidebarMenuSub>
+                                    <SidebarMenuItem><SidebarMenuButton Href="/table" Size="sm"><span>Companies</span></SidebarMenuButton></SidebarMenuItem>
+                                    <SidebarMenuItem><SidebarMenuButton Href="/avatar" Size="sm"><span>People</span></SidebarMenuButton></SidebarMenuItem>
+                                </SidebarMenuSub>
+                            </SidebarMenuItem>
+                        </SidebarMenu>
+                    </SidebarGroup>
+                </SidebarContent>
+                <SidebarFooter>
+                    <SidebarMenu>
+                        <SidebarMenuItem>
+                            <SidebarMenuButton Tooltip="Settings"><Icon Of="@Lucide.Settings" /><span>Settings</span></SidebarMenuButton>
+                        </SidebarMenuItem>
+                    </SidebarMenu>
+                </SidebarFooter>
+            </Sidebar>
+            <SidebarInset>
+                <div class="flex h-12 items-center gap-2 border-b px-2"><SidebarTrigger /> Inbox</div>
+                <p class="p-4 text-sm text-muted-foreground">The page goes here. Make the window narrow, and the sidebar is a sheet.</p>
+            </SidebarInset>
+        </SidebarLayout>
+    </Example>
+    <Example Title="Goes away, at the other side" class="block">
+        <SidebarLayout DefaultOpen="@(false)" class="overflow-hidden rounded-md border [--sidebar-height:16rem] [--sidebar-width:14rem]">
+            <SidebarInset>
+                <div class="flex h-12 items-center justify-between gap-2 border-b ps-4 pe-2">A document <SidebarTrigger Label="Toggle comments" /></div>
+                <p class="p-4 text-sm text-muted-foreground">The button shows the comments.</p>
+            </SidebarInset>
+            <Sidebar Side="end" Collapsible="offcanvas" Label="Comments">
+                <div class="flex flex-col gap-2 p-4 text-sm"><p class="font-medium">Comments</p><p class="text-muted-foreground">No comments yet.</p></div>
+            </Sidebar>
+        </SidebarLayout>
+    </Example>
+</DocPage>

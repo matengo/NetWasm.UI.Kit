@@ -1,0 +1,15 @@
+@namespace NwUi.Kit
+@* A picture or an icon. Variant: default, or icon for a square behind an icon. *@
+<div data-slot="empty-media" class="@(Classes(Variant.Value))" @attributes="Attributes">@render(ChildContent)</div>
+
+@prop string Variant = "default";
+
+@code {
+    public Slot? ChildContent { get; set; }
+
+    private static string Classes(string? variant) => variant switch
+    {
+        "icon" => "mb-2 flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-6",
+        _ => "mb-2 flex shrink-0 items-center justify-center",
+    };
+}

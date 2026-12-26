@@ -1,0 +1,29 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="breadcrumb" Title="Breadcrumb" Description="Where the page is in the app, with links to the pages above it.">
+    <Example Title="Three steps">
+        <Breadcrumb>
+            <BreadcrumbItem><BreadcrumbLink Href="/">Home</BreadcrumbLink></BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem><BreadcrumbLink Href="/components">Components</BreadcrumbLink></BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem><BreadcrumbPage>Breadcrumb</BreadcrumbPage></BreadcrumbItem>
+        </Breadcrumb>
+    </Example>
+    <Example Title="Steps in a menu">
+        <Breadcrumb Label="Path to the invoice">
+            <BreadcrumbItem><BreadcrumbLink Href="/">Home</BreadcrumbLink></BreadcrumbItem>
+            <BreadcrumbSeparator>/</BreadcrumbSeparator>
+            <BreadcrumbItem>
+                <DropdownMenu>
+                    <DropdownMenuTrigger Variant="ghost" Size="icon" class="size-6"><BreadcrumbEllipsis Label="Pages in between" /></DropdownMenuTrigger>
+                    <DropdownMenuContent Align="start">
+                        <DropdownMenuItem TextValue="Customers">Customers</DropdownMenuItem>
+                        <DropdownMenuItem TextValue="Ada Lovelace">Ada Lovelace</DropdownMenuItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator>/</BreadcrumbSeparator>
+            <BreadcrumbItem><BreadcrumbPage>Invoice 1042</BreadcrumbPage></BreadcrumbItem>
+        </Breadcrumb>
+    </Example>
+</DocPage>

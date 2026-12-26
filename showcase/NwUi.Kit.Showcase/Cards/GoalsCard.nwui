@@ -10,19 +10,17 @@
                     <span class="font-medium">@goal.Name</span>
                     <span class="text-muted-foreground">@goal.Amount</span>
                 </div>
-                <div role="progressbar" aria-label="@goal.Name" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@goal.Percent" class="h-2 overflow-hidden rounded-full bg-muted">
-                    <div class="h-full rounded-full bg-primary" style="@("width:" + goal.Percent + "%")"></div>
-                </div>
+                <Progress aria-label="@goal.Name" Value="@((double?)goal.Percent)" />
             </div>
         }
     </CardContent>
 </Card>
 
 @code {
-    private static readonly (string Name, string Amount, string Percent)[] Goals =
+    private static readonly (string Name, string Amount, double Percent)[] Goals =
     [
-        ("A boat", "€7,200 of €12,000", "60"),
-        ("New roof", "€3,300 of €15,000", "22"),
-        ("Rainy day", "€840 of €1,000", "84"),
+        ("A boat", "€7,200 of €12,000", 60),
+        ("New roof", "€3,300 of €15,000", 22),
+        ("Rainy day", "€840 of €1,000", 84),
     ];
 }

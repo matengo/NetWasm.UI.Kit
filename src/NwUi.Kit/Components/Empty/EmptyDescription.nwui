@@ -1,0 +1,7 @@
+@namespace NwUi.Kit
+@* Why it is empty, or what to do. *@
+<p data-slot="empty-description" class="text-sm text-muted-foreground" @attributes="Attributes">@render(ChildContent)</p>
+
+@code {
+    public Slot? ChildContent { get; set; }
+}
