@@ -20,7 +20,8 @@ public static class ButtonStyles
         "outline" => "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         "secondary" => "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
         "ghost" => "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
-        "link" => "text-primary underline-offset-4 hover:underline",
+        // A primary that is dark enough for white text on it is too dark to be text itself in dark mode.
+        "link" => "text-primary dark:text-[oklch(from_var(--primary)_max(l,0.65)_c_h)] underline-offset-4 hover:underline",
         _ => "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
     };
 

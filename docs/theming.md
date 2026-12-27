@@ -69,6 +69,10 @@ stay as in `kit.css`:
 Text has a contrast of at least 4.5:1 (WCAG AA) in every combination, in light and dark. A test checks
 that.
 
+In dark mode the link button lightens `--primary` to a lightness of at least 0.65, because a primary that is dark enough for
+white text, as in `nova`, is too dark to be text itself. Do the same if your own dark surfaces have `text-primary`:
+`dark:text-[oklch(from_var(--primary)_max(l,0.65)_c_h)]`.
+
 ### By hand
 
 Override variables after the import, or edit `styles/theme.css`. The values are [OKLCH](https://oklch.com), as in shadcn/ui, but

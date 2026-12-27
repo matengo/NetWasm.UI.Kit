@@ -3,7 +3,9 @@
 `NwUi.Cli`, `NwUi.Icons` and `NwUi.Tailwind` are released together, with one version. The components
 are part of `NwUi.Cli`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.3.0]
+
+Components for data, dates and navigation. It needs NetWasm.UI 0.23, like 0.2.0.
 
 ### Added
 
@@ -13,6 +15,12 @@ are part of `NwUi.Cli`. The format follows [Keep a Changelog](https://keepachang
 - `CalendarClock.Today` tells the calendars what day it is where the user is. An app has to set it, since NetWasm has no time
   zone. See [docs/dates.md](docs/dates.md).
 - The site has an example page for customers, with a sidebar and a data table.
+- The ready-made theme `nova`, after the Nova palette of [Blaizio](https://blaiz.io): `nwui apply nova`. In an app that already
+  has Button, update it too (`nwui diff` shows the change), so that link buttons are light enough in dark mode.
+
+### Changed
+
+- The link variant of Button is never darker than a lightness of 0.65 in dark mode. The other ready-made themes look the same.
 
 ## [0.2.0]
 
