@@ -3,6 +3,23 @@
 `NwUi.Cli`, `NwUi.Icons` and `NwUi.Tailwind` are released together, with one version. The components
 are part of `NwUi.Cli`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+It needs NetWasm.UI 0.24.
+
+### Security
+
+- NetWasm.Sdk 0.18.1 fixes nine vulnerabilities in the NetWasm compiler and runtime. That code is compiled into your app,
+  so rebuild and publish your apps again with it.
+
+### Changed
+
+- The components, `NwUi.Icons` and the `nwui` tool are for NetWasm.UI 0.24 (`[0.24.0, 0.25.0)`), and are built with
+  NetWasm.Sdk 0.18.1. **Upgrading:** in your app, set the NwUi packages and `nwui-dev` to 0.24.0 and `NetWasm.Sdk` to 0.18.1
+  first; `nwui` stops with an error in an app that uses NwUi 0.23. If the app has
+  `<NetWasmTypeNames>false</NetWasmTypeNames>`, change the value to `ExceptionTypeNamesOnly`. See
+  [NetWasm.UI's changelog](https://github.com/matengo/NetWasm.UI/blob/main/CHANGELOG.md).
+
 ## [0.3.0]
 
 Components for data, dates and navigation. It needs NetWasm.UI 0.23, like 0.2.0.
