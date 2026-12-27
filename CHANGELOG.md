@@ -3,9 +3,9 @@
 `NwUi.Cli`, `NwUi.Icons` and `NwUi.Tailwind` are released together, with one version. The components
 are part of `NwUi.Cli`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.4.0]
 
-It needs NetWasm.UI 0.24.
+For NetWasm.UI 0.24. The components are the same as in 0.3.0.
 
 ### Security
 
