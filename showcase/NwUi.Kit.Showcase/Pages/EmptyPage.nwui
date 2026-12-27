@@ -1,0 +1,27 @@
+@using NwUi.Icons
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="empty" Title="Empty" Description="Shown where there is nothing yet: what is missing, why, and what to do.">
+    <Example Title="With buttons">
+        <Empty class="border">
+            <EmptyHeader>
+                <EmptyMedia Variant="icon"><Icon Of="@Lucide.Folder" /></EmptyMedia>
+                <EmptyTitle>No projects yet</EmptyTitle>
+                <EmptyDescription>A project keeps your files, members and settings together. Create the first one.</EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <Button>Create project</Button>
+                    <Button Variant="outline">Import project</Button>
+                </div>
+            </EmptyContent>
+        </Empty>
+    </Example>
+    <Example Title="Only a text">
+        <Empty>
+            <EmptyHeader>
+                <EmptyTitle>Nothing new</EmptyTitle>
+                <EmptyDescription>You have read all your messages.</EmptyDescription>
+            </EmptyHeader>
+        </Empty>
+    </Example>
+</DocPage>

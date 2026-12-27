@@ -1,0 +1,11 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="spinner" Title="Spinner" Description="Shows that something is going on, in a button or on its own.">
+    <Example Title="Sizes">
+        <Spinner />
+        <Spinner class="size-6" />
+        <Spinner class="size-8 text-muted-foreground" />
+    </Example>
+    <Example Title="In a button">
+        <Button disabled="@(true)"><Spinner Label="" /> Saving</Button>
+    </Example>
+</DocPage>

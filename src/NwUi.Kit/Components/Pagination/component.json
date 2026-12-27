@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "pagination",
+  "title": "Pagination",
+  "description": "Goes between the pages of a long list, with buttons or links.",
+  "keywords": ["pages", "paging", "next", "previous"],
+  "files": [
+    "Pagination.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Icons"
+    ]
+  },
+  "registryDependencies": [
+    "button"
+  ]
+}

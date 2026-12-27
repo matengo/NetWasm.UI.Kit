@@ -1,0 +1,26 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="avatar" Title="Avatar" Description="A round picture of a person or a team, with initials until it has loaded.">
+    <Example Title="Picture and initials">
+        <Avatar>
+            <AvatarImage Src="/favicon.svg" Alt="NetWasm.UI Kit" />
+            <AvatarFallback>NK</AvatarFallback>
+        </Avatar>
+        <Avatar>
+            <AvatarImage Src="data:image/png;base64,broken" Alt="Ada Lovelace" />
+            <AvatarFallback>AL</AvatarFallback>
+        </Avatar>
+        <Avatar><AvatarFallback>GH</AvatarFallback></Avatar>
+    </Example>
+    <Example Title="Sizes">
+        <Avatar Size="sm"><AvatarFallback>AL</AvatarFallback></Avatar>
+        <Avatar><AvatarFallback>AL</AvatarFallback></Avatar>
+        <Avatar Size="lg"><AvatarFallback>AL</AvatarFallback></Avatar>
+    </Example>
+    <Example Title="Group">
+        <AvatarGroup role="group" aria-label="Members">
+            <Avatar><AvatarFallback>AL</AvatarFallback></Avatar>
+            <Avatar><AvatarFallback>GH</AvatarFallback></Avatar>
+            <Avatar><AvatarFallback>+3</AvatarFallback></Avatar>
+        </AvatarGroup>
+    </Example>
+</DocPage>

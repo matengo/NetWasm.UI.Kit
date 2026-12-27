@@ -23,6 +23,9 @@ internal static class SiteJs
     [JSImport("saveKitTheme", Module)]
     public static extern void SaveKitTheme(string code);
 
+    [JSImport("minutesFromUtc", Module)]
+    public static extern int MinutesFromUtc();
+
     [JSImport("loadText", Module)]
     public static extern Task<string> LoadText(string url);
 }

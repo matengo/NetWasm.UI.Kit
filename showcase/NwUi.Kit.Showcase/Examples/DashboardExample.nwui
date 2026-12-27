@@ -49,37 +49,35 @@
             <CardDescription>@(orders.Value.Count) orders wait for you.</CardDescription>
         </CardHeader>
         <CardContent>
-            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Latest orders">
-                <table class="w-full text-sm">
-                    <thead class="border-b text-muted-foreground">
-                        <tr>
-                            <th scope="col" class="py-2 pe-4 text-start font-medium">Customer</th>
-                            <th scope="col" class="py-2 pe-4 text-start font-medium">Status</th>
-                            <th scope="col" class="py-2 pe-4 text-end font-medium">Total</th>
-                            <th scope="col" class="py-2"><span class="sr-only">Actions</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var order in orders.Value) {
-                            <tr @key="order.Customer" class="border-b last:border-0">
-                                <td class="py-2 pe-4 font-medium whitespace-nowrap">@(order.Customer)</td>
-                                <td class="py-2 pe-4"><Badge Variant="@(order.Sent.Value ? "secondary" : "outline")">@(order.Sent.Value ? "Sent" : "New")</Badge></td>
-                                <td class="py-2 pe-4 text-end tabular-nums">@(order.Total)</td>
-                                <td class="py-2 text-end">
-                                    <DropdownMenu>
-                                        <DropdownMenuTrigger Variant="ghost" Size="icon" aria-label="@("Actions for " + order.Customer)"><Icon Of="@Lucide.Ellipsis" /></DropdownMenuTrigger>
-                                        <DropdownMenuContent>
-                                            <DropdownMenuItem TextValue="Mark as sent" OnSelect="@(_ => order.Sent.Value = true)">Mark as sent</DropdownMenuItem>
-                                            <DropdownMenuSeparator />
-                                            <DropdownMenuItem Variant="destructive" TextValue="Cancel the order" OnSelect="@(_ => Cancel(order))">Cancel the order</DropdownMenuItem>
-                                        </DropdownMenuContent>
-                                    </DropdownMenu>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
+            <Table Label="Latest orders">
+                <TableHeader>
+                    <TableRow>
+                        <TableHead>Customer</TableHead>
+                        <TableHead>Status</TableHead>
+                        <TableHead class="text-end">Total</TableHead>
+                        <TableHead><span class="sr-only">Actions</span></TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    @foreach (var order in orders.Value) {
+                        <TableRow @key="order.Customer">
+                            <TableCell class="font-medium">@(order.Customer)</TableCell>
+                            <TableCell><Badge Variant="@(order.Sent.Value ? "secondary" : "outline")">@(order.Sent.Value ? "Sent" : "New")</Badge></TableCell>
+                            <TableCell class="text-end tabular-nums">@(order.Total)</TableCell>
+                            <TableCell class="text-end">
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger Variant="ghost" Size="icon" aria-label="@("Actions for " + order.Customer)"><Icon Of="@Lucide.Ellipsis" /></DropdownMenuTrigger>
+                                    <DropdownMenuContent>
+                                        <DropdownMenuItem TextValue="Mark as sent" OnSelect="@(_ => order.Sent.Value = true)">Mark as sent</DropdownMenuItem>
+                                        <DropdownMenuSeparator />
+                                        <DropdownMenuItem Variant="destructive" TextValue="Cancel the order" OnSelect="@(_ => Cancel(order))">Cancel the order</DropdownMenuItem>
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
+                            </TableCell>
+                        </TableRow>
+                    }
+                </TableBody>
+            </Table>
         </CardContent>
     </Card>
 </div>

@@ -1,0 +1,47 @@
+@using System
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="datepicker" Title="Date Picker" Description="A button that opens a calendar to pick a date or a period from.">
+    <Example Title="Pick a date" class="flex-col items-start">
+        <Label for="due">Due date</Label>
+        <DatePicker id="due" Name="due" @bind-Value="due" Clearable="@(true)" />
+        <p class="text-sm text-muted-foreground" data-testid="date-state">@(due.Value is { } d ? "Picked: " + d.ToString("yyyy-MM-dd") : "Nothing picked.")</p>
+    </Example>
+    <Example Title="Pick a period">
+        <DateRangePicker aria-label="Stay" @bind-Value="stay" Min="@(CalendarClock.Today())" />
+    </Example>
+    <Example Title="Date of birth">
+        <DatePicker aria-label="Date of birth" Dropdowns="@(true)" Max="@(CalendarClock.Today())" DefaultValue="@(new DateTime(1990, 5, 17))" />
+    </Example>
+    <Example Title="In a form">
+        <form novalidate class="flex w-full max-w-sm flex-col gap-6" @onsubmit="@(() => form.Submit(() => sent.Value = true))">
+            <FormItem For="@delivery">
+                <FormLabel>Delivery</FormLabel>
+                <DatePicker Field="@delivery" Min="@(CalendarClock.Today())" />
+                <FormDescription>We deliver every day.</FormDescription>
+                <FormMessage />
+            </FormItem>
+            <Button type="submit" class="self-start">Order</Button>
+            <p role="status" class="text-sm text-muted-foreground">@(sent.Value ? "Ordered." : "")</p>
+        </form>
+    </Example>
+    <Example Title="Disabled">
+        <DatePicker aria-label="Closed on" Disabled="@(true)" />
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<DateTime?> due = new(null);
+
+    private readonly Signal<DateRange?> stay = new(null);
+
+    private readonly Signal<bool> sent = new(false);
+
+    private readonly Form form = new();
+
+    private Field<DateTime?> delivery = null!;
+
+    partial void OnInit()
+    {
+        delivery = form.Field<DateTime?>(null, day => day is null ? "Pick a day." : null);
+    }
+}

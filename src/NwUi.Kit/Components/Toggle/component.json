@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "toggle",
+  "title": "Toggle",
+  "description": "A button that is on or off.",
+  "keywords": ["pressed", "button", "switch", "toolbar"],
+  "files": [
+    "Toggle.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi"
+    ]
+  },
+  "registryDependencies": []
+}

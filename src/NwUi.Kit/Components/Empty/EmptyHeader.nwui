@@ -1,0 +1,7 @@
+@namespace NwUi.Kit
+@* Groups the media, the title and the description. *@
+<div data-slot="empty-header" class="flex max-w-sm flex-col items-center gap-2" @attributes="Attributes">@render(ChildContent)</div>
+
+@code {
+    public Slot? ChildContent { get; set; }
+}

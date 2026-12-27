@@ -16,7 +16,8 @@ public sealed class AccessibilityTests(ShowcaseFixture app) : PageTest(app)
         "/", "/docs", "/docs/agents", "/components", "/examples", "/accordion", "/alert", "/alertdialog", "/badge", "/button", "/card", "/chart", "/charts", "/checkbox", "/collapsible",
         "/combobox", "/command", "/dialog", "/direction", "/dropdownmenu", "/dropzone", "/form", "/input", "/label", "/popover", "/radiogroup", "/select", "/separator",
         "/sheet", "/skeleton", "/switch", "/tabs", "/textarea", "/toast", "/tooltip",
-        "/themes", "/icons", "/examples/login", "/examples/dashboard", "/examples/settings", "/examples/tasks",
+        "/avatar", "/breadcrumb", "/calendar", "/datatable", "/datepicker", "/empty", "/kbd", "/pagination", "/progress", "/sidebar", "/spinner", "/table", "/toggle", "/togglegroup",
+        "/themes", "/icons", "/examples/login", "/examples/customers", "/examples/dashboard", "/examples/settings", "/examples/tasks",
     ];
 
     // ToHaveClassAsync with a string compares the whole class attribute; this matches the token only.
@@ -71,6 +72,7 @@ public sealed class AccessibilityTests(ShowcaseFixture app) : PageTest(app)
     [InlineData("/combobox", "[data-slot=combobox-input]", "main [role=listbox]")]
     [InlineData("/combobox", "[data-slot=multi-combobox-input]", "[data-slot=multi-combobox-content]")]
     [InlineData("/command", "[data-testid=open-palette]", "dialog[open]")]
+    [InlineData("/datepicker", "[data-slot=date-picker]", "[data-slot=popover-content]")]
     [InlineData("/dialog", "[data-slot=dialog-trigger]", "dialog[open]")]
     [InlineData("/dropdownmenu", "[data-slot=dropdown-menu-trigger]", "[role=menu]")]
     [InlineData("/popover", "[data-slot=popover-trigger]", "[data-slot=popover-content]")]

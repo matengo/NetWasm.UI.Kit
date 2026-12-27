@@ -1,0 +1,14 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="progress" Title="Progress" Description="A bar that shows how far something has come.">
+    <Example Title="A value" class="flex-col items-start">
+        <Progress aria-label="Upload" Value="@(new Prop<double?>(() => done.Value))" class="max-w-md" />
+        <Button Variant="outline" Size="sm" @onclick="@(() => done.Value = done.Value >= 100 ? 0 : done.Value + 20)">Add 20 %</Button>
+    </Example>
+    <Example Title="Not known how far">
+        <Progress aria-label="Connecting" class="max-w-md" />
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<double> done = new(40);
+}

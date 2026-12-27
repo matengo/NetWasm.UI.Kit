@@ -305,6 +305,18 @@ public class ComponentTests
     }
 
     [Fact]
+    public void Checkbox_indeterminate_follows_its_signal()
+    {
+        var some = new Signal<bool>(true);
+        using var r = TestRenderer.Render(new Checkbox { Indeterminate = some });
+        Assert.Equal(true, r.Find("input").GetProperty("indeterminate"));
+
+        some.Value = false;
+
+        Assert.Equal(false, r.Find("input").GetProperty("indeterminate"));
+    }
+
+    [Fact]
     public void Checkbox_binds_to_a_field()
     {
         var field = new Field<bool>(false);

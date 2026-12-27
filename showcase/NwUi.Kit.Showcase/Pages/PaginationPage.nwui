@@ -1,0 +1,14 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="pagination" Title="Pagination" Description="Goes between the pages of a long list, with buttons or links.">
+    <Example Title="Buttons" class="flex-col items-start">
+        <Pagination @bind-Page="page" PageCount="@(12)" Label="Orders" />
+        <p class="text-sm text-muted-foreground" data-testid="page-state">Page @(page.Value) of 12</p>
+    </Example>
+    <Example Title="Links">
+        <Pagination DefaultPage="@(2)" PageCount="@(3)" Href="@(number => "/pagination?page=" + number)" Label="Articles" />
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<int> page = new(5);
+}

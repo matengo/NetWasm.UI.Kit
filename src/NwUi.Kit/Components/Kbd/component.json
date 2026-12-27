@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "kbd",
+  "title": "Kbd",
+  "description": "A key on the keyboard, or several pressed together.",
+  "keywords": ["keyboard", "shortcut", "key", "hotkey"],
+  "files": [
+    "Kbd.nwui",
+    "KbdGroup.nwui"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi"
+    ]
+  },
+  "registryDependencies": []
+}

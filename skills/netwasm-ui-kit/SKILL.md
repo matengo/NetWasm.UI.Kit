@@ -101,6 +101,8 @@ The components handle focus, keys and roles. What is left to the page:
 - Markup runs once. Only `@expressions`, `@if`, `@switch` and `@foreach` follow signals.
 - A template, a branch and a loop body have exactly one root element. `@if` cannot be the root: put an element around it.
 - Do not name a component's namespace the same as the app's: `Button` and `Label` would hide the `Html` methods.
+- There is no time zone: `DateTime.Now` and `DateTime.Today` are UTC. An app with a `Calendar` or `DatePicker` sets
+  `CalendarClock.Today` when it starts: https://github.com/matengo/NetWasm.UI.Kit/blob/main/docs/dates.md.
 - Links inside the app are `<Link href="/path">`, not `<a>`.
 
 Everything in one file: https://matengo.github.io/NetWasm.UI.Kit/llms-full.txt.

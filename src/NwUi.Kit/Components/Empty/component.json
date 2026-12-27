@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "empty",
+  "title": "Empty",
+  "description": "Shown where there is nothing yet: what is missing, why, and what to do.",
+  "keywords": ["empty state", "blank", "placeholder", "zero"],
+  "files": [
+    "Empty.nwui",
+    "EmptyContent.nwui",
+    "EmptyDescription.nwui",
+    "EmptyHeader.nwui",
+    "EmptyMedia.nwui",
+    "EmptyTitle.nwui"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi"
+    ]
+  },
+  "registryDependencies": []
+}

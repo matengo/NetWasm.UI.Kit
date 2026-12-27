@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "sidebar",
+  "title": "Sidebar",
+  "description": "Navigation at the side of an app. It collapses to icons, and is a sheet on a phone.",
+  "keywords": ["navigation", "menu", "layout", "app shell", "drawer"],
+  "files": [
+    "Sidebar.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Icons"
+    ]
+  },
+  "registryDependencies": [
+    "button",
+    "sheet"
+  ]
+}

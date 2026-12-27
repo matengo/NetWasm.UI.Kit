@@ -1,0 +1,7 @@
+@namespace NwUi.Kit
+@* Keys that are pressed together. *@
+<kbd data-slot="kbd-group" class="inline-flex items-center gap-1 font-sans" @attributes="Attributes">@render(ChildContent)</kbd>
+
+@code {
+    public Slot? ChildContent { get; set; }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "datepicker",
+  "title": "DatePicker",
+  "description": "A button that opens a calendar to pick a date or a period from.",
+  "keywords": ["date", "calendar", "range", "period", "form"],
+  "files": [
+    "DatePicker.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Icons"
+    ]
+  },
+  "registryDependencies": [
+    "button",
+    "calendar",
+    "direction",
+    "popover"
+  ]
+}

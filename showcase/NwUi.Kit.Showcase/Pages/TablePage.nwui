@@ -1,0 +1,39 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="table" Title="Table" Description="Rows and columns, in native table elements.">
+    <Example Title="Invoices">
+        <Table Label="Invoices">
+            <TableCaption>Your latest invoices.</TableCaption>
+            <TableHeader>
+                <TableRow>
+                    <TableHead>Invoice</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead class="text-end">Amount</TableHead>
+                </TableRow>
+            </TableHeader>
+            <TableBody>
+                @foreach (var invoice in Invoices) {
+                    <TableRow @key="invoice.Number">
+                        <TableCell class="font-medium">@invoice.Number</TableCell>
+                        <TableCell>@invoice.Status</TableCell>
+                        <TableCell class="text-end tabular-nums">@invoice.Amount</TableCell>
+                    </TableRow>
+                }
+            </TableBody>
+            <TableFooter>
+                <TableRow>
+                    <TableCell colspan="2">Total</TableCell>
+                    <TableCell class="text-end tabular-nums">€675.00</TableCell>
+                </TableRow>
+            </TableFooter>
+        </Table>
+    </Example>
+</DocPage>
+
+@code {
+    private static readonly (string Number, string Status, string Amount)[] Invoices =
+    [
+        ("INV001", "Paid", "€250.00"),
+        ("INV002", "Pending", "€150.00"),
+        ("INV003", "Unpaid", "€275.00"),
+    ];
+}

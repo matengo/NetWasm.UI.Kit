@@ -1,0 +1,7 @@
+@namespace NwUi.Kit
+@* What is missing. Put a heading in it when it is a part of the outline of the page. *@
+<div data-slot="empty-title" class="text-lg font-medium tracking-tight" @attributes="Attributes">@render(ChildContent)</div>
+
+@code {
+    public Slot? ChildContent { get; set; }
+}

@@ -30,6 +30,9 @@ Create `Pages/<Title>Page.nwui` with a `DocPage` (set `Name` to the component's 
 `Example` per demo, and add it to the `Pages` array in `App.cs`. Separate members in `@code` with blank
 lines: each example shows only the members it uses.
 
+If the component has a part called `<Title>Page`, name the page something else, or it hides the part: Breadcrumb's is
+`BreadcrumbDocPage`. It is `Name` that ties a page to its component.
+
 ## GitHub Pages
 
 [`pages.yml`](../.github/workflows/pages.yml) publishes the site to

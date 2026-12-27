@@ -1,0 +1,26 @@
+@using System
+@using NwUi.Icons
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="togglegroup" Title="Toggle Group" Description="Toggles in a row, of which one or several are on.">
+    <Example Title="One at a time">
+        <ToggleGroup aria-label="Alignment" Variant="outline" Required="@(true)" @bind-Value="align">
+            <ToggleGroupItem Value="start" aria-label="Start"><Icon Of="@Lucide.TextAlignStart" /></ToggleGroupItem>
+            <ToggleGroupItem Value="center" aria-label="Center"><Icon Of="@Lucide.TextAlignCenter" /></ToggleGroupItem>
+            <ToggleGroupItem Value="end" aria-label="End"><Icon Of="@Lucide.TextAlignEnd" /></ToggleGroupItem>
+        </ToggleGroup>
+        <p class="text-sm text-muted-foreground" data-testid="togglegroup-state">@(align.Value ?? "")</p>
+    </Example>
+    <Example Title="Several">
+        <ToggleGroup aria-label="Style" Multiple="@(true)" DefaultValues="@Chosen">
+            <ToggleGroupItem Value="italic" aria-label="Italic"><Icon Of="@Lucide.Italic" /></ToggleGroupItem>
+            <ToggleGroupItem Value="underline" aria-label="Underline"><Icon Of="@Lucide.Underline" /></ToggleGroupItem>
+            <ToggleGroupItem Value="strike" aria-label="Strikethrough"><Icon Of="@Lucide.Strikethrough" /></ToggleGroupItem>
+        </ToggleGroup>
+    </Example>
+</DocPage>
+
+@code {
+    private readonly Signal<string?> align = new("start");
+
+    private static readonly string[] Chosen = ["italic"];
+}

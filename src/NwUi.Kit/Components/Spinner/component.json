@@ -1,0 +1,17 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "Shows that something is going on, in a button or on its own.",
+  "keywords": ["loading", "busy", "wait"],
+  "files": [
+    "Spinner.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Icons"
+    ]
+  },
+  "registryDependencies": []
+}
