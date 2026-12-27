@@ -9,7 +9,7 @@
     <OutputType>JsModule</OutputType>
     <NetWasmJavaScriptHosts>page</NetWasmJavaScriptHosts>
     <NetWasmGarbageCollector>NetWasm</NetWasmGarbageCollector>
-    <NetWasmTypeNames>false</NetWasmTypeNames>
+    <NetWasmTypeNames>ExceptionTypeNamesOnly</NetWasmTypeNames>
     <RootNamespace>NwUi.Kit.Showcase</RootNamespace>
     <IsPackable>false</IsPackable>
   </PropertyGroup>

@@ -80,7 +80,7 @@ A registry is a folder with a `registry.json`, a folder for each component with 
 {
   "namespace": "Acme.Kit",
   "version": "1.0.0",
-  "nwUi": "[0.23.0, 0.24.0)",
+  "nwUi": "[0.24.0, 0.25.0)",
   "packages": { "Acme.Core": "3.1.0" }
 }
 ```
