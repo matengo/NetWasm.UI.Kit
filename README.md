@@ -134,6 +134,7 @@ one together there. [Share yours](CONTRIBUTING.md#adding-a-theme) with a pull re
 
 | Kit | NwUi, NwUi.Primitives | NetWasm.Sdk | .NET SDK | Tailwind CSS | Browsers |
 |---|---|---|---|---|---|
+| 0.5 | `[0.25.0, 0.26.0)` | 0.18.1 | 10.0.303 | 4.3.5 | Chrome 137, Firefox 131, Safari 18.4 |
 | 0.4 | `[0.24.0, 0.25.0)` | 0.18.1 | 10.0.303 | 4.3.5 | Chrome 137, Firefox 131, Safari 18.4 |
 | 0.1, 0.2, 0.3 | `[0.23.0, 0.24.0)` | 0.17.1 | 10.0.303 | 4.3.5 | Chrome 137, Firefox 131, Safari 18.4 |
 
