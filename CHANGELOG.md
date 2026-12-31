@@ -3,6 +3,16 @@
 `NwUi.Cli`, `NwUi.Icons` and `NwUi.Tailwind` are released together, with one version. The components
 are part of `NwUi.Cli`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.0]
+
+For NetWasm.UI 0.25. The components are the same as in 0.4.0.
+
+### Changed
+
+- The components, `NwUi.Icons` and the `nwui` tool are for NetWasm.UI 0.25 (`[0.25.0, 0.26.0)`). **Upgrading:** in your app,
+  set the NwUi packages and `nwui-dev` to 0.25.0 first; `nwui` stops with an error in an app that uses NwUi 0.24. See
+  [NetWasm.UI's changelog](https://github.com/matengo/NetWasm.UI/blob/main/CHANGELOG.md).
+
 ## [0.4.0]
 
 For NetWasm.UI 0.24. The components are the same as in 0.3.0.
