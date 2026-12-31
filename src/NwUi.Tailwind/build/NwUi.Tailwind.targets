@@ -45,6 +45,8 @@
   <!-- A NetWasm browser app serves the CSS as a site file; any other project gets it as content. -->
   <PropertyGroup>
     <NetWasmCollectSiteFilesDependsOn>$(NetWasmCollectSiteFilesDependsOn);TailwindAddSiteFile</NetWasmCollectSiteFilesDependsOn>
+    <!-- NetWasmUIPublishFiles publishes changed files without compiling the app, so nothing else runs TailwindBuild there. -->
+    <NetWasmUIPublishFilesDependsOn>$(NetWasmUIPublishFilesDependsOn);TailwindBuild;TailwindAddSiteFile</NetWasmUIPublishFilesDependsOn>
   </PropertyGroup>
 
   <Target Name="_TailwindResolve" Condition="'$(TailwindEnabled)' == 'true'">

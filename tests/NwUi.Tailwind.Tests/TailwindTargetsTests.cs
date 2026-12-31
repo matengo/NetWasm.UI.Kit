@@ -142,6 +142,32 @@ public sealed class TailwindTargetsTests : IDisposable
     }
 
     [Fact]
+    public void Publishing_only_changed_files_compiles_the_stylesheet_and_adds_it_to_the_site()
+    {
+        var output = Path.Combine(temp, "app.css");
+        var siteFiles = Path.Combine(temp, "site-files.txt");
+        // Stands in for NetWasm.UI's NetWasmUIPublishFiles, which runs the targets in this property and publishes the
+        // NetWasmSiteFile items.
+        var probe = Path.Combine(temp, "probe.targets");
+        File.WriteAllText(probe, $"""
+            <Project>
+              <Target Name="PublishFilesProbe" DependsOnTargets="$(NetWasmUIPublishFilesDependsOn)">
+                <WriteLinesToFile File="{siteFiles}" Lines="@(NetWasmSiteFile->'%(FullPath)|%(SitePath)')" Overwrite="true" />
+              </Target>
+            </Project>
+            """);
+
+        var result = MsBuild("PublishFilesProbe",
+            $"-p:CustomAfterMicrosoftCommonTargets={probe}",
+            $"-p:TailwindExecutablePath={WriteFakeCli()}",
+            $"-p:TailwindOutputFile={output}");
+
+        Assert.True(result.ExitCode == 0, result.Output);
+        Assert.Contains("fake tailwind", File.ReadAllText(output));
+        Assert.Contains(output + "|app.css", File.ReadAllLines(siteFiles));
+    }
+
+    [Fact]
     public void A_missing_input_stylesheet_is_reported()
     {
         var result = MsBuild("TailwindBuild", "-p:TailwindInputFile=styles\\missing.css", $"-p:TailwindOutputFile={Path.Combine(temp, "app.css")}");
