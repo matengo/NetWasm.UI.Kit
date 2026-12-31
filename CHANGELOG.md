@@ -3,6 +3,14 @@
 `NwUi.Cli`, `NwUi.Icons` and `NwUi.Tailwind` are released together, with one version. The components
 are part of `NwUi.Cli`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- `NwUi.Tailwind` compiles the stylesheet when you publish only changed files with `NetWasmUIPublishFiles`, which comes
+  in a NetWasm.UI release after 0.25. A changed stylesheet can then be deployed without compiling the app. See
+  [docs/tailwind.md](docs/tailwind.md#publish-only-the-stylesheet).
+
 ## [0.5.0]
 
 For NetWasm.UI 0.25. The components are the same as in 0.4.0.

@@ -74,6 +74,18 @@ The download uses MSBuild's `DownloadFile`, which honours the usual proxy settin
 | NWTW006 | Tailwind ran but did not write the output file. |
 | NWTW007 | Warning: the verified CLI could not be copied into the cache (for example, a parallel build has it open). The build uses the verified download from `obj/` and the next build tries the cache again. |
 
+## Publish only the stylesheet
+
+NetWasm.UI releases after 0.25 can publish changed files without compiling the app, when the app uses
+versioned files (`NetWasmUIVersionedFiles`). Tailwind runs there too:
+
+```sh
+dotnet msbuild -restore -t:NetWasmUIPublishFiles -p:Configuration=Release -p:NetWasmUIPreviousPublish=out/current/ -p:PublishDir=out/new/
+```
+
+Use it for changes in a stylesheet. A class you add in a `.nwui` or `.cs` file gets its CSS, but the
+file itself is part of the app and needs a normal publish.
+
 ## With nwui-dev
 
 `nwui-dev` (the NetWasm.UI dev server) re-publishes the app when a file under the watched folder
