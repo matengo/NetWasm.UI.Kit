@@ -13,7 +13,7 @@ public sealed class AgentTests : IDisposable
         """
         <Project Sdk="NetWasm.Sdk">
           <ItemGroup>
-            <PackageReference Include="NwUi" Version="0.25.0" />
+            <PackageReference Include="NwUi" Version="0.26.0" />
           </ItemGroup>
         </Project>
         """);
