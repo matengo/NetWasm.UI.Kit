@@ -99,6 +99,32 @@ public class VirtualizationTests
     }
 
     [Fact]
+    public void Virtual_table_keeps_a_changed_row_with_the_same_key_selected()
+    {
+        var before = Rows(3);
+        var rows = new Signal<IReadOnlyList<Row>>(before);
+        var selected = new Signal<IReadOnlyList<Row>>([before[1]]);
+        using var r = TestRenderer.Render(new VirtualTable<Row> { Columns = Columns, Rows = rows, Key = row => row.Id, Selected = selected });
+        Scroller(r);
+        var all = r.Find("thead input");
+
+        var changed = new Row(1, "renamed");
+        rows.Value = [before[0], changed, before[2]];
+        Assert.Contains("renamed", Shown(r)[1].Text);
+        Assert.Equal("selected", Shown(r)[1].GetAttribute("data-state"));
+        Assert.Equal(true, all.GetProperty("indeterminate"));
+
+        // Selecting all does not count the row twice.
+        r.Dispatch(all, new DomEvent("change", isChecked: true));
+        Assert.Equal([before[0], changed, before[2]], selected.Value);
+
+        rows.Value = [before[0], new Row(1, "renamed again"), before[2]];
+        r.Dispatch(Shown(r)[1].Find("input"), new DomEvent("change", isChecked: false));
+        Assert.Equal([before[0], before[2]], selected.Value);
+        Assert.Null(Shown(r)[1].GetAttribute("data-state"));
+    }
+
+    [Fact]
     public void Feed_loads_more_near_its_end_and_says_when_that_was_all()
     {
         SynchronizationContext.SetSynchronizationContext(null);
