@@ -116,6 +116,7 @@ public sealed class MessageList<T> : Component
             unseen.Value = After(now, seen);
         });
 
+        Node? messages = null;
         VirtualList<T> List() => list = new VirtualList<T>
         {
             Items = () => items.Value,
@@ -141,6 +142,7 @@ public sealed class MessageList<T> : Component
             [
                 Attr("data-slot", "message-list-messages"),
                 Attr("tabindex", "0"),
+                On("keydown", e => ScrollBy(e, messages as Element)),
                 Class("h-full rounded-md p-1 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset"),
             ],
         };
@@ -150,7 +152,6 @@ public sealed class MessageList<T> : Component
             Class("flex h-full min-h-24 items-center justify-center p-4 text-center text-sm text-muted-foreground"),
             Empty is null ? Text(EmptyText) : Empty);
 
-        Node? messages = null;
         var hasOlder = HasOlder;
         var loads = OnLoadOlder is not null;
         return Div(
@@ -181,6 +182,39 @@ public sealed class MessageList<T> : Component
                 }),
             }.Render()),
             Div(Attr("data-slot", "message-list-announcer"), Attr("role", "status"), Class("sr-only"), Text(() => announced.Value)));
+    }
+
+    /// <summary>
+    /// Scrolls at once for a key. WebKit animates it otherwise, and the list ends an animation when it measures a message
+    /// that comes into view, so Home would stop on the way.
+    /// </summary>
+    private void ScrollBy(DomEvent e, Element? scroller)
+    {
+        // A field or a button in a message keeps its keys.
+        if (scroller is null || e.TargetId != scroller.Id || e.Ctrl || e.Alt || e.Meta)
+        {
+            return;
+        }
+
+        var at = e.TargetScroll;
+        var page = at.ClientHeight * 0.875;
+        double? by = e.Key switch
+        {
+            "ArrowUp" when !e.Shift => -40,
+            "ArrowDown" when !e.Shift => 40,
+            "PageUp" => -page,
+            "PageDown" => page,
+            " " => e.Shift ? -page : page,
+            "Home" => -at.Top,
+            "End" => at.Remaining,
+            _ => null,
+        };
+        // With no room left, the key is the page's.
+        if (by is { } distance && (distance < 0 ? at.Top : at.Remaining) >= 1)
+        {
+            e.PreventDefault();
+            scroller.ScrollBy(0, distance);
+        }
     }
 
     private object KeyOf(T item) => Key is { } key ? key(item) : item;

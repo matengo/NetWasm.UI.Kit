@@ -108,6 +108,25 @@ public sealed class VirtualizationTests(ShowcaseFixture app) : PageTest(app)
         await Expect(messages).ToBeFocusedAsync();
     }
 
+    [Fact]
+    public async Task Message_list_scrolls_with_the_keys()
+    {
+        await OpenAsync("/messagelist");
+        var list = Page.Locator("[data-slot=message-list]").First;
+        var messages = list.Locator("[data-slot=message-list-messages]");
+        await list.ScrollIntoViewIfNeededAsync();
+        await Expect(list.GetByText("Message 89", new() { Exact = true })).ToBeInViewportAsync();
+        await messages.FocusAsync();
+
+        await Page.Keyboard.PressAsync("ArrowUp");
+        await Expect(list.Locator("[data-slot=message-list-latest]")).ToBeVisibleAsync();
+        await Page.Keyboard.PressAsync("PageUp");
+        await Expect(list.GetByText("Message 89", new() { Exact = true })).Not.ToBeInViewportAsync();
+        await Page.Keyboard.PressAsync("End");
+        await Expect(list.GetByText("Message 89", new() { Exact = true })).ToBeInViewportAsync();
+        await Expect(list.Locator("[data-slot=message-list-latest]")).ToHaveCountAsync(0);
+    }
+
     /// <summary>Repeats a step until it says that it is done.</summary>
     private static async Task Repeat(Func<Task<bool>> step)
     {
