@@ -45,7 +45,10 @@ public sealed class VirtualTable<T> : Component
     /// <summary>Content next to the search input, such as filters and buttons.</summary>
     public Slot? Toolbar { get; set; }
 
-    /// <summary>The selected rows (<c>@bind-Selected</c>). When it is set, every row has a checkbox.</summary>
+    /// <summary>
+    /// The selected rows (<c>@bind-Selected</c>). When it is set, every row has a checkbox. A changed row with the same
+    /// <see cref="Key"/> stays selected; this then still has the object that was selected.
+    /// </summary>
     public Signal<IReadOnlyList<T>>? Selected { get; set; }
 
     /// <summary>The name of the checkbox of a row, for screen readers. Null uses the text of the first column.</summary>
@@ -80,7 +83,7 @@ public sealed class VirtualTable<T> : Component
         var found = new Computed<IReadOnlyList<T>>(() => DataTableParts.Find(Columns, rows.Value, query.Value, sort.Value));
 
         // With every row selected, looking through the list for each row would take too long.
-        var selected = new Computed<HashSet<T>>(() => Selected is null ? new HashSet<T>() : new HashSet<T>(Selected.Value));
+        var selected = new Computed<HashSet<object>>(() => Selected is null ? new HashSet<object>() : Keys(Selected.Value));
 
         var list = new VirtualList<T>
         {
@@ -154,7 +157,7 @@ public sealed class VirtualTable<T> : Component
             : Spread(),
         Toolbar is null ? Spread() : Toolbar);
 
-    private TableRow HeaderRow(Signal<DataSort> sort, Computed<IReadOnlyList<T>> found, Computed<HashSet<T>> selected)
+    private TableRow HeaderRow(Signal<DataSort> sort, Computed<IReadOnlyList<T>> found, Computed<HashSet<object>> selected)
     {
         // A border would scroll away with the rows, so the line is a shadow.
         const string Sticky = "sticky top-0 z-10 bg-background shadow-[inset_0_-1px_0_var(--border)]";
@@ -182,7 +185,7 @@ public sealed class VirtualTable<T> : Component
     }
 
     // The list makes the row's element, which takes the attributes here.
-    private Content Row(T row, Computed<HashSet<T>> selected)
+    private Content Row(T row, Computed<HashSet<object>> selected)
     {
         var cells = new List<Content>
         {
@@ -191,8 +194,9 @@ public sealed class VirtualTable<T> : Component
         };
         if (Selected is not null)
         {
+            var key = KeyOf(row);
             var isSelected = new Signal<bool>(false);
-            _ = new Effect(() => isSelected.Value = selected.Value.Contains(row));
+            _ = new Effect(() => isSelected.Value = selected.Value.Contains(key));
             cells.Add(Attr("data-state", () => isSelected.Value ? "selected" : null));
             var label = SelectLabel is { } name ? name(row) : Columns.Count > 0 ? Columns[0].Text(row) : "";
             cells.Add(new TableCell
@@ -227,7 +231,7 @@ public sealed class VirtualTable<T> : Component
         return Spread(cells.ToArray());
     }
 
-    private Checkbox SelectAll(Computed<IReadOnlyList<T>> found, Computed<HashSet<T>> selected)
+    private Checkbox SelectAll(Computed<IReadOnlyList<T>> found, Computed<HashSet<object>> selected)
     {
         var count = new Computed<int>(() =>
         {
@@ -236,7 +240,7 @@ public sealed class VirtualTable<T> : Component
             {
                 foreach (var row in found.Value)
                 {
-                    n += selected.Value.Contains(row) ? 1 : 0;
+                    n += selected.Value.Contains(KeyOf(row)) ? 1 : 0;
                 }
             }
 
@@ -253,13 +257,26 @@ public sealed class VirtualTable<T> : Component
         };
     }
 
+    private object KeyOf(T row) => Key is { } key ? key(row) : row;
+
+    private HashSet<object> Keys(IReadOnlyList<T> rows)
+    {
+        var keys = new HashSet<object>();
+        foreach (var row in rows)
+        {
+            keys.Add(KeyOf(row));
+        }
+
+        return keys;
+    }
+
     private void Select(IReadOnlyList<T> rows, bool on)
     {
-        var changed = new HashSet<T>(rows);
+        var changed = Keys(rows);
         var next = new List<T>();
         foreach (var row in Selected!.Peek())
         {
-            if (!changed.Contains(row))
+            if (!changed.Contains(KeyOf(row)))
             {
                 next.Add(row);
             }
