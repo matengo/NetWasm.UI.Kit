@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "messagelist",
+  "title": "MessageList",
+  "description": "The messages of a chat: it stays at the latest one, and keeps its place when older ones are loaded.",
+  "keywords": ["chat", "conversation", "messages", "log", "ai", "assistant", "virtual", "virtualized"],
+  "files": [
+    "MessageList.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Contrib.Virtualization",
+      "NwUi.Icons"
+    ]
+  },
+  "registryDependencies": [
+    "button",
+    "spinner"
+  ]
+}

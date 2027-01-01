@@ -40,10 +40,12 @@ public sealed class App : Component
         ("/dropzone", "Drop Zone", () => new DropZonePage().Render()),
         ("/dropdownmenu", "Dropdown Menu", () => new DropdownMenuPage().Render()),
         ("/empty", "Empty", () => new EmptyPage().Render()),
+        ("/feed", "Feed", () => new FeedPage().Render()),
         ("/form", "Form", () => new FormPage().Render()),
         ("/input", "Input", () => new InputPage().Render()),
         ("/kbd", "Kbd", () => new KbdPage().Render()),
         ("/label", "Label", () => new LabelPage().Render()),
+        ("/messagelist", "Message List", () => new MessageListPage().Render()),
         ("/pagination", "Pagination", () => new PaginationPage().Render()),
         ("/popover", "Popover", () => new PopoverPage().Render()),
         ("/progress", "Progress", () => new ProgressPage().Render()),
@@ -62,6 +64,7 @@ public sealed class App : Component
         ("/toggle", "Toggle", () => new TogglePage().Render()),
         ("/togglegroup", "Toggle Group", () => new ToggleGroupPage().Render()),
         ("/tooltip", "Tooltip", () => new TooltipPage().Render()),
+        ("/virtualtable", "Virtual Table", () => new VirtualTablePage().Render()),
     ];
 
     // The key is the file's name without "Example", lower-case; ShowcaseData has its source.

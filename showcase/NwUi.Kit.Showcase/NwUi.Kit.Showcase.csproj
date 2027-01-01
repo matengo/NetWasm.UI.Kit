@@ -16,6 +16,7 @@
   <ItemGroup>
     <PackageReference Include="NwUi.Browser" Version="$(NwUiToolsVersion)" />
     <PackageReference Include="NwUi.Primitives" Version="$(NwUiVersion)" />
+    <PackageReference Include="NwUi.Contrib.Virtualization" Version="$(NwUiVirtualizationVersion)" />
     <ProjectReference Include="..\..\src\NwUi.Icons\NwUi.Icons.csproj" />
   </ItemGroup>
   <ItemGroup>

@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "feed",
+  "title": "Feed",
+  "description": "A long list of posts, cards or events that loads more as the user scrolls.",
+  "keywords": ["list", "infinite scroll", "load more", "timeline", "activity", "virtual", "virtualized", "posts"],
+  "files": [
+    "Feed.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Contrib.Virtualization"
+    ]
+  },
+  "registryDependencies": [
+    "button",
+    "spinner"
+  ]
+}

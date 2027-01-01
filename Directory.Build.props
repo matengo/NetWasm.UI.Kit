@@ -10,6 +10,8 @@
          version of NetWasm.UI may change the APIs the components use. Override with
          -p:NwUiVersion="*-*" to build against the preview feed (see nuget.config). -->
     <NwUiVersion Condition="'$(NwUiVersion)' == ''">[0.26.0, 0.27.0)</NwUiVersion>
+    <!-- The community package that the virtual components use. It has its own versions. -->
+    <NwUiVirtualizationVersion>[0.1.1, 0.2.0)</NwUiVirtualizationVersion>
     <!-- The tools and test packages are not version-ranged. -->
     <NwUiToolsVersion Condition="'$(NwUiToolsVersion)' == ''">0.26.0</NwUiToolsVersion>
 

@@ -12,6 +12,7 @@
   <ItemGroup>
     <PackageReference Include="NwUi" Version="$(NwUiVersion)" />
     <PackageReference Include="NwUi.Primitives" Version="$(NwUiVersion)" />
+    <PackageReference Include="NwUi.Contrib.Virtualization" Version="$(NwUiVirtualizationVersion)" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\NwUi.Icons\NwUi.Icons.csproj" />

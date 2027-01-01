@@ -52,10 +52,12 @@ dotnet nwui add dialog button
 | DropdownMenu | items, checkbox and radio items, labels, shortcuts; arrow keys and typeahead |
 | DropZone | drop, pick or paste files |
 | Empty | what to show when there is nothing yet |
+| Feed | a long list of posts or cards that loads more as the user scrolls |
 | Form | `FormItem`, label, description and error message around a `Field<T>` |
 | Input | native `<input>`, `@bind-Value`, `Field<string>` |
 | Kbd | a key, or several with `KbdGroup` |
 | Label | |
+| MessageList | a chat's messages: follows new ones, loads older ones, leads back to the latest |
 | Pagination | `@bind-Page`, or links with `Href` |
 | Popover | placed next to its trigger, `@bind-Open` |
 | Progress | how far something has come, or that it is under way |
@@ -74,6 +76,11 @@ dotnet nwui add dialog button
 | Toggle | a button that stays pressed, `@bind-Pressed` |
 | ToggleGroup | one or several pressed, `@bind-Value`/`@bind-Values`, arrow keys |
 | Tooltip | on hover and focus |
+| VirtualTable | DataTable's columns, sorting, searching and selecting for thousands of rows, which scroll |
+
+Feed, MessageList and VirtualTable keep only what is in view in the page, with the community package
+[`NwUi.Contrib.Virtualization`](https://github.com/ahazelwood/NetWasm.UI.Contrib.Virtualization). `nwui add` adds it with
+them.
 
 Icons come from [`NwUi.Icons`](src/NwUi.Icons): all of [Lucide](https://lucide.dev) as
 `<Icon Of="@Lucide.Check" />`, with only the ones you use in the published app.

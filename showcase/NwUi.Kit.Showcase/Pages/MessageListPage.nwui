@@ -1,0 +1,76 @@
+@using System.Threading
+@using NwUi.Icons
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="messagelist" Title="Message List" Description="The messages of a chat: it stays at the latest one until you scroll up to read.">
+    <Example Title="A chat" class="flex-col items-stretch">
+        <div class="flex flex-col gap-3 rounded-xl border p-3">
+            <MessageList @ref="list" T="Message" Label="Chat with Grace" Items="@messages" Key="@(m => m.Id)" Announce="@(m => m.Mine ? "" : "Grace: " + m.Text)" OnLoadOlder="@LoadOlder" HasOlder="@(messages.Value[0].Id > 0)">
+                <template slot="Item" context="message">
+                    <p class="@(message.Mine ? "max-w-[80%] self-end rounded-lg bg-primary px-3 py-2 text-sm wrap-anywhere text-primary-foreground" : "max-w-[80%] self-start rounded-lg bg-muted px-3 py-2 text-sm wrap-anywhere")">@message.Text</p>
+                </template>
+            </MessageList>
+            <form class="flex gap-2" @onsubmit="@Send">
+                <Input aria-label="Message" placeholder="Write a message" autocomplete="off" @bind-Value="text" />
+                <Button type="submit" Size="icon" aria-label="Send the message" class="shrink-0"><Icon Of="@Lucide.Send" /></Button>
+            </form>
+        </div>
+    </Example>
+    <Example Title="No messages" class="flex-col items-stretch">
+        <MessageList Label="New chat" Items="@None" EmptyText="Say hello!" class="h-32" />
+    </Example>
+</DocPage>
+
+@code {
+    private sealed record Message(int Id, bool Mine, string Text);
+
+    private static readonly IReadOnlyList<Message> None = [];
+
+    private readonly Signal<IReadOnlyList<Message>> messages = new(Make(60, 30));
+
+    private readonly Signal<string> text = new("");
+
+    private void Send()
+    {
+        var mine = text.Peek().Trim();
+        if (mine.Length > 0)
+        {
+            text.Value = "";
+            Add(true, mine);
+            // Also when older messages are in view.
+            list.ScrollToLatest();
+            _ = Answer();
+        }
+    }
+
+    private async Task Answer()
+    {
+        await Task.Delay(1500);
+        Add(false, "Good, I will have a look.");
+    }
+
+    private void Add(bool mine, string message)
+    {
+        var now = messages.Peek();
+        messages.Value = [.. now, new(now[^1].Id + 1, mine, message)];
+    }
+
+    // As from a server. Pass the token to HttpClient.
+    private async Task LoadOlder(CancellationToken cancel)
+    {
+        await Task.Delay(700, cancel);
+        var now = messages.Peek();
+        messages.Value = [.. Make(now[0].Id - 30, 30), .. now];
+    }
+
+    private static Message[] Make(int first, int count)
+    {
+        var made = new Message[count];
+        for (var i = 0; i < count; i++)
+        {
+            var id = first + i;
+            made[i] = new(id, id % 3 == 1, id % 4 == 0 ? "Message " + id + ". Some are longer than others, and take more than one line when the chat is narrow." : "Message " + id);
+        }
+
+        return made;
+    }
+}

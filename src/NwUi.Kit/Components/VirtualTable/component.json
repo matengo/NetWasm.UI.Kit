@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../../schemas/component.schema.json",
+  "name": "virtualtable",
+  "title": "VirtualTable",
+  "description": "A table for thousands of rows, which scrolls instead of having pages, with sorting, searching and rows to select.",
+  "keywords": ["grid", "table", "virtual", "virtualized", "scroll", "large", "sort", "search", "selection"],
+  "files": [
+    "VirtualTable.cs"
+  ],
+  "dependencies": {
+    "nuget": [
+      "NwUi",
+      "NwUi.Contrib.Virtualization"
+    ]
+  },
+  "registryDependencies": [
+    "checkbox",
+    "datatable",
+    "input",
+    "table"
+  ]
+}

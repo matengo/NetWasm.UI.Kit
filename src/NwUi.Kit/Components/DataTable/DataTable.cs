@@ -88,7 +88,7 @@ public sealed class DataTable<T> : Component
         var sort = new Signal<DataSort>(new DataSort(-1, false));
         var page = new Signal<int>(1);
 
-        var found = new Computed<IReadOnlyList<T>>(() => Find(rows.Value, query.Value, sort.Value));
+        var found = new Computed<IReadOnlyList<T>>(() => DataTableParts.Find(Columns, rows.Value, query.Value, sort.Value));
         var pageCount = new Computed<int>(() => PageSize <= 0 ? 1 : Math.Max(1, (found.Value.Count + PageSize - 1) / PageSize));
         var shown = new Computed<IReadOnlyList<T>>(() => PageOf(found.Value, Math.Min(page.Value, pageCount.Value)));
 
@@ -172,7 +172,7 @@ public sealed class DataTable<T> : Component
 
         for (var i = 0; i < Columns.Count; i++)
         {
-            cells.Add(Head(Columns[i], i, sort, page));
+            cells.Add(DataTableParts.Head(Columns[i], i, sort, "", () => page.Value = 1));
         }
 
         if (RowActions is not null)
@@ -181,43 +181,6 @@ public sealed class DataTable<T> : Component
         }
 
         return new TableRow { ChildContent = new Slot(() => cells.ToArray()) }.Render();
-    }
-
-    private static TableHead Head(DataColumn<T> column, int index, Signal<DataSort> sort, Signal<int> page)
-    {
-        if (!column.Sortable)
-        {
-            return new TableHead { Attributes = [Class(column.AlignClass + " px-3")], ChildContent = new Slot(() => new Content[] { Text(column.Title) }) };
-        }
-
-        return new TableHead
-        {
-            Attributes =
-            [
-                Class(column.AlignClass),
-                Attr("aria-sort", () => sort.Value.Column != index ? "none" : sort.Value.Descending ? "descending" : "ascending"),
-            ],
-            ChildContent = new Slot(() => new Content[]
-            {
-                Html.Button(
-                    Type("button"),
-                    Attr("data-slot", "data-table-sort"),
-                    // Up, then down, then back to the order the rows came in.
-                    OnClick(() =>
-                    {
-                        var now = sort.Peek();
-                        sort.Value = now.Column != index ? new DataSort(index, false) : now.Descending ? new DataSort(-1, false) : new DataSort(index, true);
-                        page.Value = 1;
-                    }),
-                    Class("group/sort inline-flex h-8 items-center gap-1.5 rounded-md px-1 outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"),
-                    column.Title,
-                    new Icon
-                    {
-                        Of = new Prop<IconData>(() => sort.Value.Column != index ? Lucide.ChevronsUpDown : sort.Value.Descending ? Lucide.ArrowDown : Lucide.ArrowUp),
-                        Attributes = [Class("size-3.5 text-muted-foreground")],
-                    }),
-            }),
-        };
     }
 
     private Node Row(T row)
@@ -345,13 +308,57 @@ public sealed class DataTable<T> : Component
 
         return shown;
     }
+}
 
-    private IReadOnlyList<T> Find(IReadOnlyList<T> rows, string query, DataSort sort)
+/// <summary>What the tables made from columns have in common.</summary>
+internal static class DataTableParts
+{
+    /// <summary>The name of a column, with a button to sort by it. Sorting goes up, then down, then back to the order the rows came in.</summary>
+    public static TableHead Head<T>(DataColumn<T> column, int index, Signal<DataSort> sort, string classes, Action sorted)
+    {
+        classes = (column.AlignClass + " " + column.Width + " " + classes).Trim();
+        if (!column.Sortable)
+        {
+            return new TableHead { Attributes = [Class(classes + " px-3")], ChildContent = new Slot(() => new Content[] { Text(column.Title) }) };
+        }
+
+        return new TableHead
+        {
+            Attributes =
+            [
+                Class(classes),
+                Attr("aria-sort", () => sort.Value.Column != index ? "none" : sort.Value.Descending ? "descending" : "ascending"),
+            ],
+            ChildContent = new Slot(() => new Content[]
+            {
+                Html.Button(
+                    Type("button"),
+                    Attr("data-slot", "data-table-sort"),
+                    OnClick(() =>
+                    {
+                        var now = sort.Peek();
+                        sort.Value = now.Column != index ? new DataSort(index, false) : now.Descending ? new DataSort(-1, false) : new DataSort(index, true);
+                        sorted();
+                    }),
+                    Class("group/sort inline-flex h-8 items-center gap-1.5 rounded-md px-1 outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"),
+                    column.Title,
+                    new Icon
+                    {
+                        Of = new Prop<IconData>(() => sort.Value.Column != index ? Lucide.ChevronsUpDown : sort.Value.Descending ? Lucide.ArrowDown : Lucide.ArrowUp),
+                        Attributes = [Class("size-3.5 text-muted-foreground")],
+                    }),
+            }),
+        };
+    }
+
+    /// <summary>The rows that have the query in a column, in the order of the sorting.</summary>
+    public static IReadOnlyList<T> Find<T>(IReadOnlyList<DataColumn<T>> columns, IReadOnlyList<T> rows, string query, DataSort sort)
     {
         var found = new List<T>();
+        var all = query.Trim().Length == 0;
         foreach (var row in rows)
         {
-            if (query.Trim().Length == 0 || IsMatch(row, query))
+            if (all || IsMatch(columns, row, query))
             {
                 found.Add(row);
             }
@@ -363,7 +370,7 @@ public sealed class DataTable<T> : Component
         }
 
         // List.Sort can swap rows that are equal, so the place a row had decides between those.
-        var column = Columns[sort.Column];
+        var column = columns[sort.Column];
         var order = new List<int>();
         for (var i = 0; i < found.Count; i++)
         {
@@ -385,9 +392,9 @@ public sealed class DataTable<T> : Component
         return sorted;
     }
 
-    private bool IsMatch(T row, string query)
+    private static bool IsMatch<T>(IReadOnlyList<DataColumn<T>> columns, T row, string query)
     {
-        foreach (var column in Columns)
+        foreach (var column in columns)
         {
             if (column.Searchable && DataTableText.Matches(column.Text(row), query))
             {
@@ -427,6 +434,9 @@ public sealed class DataColumn<T>(string title, Func<T, string> text)
 
     /// <summary><c>start</c>, <c>center</c> or <c>end</c>. Use end for numbers.</summary>
     public string Align { get; set; } = "start";
+
+    /// <summary>A class for the width of the column, such as <c>w-40</c>. The columns without one share the rest.</summary>
+    public string Width { get; set; } = "";
 
     /// <summary>Lets the user sort by the column.</summary>
     public bool Sortable { get; set; } = true;

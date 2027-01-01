@@ -1,0 +1,50 @@
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="virtualtable" Title="Virtual Table" Description="A table for thousands of rows, which scrolls instead of having pages.">
+    <Example Title="50,000 rows to sort, search and select" class="flex-col items-stretch">
+        <VirtualTable Label="Orders" Columns="@Columns" Rows="@Orders" Selected="@selected" ShowSearch="@(true)" SearchLabel="Search orders" SelectAllLabel="Select all orders" />
+    </Example>
+    <Example Title="Another height" class="flex-col items-stretch">
+        <VirtualTable Label="Order numbers" Columns="@FewColumns" Rows="@Orders" class="h-56" />
+    </Example>
+    <Example Title="No rows" class="flex-col items-stretch">
+        <VirtualTable Label="Returned orders" Columns="@FewColumns" Rows="@None" EmptyText="No orders here." class="h-40" />
+    </Example>
+</DocPage>
+
+@code {
+    private sealed record Order(int Number, string Customer, string Status, int Amount);
+
+    // The table does not grow with a long text: a column takes its share of the width, or what Width says.
+    private static readonly DataColumn<Order>[] Columns =
+    [
+        new("Order", o => "#" + o.Number) { SortBy = o => o.Number, Width = "w-28" },
+        new("Customer", o => o.Customer),
+        new("Status", o => o.Status) { Cell = o => new Badge { Variant = o.Status == "Late" ? "destructive" : "secondary", ChildContent = new Slot(o.Status) }.Render() },
+        new("Amount", o => o.Amount + " kr") { Align = "end", SortBy = o => o.Amount, Searchable = false },
+    ];
+
+    private static readonly DataColumn<Order>[] FewColumns =
+    [
+        new("Order", o => "#" + o.Number) { SortBy = o => o.Number },
+        new("Customer", o => o.Customer),
+    ];
+
+    private static readonly IReadOnlyList<Order> Orders = Make(50_000);
+
+    private static readonly IReadOnlyList<Order> None = [];
+
+    private readonly Signal<IReadOnlyList<Order>> selected = new([]);
+
+    private static Order[] Make(int count)
+    {
+        string[] customers = ["Ada Lovelace", "Grace Hopper", "Alan Turing", "Katherine Johnson", "Edsger Dijkstra", "Margaret Hamilton", "Linus Torvalds"];
+        string[] statuses = ["Paid", "Sent", "Paid", "Late", "Sent"];
+        var orders = new Order[count];
+        for (var i = 0; i < count; i++)
+        {
+            orders[i] = new(1000 + i, customers[i % customers.Length], statuses[i % statuses.Length], 50 + (i * 7919 % 9950));
+        }
+
+        return orders;
+    }
+}
