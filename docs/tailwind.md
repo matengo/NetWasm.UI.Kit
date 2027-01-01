@@ -6,7 +6,7 @@
 assembled.
 
 ```xml
-<PackageReference Include="NwUi.Tailwind" Version="0.5.0" PrivateAssets="all" />
+<PackageReference Include="NwUi.Tailwind" Version="0.6.0" PrivateAssets="all" />
 ```
 
 `dotnet nwui init` ([registry.md](registry.md)) adds it for you. To use a clone instead of the package,
@@ -76,7 +76,7 @@ The download uses MSBuild's `DownloadFile`, which honours the usual proxy settin
 
 ## Publish only the stylesheet
 
-NetWasm.UI releases after 0.25 can publish changed files without compiling the app, when the app uses
+NetWasm.UI 0.26 and later can publish changed files without compiling the app, when the app uses
 versioned files (`NetWasmUIVersionedFiles`). Tailwind runs there too:
 
 ```sh

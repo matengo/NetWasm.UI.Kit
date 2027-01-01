@@ -12,7 +12,7 @@ public sealed class CliTests : IDisposable
           </PropertyGroup>
           <ItemGroup>
             <!-- keep me -->
-            <PackageReference Include="NwUi.Browser" Version="0.25.0" />
+            <PackageReference Include="NwUi.Browser" Version="0.26.0" />
           </ItemGroup>
         </Project>
         """;
@@ -36,8 +36,8 @@ public sealed class CliTests : IDisposable
         Assert.Contains("--primary:", Read("styles/kit.css"));
         Assert.Contains("<link rel=\"stylesheet\" href=\"/app.css\" />", Read("wwwroot/index.html"));
         var expected = Csproj.ReplaceLineEndings("\n").Replace(
-            "\"0.25.0\" />\n",
-            $"\"0.25.0\" />\n    <PackageReference Include=\"NwUi.Tailwind\" Version=\"{Registry.Instance.Version}\" PrivateAssets=\"all\" />\n");
+            "\"0.26.0\" />\n",
+            $"\"0.26.0\" />\n    <PackageReference Include=\"NwUi.Tailwind\" Version=\"{Registry.Instance.Version}\" PrivateAssets=\"all\" />\n");
         Assert.Equal(expected, Read("App.csproj").ReplaceLineEndings("\n"));
         using var state = JsonDocument.Parse(Read("nwui.json"));
         Assert.Equal("My.App.Components.UI", state.RootElement.GetProperty("namespace").GetString());
@@ -91,7 +91,7 @@ public sealed class CliTests : IDisposable
         Assert.True(Directory.Exists(Full("Ui/AlertDialog")));
         Assert.False(File.Exists(Full("Ui/AlertDialog/component.json")));
         Assert.Contains("Copyright (c) 2023 shadcn", Read("Ui/LICENSE.txt"));
-        Assert.Contains("<PackageReference Include=\"NwUi.Primitives\" Version=\"0.25.0\" />", Read("App.csproj"));
+        Assert.Contains("<PackageReference Include=\"NwUi.Primitives\" Version=\"0.26.0\" />", Read("App.csproj"));
         foreach (var file in Directory.EnumerateFiles(Full("Ui"), "*", SearchOption.AllDirectories).Where(f => !f.EndsWith(".txt", StringComparison.Ordinal)))
         {
             Assert.DoesNotContain("NwUi.Kit", File.ReadAllText(file));
@@ -163,12 +163,12 @@ public sealed class CliTests : IDisposable
     [Fact]
     public void Packages_go_to_central_package_management_when_the_app_uses_it()
     {
-        Write("App.csproj", Csproj.Replace(" Version=\"0.25.0\"", ""));
+        Write("App.csproj", Csproj.Replace(" Version=\"0.26.0\"", ""));
         Write("Directory.Packages.props", """
             <Project>
               <PropertyGroup><ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally></PropertyGroup>
               <ItemGroup>
-                <PackageVersion Include="NwUi.Browser" Version="0.25.0" />
+                <PackageVersion Include="NwUi.Browser" Version="0.26.0" />
               </ItemGroup>
             </Project>
             """);
@@ -177,7 +177,7 @@ public sealed class CliTests : IDisposable
         Run("add", "dialog");
 
         Assert.Contains("<PackageReference Include=\"NwUi.Primitives\" />", Read("App.csproj"));
-        Assert.Contains("<PackageVersion Include=\"NwUi.Primitives\" Version=\"0.25.0\" />", Read("Directory.Packages.props"));
+        Assert.Contains("<PackageVersion Include=\"NwUi.Primitives\" Version=\"0.26.0\" />", Read("Directory.Packages.props"));
         Assert.Contains($"<PackageVersion Include=\"NwUi.Tailwind\" Version=\"{Registry.Instance.Version}\" />", Read("Directory.Packages.props"));
     }
 
@@ -186,7 +186,7 @@ public sealed class CliTests : IDisposable
     [InlineData("1.0.0", "NwUi 1.0.0")]
     public void A_nwui_version_the_components_are_not_for_is_an_error(string version, string expected)
     {
-        Write("App.csproj", Csproj.Replace("0.25.0", version));
+        Write("App.csproj", Csproj.Replace("0.26.0", version));
 
         var result = Run("init");
 
@@ -352,7 +352,7 @@ public sealed class CliTests : IDisposable
         Assert.Contains("dotnet nwui remove button", removed.Output);
         Assert.Contains("the package NwUi.Primitives", removed.Output);
         Assert.Equal(0, Run("remove", "button").ExitCode);
-        Assert.Equal(before, Snapshot().Replace("    <PackageReference Include=\"NwUi.Primitives\" Version=\"0.25.0\" />" + (Read("App.csproj").Contains('\r') ? "\r\n" : "\n"), ""));
+        Assert.Equal(before, Snapshot().Replace("    <PackageReference Include=\"NwUi.Primitives\" Version=\"0.26.0\" />" + (Read("App.csproj").Contains('\r') ? "\r\n" : "\n"), ""));
 
         var badge = Directory.GetFiles(Full("Components/UI/Badge"))[0];
         File.AppendAllText(badge, "// mine\n");
@@ -453,13 +453,13 @@ public sealed class CliTests : IDisposable
     [InlineData("\"3.1.0\"", "\"3.1.0\\\" />\"")]
     [InlineData("\"star\"", "\"@other/star\"")]
     [InlineData("\"star\"", "\"star/../../x\"")]
-    [InlineData("\"[0.25.0, 0.26.0)\"", "\"[0.50.0, 0.51.0)\"")]
+    [InlineData("\"[0.26.0, 0.27.0)\"", "\"[0.50.0, 0.51.0)\"")]
     [InlineData("\"name\"", "\"nome\"")]
     public void A_component_from_elsewhere_cannot_reach_outside_its_folder(string good, string bad)
     {
         const string rating = """
             { "name": "rating", "title": "Rating", "description": "Stars", "version": "1.0.0", "namespace": "Acme.Kit",
-              "nwUi": "[0.25.0, 0.26.0)", "dependencies": { "nuget": { "Acme.Core": "3.1.0" } }, "registryDependencies": ["star"],
+              "nwUi": "[0.26.0, 0.27.0)", "dependencies": { "nuget": { "Acme.Core": "3.1.0" } }, "registryDependencies": ["star"],
               "files": [{ "path": "Rating/Rating.cs", "content": "namespace Acme.Kit;" }] }
             """;
         Assert.Contains(good, rating);

@@ -5,11 +5,21 @@ are part of `NwUi.Cli`. The format follows [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+## [0.6.0]
+
+For NetWasm.UI 0.26. The components are the same as in 0.5.0.
+
 ### Added
 
-- `NwUi.Tailwind` compiles the stylesheet when you publish only changed files with `NetWasmUIPublishFiles`, which comes
-  in a NetWasm.UI release after 0.25. A changed stylesheet can then be deployed without compiling the app. See
+- `NwUi.Tailwind` compiles the stylesheet when you publish only changed files with `NetWasmUIPublishFiles`, new in
+  NetWasm.UI 0.26. A changed stylesheet can then be deployed without compiling the app. See
   [docs/tailwind.md](docs/tailwind.md#publish-only-the-stylesheet).
+
+### Changed
+
+- The components, `NwUi.Icons` and the `nwui` tool are for NetWasm.UI 0.26 (`[0.26.0, 0.27.0)`). **Upgrading:** in your app,
+  set the NwUi packages and `nwui-dev` to 0.26.0 first; `nwui` stops with an error in an app that uses NwUi 0.25. See
+  [NetWasm.UI's changelog](https://github.com/matengo/NetWasm.UI/blob/main/CHANGELOG.md).
 
 ## [0.5.0]
 

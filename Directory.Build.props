@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <!-- NwUi.Cli, NwUi.Icons and NwUi.Tailwind are released together, with one version. release.yml sets it from the tag. -->
-    <Version>0.5.0</Version>
+    <Version>0.6.0</Version>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
@@ -9,9 +9,9 @@
     <!-- The NetWasm.UI packages the Kit is built and tested against. A capped range: a new minor
          version of NetWasm.UI may change the APIs the components use. Override with
          -p:NwUiVersion="*-*" to build against the preview feed (see nuget.config). -->
-    <NwUiVersion Condition="'$(NwUiVersion)' == ''">[0.25.0, 0.26.0)</NwUiVersion>
+    <NwUiVersion Condition="'$(NwUiVersion)' == ''">[0.26.0, 0.27.0)</NwUiVersion>
     <!-- The tools and test packages are not version-ranged. -->
-    <NwUiToolsVersion Condition="'$(NwUiToolsVersion)' == ''">0.25.0</NwUiToolsVersion>
+    <NwUiToolsVersion Condition="'$(NwUiToolsVersion)' == ''">0.26.0</NwUiToolsVersion>
 
     <Authors>Mattias Engman</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
