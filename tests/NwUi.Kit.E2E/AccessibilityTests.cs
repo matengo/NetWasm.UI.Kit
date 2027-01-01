@@ -17,7 +17,7 @@ public sealed class AccessibilityTests(ShowcaseFixture app) : PageTest(app)
         "/combobox", "/command", "/dialog", "/direction", "/dropdownmenu", "/dropzone", "/form", "/input", "/label", "/popover", "/radiogroup", "/select", "/separator",
         "/sheet", "/skeleton", "/switch", "/tabs", "/textarea", "/toast", "/tooltip",
         "/avatar", "/breadcrumb", "/calendar", "/datatable", "/datepicker", "/empty", "/kbd", "/pagination", "/progress", "/sidebar", "/spinner", "/table", "/toggle", "/togglegroup",
-        "/themes", "/icons", "/examples/login", "/examples/customers", "/examples/dashboard", "/examples/settings", "/examples/tasks",
+        "/feed", "/messagelist", "/virtualtable", "/themes", "/icons", "/examples/login", "/examples/customers", "/examples/dashboard", "/examples/settings", "/examples/tasks",
     ];
 
     // ToHaveClassAsync with a string compares the whole class attribute; this matches the token only.

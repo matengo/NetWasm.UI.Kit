@@ -86,6 +86,8 @@ new P.TabsList { Attributes = [Attr("data-slot", "tabs-list"), Class(ListClasses
 - Native elements first: Checkbox and Switch are `<input type="checkbox">` with `appearance-none`,
   so forms, labels and keyboard support work without code.
 - No component JavaScript.
+- Long lists (VirtualTable, Feed, MessageList) wrap `VirtualList` from the community package `NwUi.Contrib.Virtualization`,
+  whose range is in `Directory.Build.props`. Its `Row` content may start with attributes, which go to the row's element.
 - Avoid APIs that pull in the Unicode tables in Wasm code (see [CONTRIBUTING.md](../CONTRIBUTING.md)).
 
 ## Overlays

@@ -1,0 +1,70 @@
+@using System.Threading
+@using NwUi.Kit.Showcase.Shared
+<DocPage Name="feed" Title="Feed" Description="A long list of posts, cards or events that loads more as you scroll.">
+    <Example Title="Load more" class="flex-col items-stretch">
+        <Feed Label="News" Items="@posts" Key="@(p => p.Id)" ItemLabel="@(p => p.Title)" HasMore="@(posts.Value.Count < 60)" OnLoadMore="@LoadMore">
+            <template slot="Item" context="post">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>@post.Title</CardTitle>
+                        <CardDescription>@post.Text</CardDescription>
+                    </CardHeader>
+                </Card>
+            </template>
+        </Feed>
+    </Example>
+    <Example Title="When it fails" class="flex-col items-stretch">
+        <Feed Label="Broken news" Items="@found" Key="@(p => p.Id)" ItemLabel="@(p => p.Title)" HasMore="@(found.Value.Count == 0)" OnLoadMore="@Fail" class="h-32">
+            <template slot="Item" context="post">
+                <p class="rounded-lg border p-4 text-sm">@post.Title</p>
+            </template>
+        </Feed>
+    </Example>
+    <Example Title="Nothing to show" class="flex-col items-stretch">
+        <Feed Label="Saved posts" Items="@None" EmptyText="You have not saved any posts." class="h-32" />
+    </Example>
+</DocPage>
+
+@code {
+    private sealed record Post(int Id, string Title, string Text);
+
+    private static readonly string[] Texts =
+    [
+        "A short one.",
+        "Items can have different heights. Each is measured when it is shown, and what you read stays in place.",
+        "Only the posts in view are in the page, so it stays quick however far you scroll.",
+    ];
+
+    private static readonly IReadOnlyList<Post> None = [];
+
+    private readonly Signal<IReadOnlyList<Post>> posts = new([]);
+
+    private readonly Signal<IReadOnlyList<Post>> found = new([]);
+
+    private int tries;
+
+    // Ten more at a time, as from a server. Pass the token to HttpClient.
+    private async Task LoadMore(CancellationToken cancel)
+    {
+        await Task.Delay(700, cancel);
+        var next = new List<Post>(posts.Peek());
+        for (var i = 0; i < 10; i++)
+        {
+            next.Add(new(next.Count + 1, "Post " + (next.Count + 1), Texts[next.Count % Texts.Length]));
+        }
+
+        posts.Value = next;
+    }
+
+    // The feed tries three times by itself, and then shows a button.
+    private async Task Fail(CancellationToken cancel)
+    {
+        await Task.Delay(200, cancel);
+        if (++tries <= 3)
+        {
+            throw new System.InvalidOperationException("The server is down.");
+        }
+
+        found.Value = [new(1, "It worked in the end", "")];
+    }
+}

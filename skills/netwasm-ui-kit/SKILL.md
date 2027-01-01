@@ -72,6 +72,10 @@ In an app that is there already: `dotnet tool install NwUi.Cli`, then `dotnet nw
 - State is in `Signal<T>`. `@bind-Value`, `@bind-Open` and `@bind-Checked` keep it in step with a component. Without them
   the component keeps its own state: `DefaultValue`, `DefaultOpen`, `DefaultChecked`.
 - `Toasts` need a `<Toaster />` once, last in the app.
+- For long lists: `DataTable` has pages and suits up to some hundred rows. `VirtualTable` takes the same columns, scrolls, and
+  suits thousands. `Feed` loads more at its end, and `MessageList` is for a chat. They scroll inside a height of 24rem; set
+  another with `class="h-full"` or `class="h-[32rem]"`. Give their items padding, not margins. The browser's own search and
+  printing find only the rows in view.
 - For the text of a button in a trigger, look at how the example does it. Do not put a button in a button.
 
 ## Style

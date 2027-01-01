@@ -5,6 +5,15 @@ are part of `NwUi.Cli`. The format follows [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added
+
+- `VirtualTable`, `Feed` and `MessageList`, for long lists: only what is in view is in the page. `VirtualTable` has
+  `DataTable`'s columns, sorting, searching and selecting, and scrolls instead of having pages. `Feed` loads more as its end
+  comes near. `MessageList` stays at the latest message of a chat, and keeps its place when older ones are loaded. They use
+  the community package [NwUi.Contrib.Virtualization](https://github.com/ahazelwood/NetWasm.UI.Contrib.Virtualization)
+  (`[0.1.1, 0.2.0)`), which `nwui add` adds to the app with them.
+- `DataColumn` has `Width`, a class such as `w-40` for the column of a `DataTable` or `VirtualTable`.
+
 ## [0.6.0]
 
 For NetWasm.UI 0.26. The components are the same as in 0.5.0.

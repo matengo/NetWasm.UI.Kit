@@ -128,5 +128,5 @@ Each folder under `src/NwUi.Kit/Components/` has a `component.json`, validated b
 | `registryDependencies` | Other Kit components (by `name`) to add first. |
 
 `tests/NwUi.Kit.Tests/ComponentManifestTests.cs` keeps the manifests honest: the file list must match
-the folder, `NwUi.Primitives` must be listed exactly when the source uses it, and
+the folder, `NwUi.Primitives` and `NwUi.Contrib.Virtualization` must each be listed exactly when the source uses it, and
 `registryDependencies` must be exactly the other Kit components the source uses.

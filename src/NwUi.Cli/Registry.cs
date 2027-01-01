@@ -164,12 +164,12 @@ internal sealed class Registry
     /// <summary>Whether a package is one the Kit's components use, so that the Kit decides its version.</summary>
     public bool Uses(string package) => items.Values.Any(i => i.Manifest.Dependencies.Nuget.Contains(package));
 
-    /// <summary>The version or range of a package: the Kit's own version for the ones released with it, otherwise NwUi's range.</summary>
+    /// <summary>The version or range of a package: the Kit's own version for the ones released with it, the range of a package with its own versions, otherwise NwUi's range.</summary>
     public string PackageVersion(string id)
     {
         if (this == Instance)
         {
-            return id is "NwUi.Icons" or "NwUi.Tailwind" ? Version : NwUiRange;
+            return id is "NwUi.Icons" or "NwUi.Tailwind" ? Version : packages.GetValueOrDefault(id, NwUiRange);
         }
 
         return packages.TryGetValue(id, out var version) ? version
@@ -239,6 +239,7 @@ internal sealed class Registry
             SourceNamespace = "NwUi.Kit",
             NwUiRange = metadata["NwUiVersion"],
             NwUiToolsVersion = metadata["NwUiToolsVersion"],
+            packages = { ["NwUi.Contrib.Virtualization"] = metadata["NwUiVirtualizationVersion"] },
             KitCss = Read("registry/kit.css"),
             License = string.Join(
                 "\n\n",
